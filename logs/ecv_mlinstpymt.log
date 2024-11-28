@@ -1,0 +1,5 @@
+04:24:54.013 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener - Restarting due to 56 class path changes (0 additions, 56 deletions, 0 modifications)
+04:24:54.104 [Thread-5] INFO  o.a.coyote.http11.Http11NioProtocol - Stopping ProtocolHandler ["http-nio-8082"]
+04:24:54.128 [Thread-5] INFO  o.a.catalina.core.StandardService - Stopping service [Tomcat]
+04:24:54.195 [Thread-5] INFO  o.a.coyote.http11.Http11NioProtocol - Stopping ProtocolHandler ["http-nio-8083"]
+04:24:54.215 [Thread-5] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'

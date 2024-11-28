@@ -1,0 +1,4 @@
+03:58:01.058 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext - Apache Camel 4.8.1 (mlinstpymt) is shutting down (timeout:45s)
+03:58:01.186 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext - Routes stopped (total:0)
+03:58:01.197 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext - Apache Camel 4.8.1 (mlinstpymt) shutdown in 142ms (uptime:3h8m)
+03:58:01.227 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
