@@ -36,3 +36,4 @@ build/
 .mvn/
 .idea/
 logs/
+LOG_ROOT_IS_UNDEFINED/
