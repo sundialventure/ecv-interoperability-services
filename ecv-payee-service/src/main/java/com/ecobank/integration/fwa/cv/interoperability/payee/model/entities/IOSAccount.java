@@ -1,10 +1,12 @@
 package com.ecobank.integration.fwa.cv.interoperability.payee.model.entities;
 
-import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
+import org.springframework.data.annotation.Id;
 import lombok.NoArgsConstructor;
+import org.springframework.data.relational.core.mapping.Table;
 
 import java.sql.Timestamp;
 
@@ -12,29 +14,28 @@ import java.sql.Timestamp;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-@Entity
+
 @Table(name = "account")
-public class FCUBSAccount {
+public class IOSAccount {
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
 
-    @Column(name = "account_no")
+    @NotBlank
     private String accountNo;
 
-    @Column(name = "customerid")
+    @NotBlank
     private String customerId;
 
-    @Column(name = "acctype")
+    @NotBlank
     private String accType;
 
-    @Column(name = "current_balance")
+    @NotBlank
     private String currentBalance;
 
-    @Column(name = "acct_name")
+    @NotBlank
     private String acctName;
 
-    @Column(name = "create_time")
+    @NotBlank
     private Timestamp create_time;
 
 }

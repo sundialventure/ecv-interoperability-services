@@ -5,6 +5,9 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.sql.CallableStatement;
+import java.sql.Connection;
+
 @Service
 @Slf4j
 public class DBService {
@@ -31,6 +34,18 @@ public class DBService {
         }catch (Exception e){
             log.error(e.getMessage());
         }
+    }
+
+    /*
+
+     */
+    public boolean logRequestResponse(String requestType, String requestPayload, String responsePayload, String status){
+        try{
+           return true;
+        }catch (Exception e){
+            log.error(e.getMessage());
+        }
+        return false;
     }
 
 

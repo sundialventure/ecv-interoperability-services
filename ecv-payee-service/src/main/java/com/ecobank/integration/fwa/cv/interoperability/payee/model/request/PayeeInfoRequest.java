@@ -16,4 +16,6 @@ public class PayeeInfoRequest {
 
     @JsonIgnore
     private String authToken;
+
+
 }

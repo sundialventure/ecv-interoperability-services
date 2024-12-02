@@ -1,20 +1,20 @@
 package com.ecobank.integration.fwa.cv.interoperability.payee.services;
 
 
+import com.ecobank.integration.fwa.cv.interoperability.payee.utilities.Utilities;
 import com.ecobank.integration.fwa.cv.interoperability.payee.clients.FCUBSClient;
 import com.ecobank.integration.fwa.cv.interoperability.payee.exception.BadRequestException;
 import com.ecobank.integration.fwa.cv.interoperability.payee.model.request.PayeeInfoRequest;
+import com.ecobank.integration.fwa.cv.interoperability.payee.model.request.fcubs.FCUBSCustomerEnquiryRequest;
 import com.ecobank.integration.fwa.cv.interoperability.payee.model.response.PayeeInfoResponse;
 import com.ecobank.integration.fwa.cv.interoperability.payee.model.response.fcubs.FCUBSCustomerEnquiryResponse;
 import com.ecobank.integration.fwa.cv.interoperability.payee.model.response.fcubs.FCUBSErrorResponse;
 import lombok.extern.slf4j.Slf4j;
 import org.javatuples.Pair;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
-
-import java.util.Objects;
-import java.util.Optional;
 
 @Service
 @Slf4j
@@ -24,6 +24,16 @@ public class PayeeInfoService {
 
     @Autowired
     FCUBSClient client;
+
+    @Autowired
+    FCUBSCustomerEnquiryRequest fcubsCustomerEnquiryRequest;
+
+    @Value("${affiliate.code}")
+    private String affiliateCode;
+
+
+    @Autowired
+    private TokenService tokenService;
 
     public PayeeInfoResponse getPayeeInfo(PayeeInfoRequest request) throws Exception {
         log.info(request.toString());
@@ -36,8 +46,9 @@ public class PayeeInfoService {
         }
 
         try{
+            String token = tokenService.getToken();
             Pair<FCUBSCustomerEnquiryResponse, FCUBSErrorResponse> response = null;
-            response = client.customerEnquiry(request, request.getAuthToken());
+            response = client.customerEnquiry(fcubsCustomerEnquiryRequest.transformBalanceEnquiry(request.getPartyIdentifier(), Utilities.genRefNumber(), affiliateCode), token);
 
             //assert response != null;
             //log.info("EDSAGetBalanceResponse {}", response.getValue0().toString());
@@ -59,15 +70,15 @@ public class PayeeInfoService {
     }
 
     private PayeeInfoResponse buildSuccessResponse(FCUBSCustomerEnquiryResponse response) {
-        return new PayeeInfoResponse(response.getName(), response.getAccountId());
+        return new PayeeInfoResponse();
     }
 
     private PayeeInfoResponse buildErrorResponse(FCUBSErrorResponse response) {
-        return new PayeeInfoResponse("", "");
+        return new PayeeInfoResponse();
     }
 
     private PayeeInfoResponse buildErrorExceptionResponse(FCUBSCustomerEnquiryResponse response) {
-        return new PayeeInfoResponse("", "");
+        return new PayeeInfoResponse();
     }
 
 }

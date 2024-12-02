@@ -1,8 +1,10 @@
 package com.ecobank.integration.fwa.cv.interoperability.payee.services;
 
 import com.ecobank.integration.fwa.cv.interoperability.payee.configuration.DBConfiguration;
+import com.ecobank.integration.fwa.cv.interoperability.payee.exception.RecordNotFoundException;
 import com.ecobank.integration.fwa.cv.interoperability.payee.helpers.BillerInfo;
 import com.ecobank.integration.fwa.cv.interoperability.payee.helpers.JWTUtility;
+import com.ecobank.integration.fwa.cv.interoperability.payee.model.entities.APIUsers;
 import com.ecobank.integration.fwa.cv.interoperability.payee.repository.APIUserRepository;
 import io.jsonwebtoken.JwtBuilder;
 import io.jsonwebtoken.Jwts;
@@ -14,12 +16,14 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
+import reactor.core.publisher.Mono;
 
 import java.security.Key;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.atomic.AtomicReference;
 
 
 @Service
@@ -114,22 +118,24 @@ public class AuthenticateService {
         }
     }
 
-    public Pair<Boolean, Pair<String,Date>> isUserValid(String username, String password) {
+    public Mono<Pair<Boolean, Pair<String,Date>>> isUserValid(String username, String password) {
         try {
-            var isExisting = repository.findByUserNameIgnoreCase(username);
-            //lets check if its valid or not ...
-            if(isExisting.isEmpty() ){
-                return new Pair<Boolean, Pair<String,Date>>(false,new Pair<>("Invalid Username or Password", null));
-            }
+            return repository.findByUserName(username).map(user -> {
+                log.info("Test");
+                if(user != null && user.getId() > 0 && password.compareTo(user.getEncPass()) != 0){
+                    return new Pair<Boolean, Pair<String, Date>>(false, new Pair<>("Invalid Username or Password", null));
+                }
+                if(user == null){
+                    return new Pair<Boolean, Pair<String, Date>>(false, new Pair<>("Invalid Username or Password", null));
+                }
+                return new Pair<Boolean, Pair<String,Date>>(true,GenerateRS256Token(username+"@ecobank.com", username));
+            }).doOnError(err -> {
+                log.error(err.getMessage());
+            }).switchIfEmpty(Mono.error(new RecordNotFoundException(String.format("Client %s not found", username)  )));
 
-            if(password.compareTo(isExisting.get().getEncPass()) != 0 ){
-                return new Pair<Boolean, Pair<String,Date>>(false,new Pair<>("Invalid Username or Password", null));
-            }
-
-            return new Pair<Boolean, Pair<String,Date>>(true,GenerateRS256Token(username+"@ecobank.com", username));
         } catch (Exception e) {
             log.error(e.getMessage(),e);
-            return new Pair<Boolean, Pair<String,Date>>(false,new Pair<>(e.getMessage(), null));
+            return Mono.just(new Pair<Boolean, Pair<String,Date>>(false,new Pair<>(e.getMessage(), null))) ;
         }
 
     }

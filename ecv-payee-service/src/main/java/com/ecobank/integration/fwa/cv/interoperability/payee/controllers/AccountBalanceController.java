@@ -1,7 +1,7 @@
 package com.ecobank.integration.fwa.cv.interoperability.payee.controllers;
 
 
-import com.ecobank.integration.fwa.cv.interoperability.payee.model.response.PayeeInfoResponse;
+import com.ecobank.integration.fwa.cv.interoperability.payee.model.response.fcubs.FCUBSCustomerEnquiryResponse;
 import com.google.common.base.Strings;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class AccountBalanceController {
 
     @GetMapping("/api/v1/payee/balance_inquiry/{accountId}")
-    public ResponseEntity<Object> AccountBalance(@PathVariable("accountId") String accountId) {
+    public ResponseEntity<FCUBSCustomerEnquiryResponse> AccountBalance(@PathVariable("accountId") String accountId) {
 
         if (Strings.isNullOrEmpty(accountId)) {
             return ResponseEntity.status(401).build();
@@ -22,6 +22,6 @@ public class AccountBalanceController {
 
         String acctName = "";
         String acctId = "";
-        return ResponseEntity.ok().body(new PayeeInfoResponse(acctName, acctId));
+        return ResponseEntity.ok().body(new FCUBSCustomerEnquiryResponse());
     }
 }

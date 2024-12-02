@@ -12,7 +12,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class FCUBSAccessTokenRequest {
 
-    private String username;
-    private String password;
+    private String clientId;
+    private String clientSecret;
 
 }

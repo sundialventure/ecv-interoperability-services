@@ -115,7 +115,7 @@ public class JsonRoute extends RouteBuilder {
                 .bean(TransferService.class, "receivePayment(${body})");
 
         from("direct:balance_inquiry").log("Received body ${body}")
-                .bean(BalanceEnquiryService.class, "accessToken(${body})");
+                .bean(BalanceEnquiryService.class, "balanceEnquiry(${body})");
     }
 
 }

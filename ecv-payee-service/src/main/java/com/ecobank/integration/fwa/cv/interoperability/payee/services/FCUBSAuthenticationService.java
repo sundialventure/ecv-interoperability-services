@@ -25,11 +25,11 @@ public class FCUBSAuthenticationService {
     public Pair<FCUBSAccessTokenResponse, FCUBSErrorResponse> accessToken(FCUBSAccessTokenRequest request)  {
         log.info(request.toString());
 
-        if (request.getUsername().isEmpty()) {
-            throw new BadRequestException("User Name is required");
+        if (request.getClientId().isEmpty()) {
+            throw new BadRequestException("Client ID is required");
         }
-        if (request.getPassword().isEmpty()) {
-            throw new BadRequestException("Password is required");
+        if (request.getClientSecret().isEmpty()) {
+            throw new BadRequestException("Client secret is required");
         }
 
 

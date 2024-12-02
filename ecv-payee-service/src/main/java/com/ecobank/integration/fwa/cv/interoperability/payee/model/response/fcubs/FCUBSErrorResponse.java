@@ -14,7 +14,6 @@ import lombok.NoArgsConstructor;
 public class FCUBSErrorResponse extends CommonResponse {
     private Long httpStatus;
     private String code;
-    private String helpLink;
     private String errorSequence;
     private String msgUser;
     private String msgDeveloper;

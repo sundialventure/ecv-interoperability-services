@@ -1,0 +1,1 @@
+INSERT INTO ecv_api_users (user_name, salt, enc_pass, status, last_access) values ('ecvclient', '', '3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc=', 1, now());

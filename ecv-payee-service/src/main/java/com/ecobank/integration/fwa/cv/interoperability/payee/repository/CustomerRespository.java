@@ -1,11 +1,12 @@
 package com.ecobank.integration.fwa.cv.interoperability.payee.repository;
 
-import com.ecobank.integration.fwa.cv.interoperability.payee.model.entities.FCUBSCustomers;
-import org.springframework.data.repository.CrudRepository;
+import com.ecobank.integration.fwa.cv.interoperability.payee.model.entities.IOSPayee;
+
+import org.springframework.data.repository.reactive.ReactiveCrudRepository;
 
 import java.util.Optional;
 
-public interface CustomerRespository extends CrudRepository<FCUBSCustomers, Long> {
+public interface CustomerRespository extends ReactiveCrudRepository<IOSPayee, Long> {
 
-    Optional<FCUBSCustomers> findByPhonenum(String phoneNum);
+
 }

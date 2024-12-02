@@ -119,4 +119,8 @@ public class ResponseCodes {
     public static final String SLRSA_ORDER_IS_EXPIRED = "824";
     public static final String SLRSA_API_ERROR = "100";
 
+    public static final String CLIENT_NOT_FOUND = "C404";
+    public static final String SYSTEM_INTERNAL_ERROR = "C500";
+    public static final String AUTHENTICATION_FAILURE = "C001";
+
 }
