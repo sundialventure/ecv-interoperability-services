@@ -1,6 +1,7 @@
 package com.ecobank.integration.fwa.cv.interoperability.payee.model.response.fcubs;
 
 import com.ecobank.integration.fwa.cv.interoperability.payee.model.dto.CommonResponse;
+import com.ecobank.integration.fwa.cv.interoperability.payee.model.response.fcubs.common.HeaderResponse;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -12,11 +13,9 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class FCUBSErrorResponse extends CommonResponse {
-    private Long httpStatus;
-    private String code;
-    private String errorSequence;
-    private String msgUser;
-    private String msgDeveloper;
+    private HeaderResponse headerResponse;
+    private Integer httpStatus;
+
 
     @JsonIgnore
     private String requestPayload;

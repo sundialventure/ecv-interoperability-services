@@ -1,6 +1,7 @@
 package com.ecobank.integration.fwa.cv.interoperability.payee.model.response;
 
 
+import com.ecobank.integration.fwa.cv.interoperability.payee.model.response.fcubs.common.HeaderResponse;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
@@ -11,6 +12,8 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 public class PayeeInfoResponse {
+
+    private HeaderResponse headerResponse;
 
     private String  name;
     private String accountId;

@@ -2,6 +2,7 @@ package com.ecobank.integration.fwa.cv.interoperability.payee.model.request.fcub
 
 
 import com.ecobank.integration.fwa.cv.interoperability.payee.model.request.BalanceEnquiryRequest;
+import com.ecobank.integration.fwa.cv.interoperability.payee.model.request.PayeeInfoRequest;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -18,15 +19,15 @@ public class FCUBSCustomerEnquiryRequest {
     private String accountNo;
     private String phoneNum;
 
-    public FCUBSCustomerEnquiryRequest transformBalanceEnquiry(String accountNo, String requestId, String affCode) {
+    public FCUBSCustomerEnquiryRequest transformCustomerEnquiry(String accountNo, String requestId, String affCode) {
         this.setHeaderRequest(new FCUBSHeaderRequest(requestId, affCode));
         this.setAccountNo(accountNo);
         return this;
     }
 
-    public BalanceEnquiryRequest deTransformBalanceEnquiry(FCUBSCustomerEnquiryRequest request) {
-        BalanceEnquiryRequest balanceEnquiryRequest = new BalanceEnquiryRequest();
-        balanceEnquiryRequest.setAccountID(request.getAccountNo());
-        return balanceEnquiryRequest;
+    public PayeeInfoRequest deTransformCustomerEnquiry(FCUBSCustomerEnquiryRequest request) {
+        PayeeInfoRequest payeeInfoRequest = new PayeeInfoRequest();
+        payeeInfoRequest.setPartyIdentifier(request.getAccountNo());
+        return payeeInfoRequest;
     }
 }

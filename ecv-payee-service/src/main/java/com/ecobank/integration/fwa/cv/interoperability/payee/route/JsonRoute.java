@@ -8,9 +8,9 @@ import com.ecobank.integration.fwa.cv.interoperability.payee.model.request.Payee
 
 import com.ecobank.integration.fwa.cv.interoperability.payee.model.response.PayeeInfoResponse;
 import com.ecobank.integration.fwa.cv.interoperability.payee.services.BalanceEnquiryService;
-import com.ecobank.integration.fwa.cv.interoperability.payee.services.PayeeInfoService;
+import com.ecobank.integration.fwa.cv.interoperability.payee.services.payee.PayeeInfoService;
 
-import com.ecobank.integration.fwa.cv.interoperability.payee.services.TransferService;
+import com.ecobank.integration.fwa.cv.interoperability.payee.services.payee.TransferService;
 import org.apache.camel.Exchange;
 import org.apache.camel.Processor;
 import org.apache.camel.builder.RouteBuilder;

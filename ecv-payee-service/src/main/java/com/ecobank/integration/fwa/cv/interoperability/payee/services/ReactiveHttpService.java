@@ -30,6 +30,11 @@ public class ReactiveHttpService {
 
             SimpleHttpRequest request = SimpleHttpRequest.create("POST", url);
 
+            if(!token.isEmpty() ){
+                request.addHeader("Authorization", "Bearer " + token.trim().replaceAll("(\\r|\\n)", ""));
+            }
+            request.addHeader("Content-Type", "application/json");
+
             headers.keySet().forEach(key -> {
                 request.addHeader(key, headers.get(key));
             });

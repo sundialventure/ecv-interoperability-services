@@ -50,7 +50,7 @@ public class BalanceEnquiryService {
 
         try{
             Pair<FCUBSCustomerEnquiryResponse, FCUBSErrorResponse> response = null;
-            response = client.customerEnquiry(fcubsCustomerEnquiryRequest.transformBalanceEnquiry(request.getAccountID(), Utilities.genRefNumber(), affiliateCode), token);
+            response = client.customerEnquiry(fcubsCustomerEnquiryRequest.transformCustomerEnquiry(request.getAccountID(), Utilities.genRefNumber(), affiliateCode), token);
 
             //assert response != null;
             //log.info("EDSAGetBalanceResponse {}", response.getValue0().toString());

@@ -1,21 +1,28 @@
-package com.ecobank.integration.fwa.cv.interoperability.payee.services;
+package com.ecobank.integration.fwa.cv.interoperability.payee.services.payee;
 
 
 import com.ecobank.integration.fwa.cv.interoperability.payee.clients.FCUBSClient;
+import com.ecobank.integration.fwa.cv.interoperability.payee.clients.reactive.FCUBSClientReactive;
 import com.ecobank.integration.fwa.cv.interoperability.payee.exception.BadRequestException;
+import com.ecobank.integration.fwa.cv.interoperability.payee.helpers.ResponseCodes;
 import com.ecobank.integration.fwa.cv.interoperability.payee.model.request.TransferRequest;
 import com.ecobank.integration.fwa.cv.interoperability.payee.model.request.fcubs.FCCUBSTransferRequest;
 import com.ecobank.integration.fwa.cv.interoperability.payee.model.request.fcubs.FCUBSHeaderRequest;
+import com.ecobank.integration.fwa.cv.interoperability.payee.model.response.PayeeInfoResponse;
 import com.ecobank.integration.fwa.cv.interoperability.payee.model.response.TransferResponse;
 import com.ecobank.integration.fwa.cv.interoperability.payee.model.response.fcubs.FCUBSCustomerEnquiryResponse;
 import com.ecobank.integration.fwa.cv.interoperability.payee.model.response.fcubs.FCUBSErrorResponse;
 import com.ecobank.integration.fwa.cv.interoperability.payee.model.response.fcubs.FCUBSTransferResponse;
+import com.ecobank.integration.fwa.cv.interoperability.payee.model.response.fcubs.common.HeaderResponse;
+import com.ecobank.integration.fwa.cv.interoperability.payee.services.TokenService;
+import com.ecobank.integration.fwa.cv.interoperability.payee.utilities.Utilities;
 import lombok.extern.slf4j.Slf4j;
 import org.javatuples.Pair;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
+import reactor.core.publisher.Mono;
 
 import java.math.BigDecimal;
 
@@ -25,7 +32,7 @@ import java.math.BigDecimal;
 public class TransferService {
 
     @Autowired
-    FCUBSClient client;
+    FCUBSClientReactive client;
 
     @Autowired
     private TokenService tokenService;
@@ -37,11 +44,11 @@ public class TransferService {
     private String affiliateCcy;
 
     @Value("${affiliate.tran.type}")
-    private String affiliateType;
+    private String transType;
 
 
 
-    public TransferResponse receivePayment(TransferRequest request) throws Exception {
+    public Mono<TransferResponse> receivePayment(TransferRequest request) throws Exception {
         log.info(request.toString());
 
         if (request.getAccountID().isEmpty()) {
@@ -60,42 +67,45 @@ public class TransferService {
             throw new BadRequestException("Payer Id is required");
         }
 
-        String token = tokenService.getToken();
-        FCUBSHeaderRequest headerRequest = new FCUBSHeaderRequest("", affiliateCode) ;
-        String account = request.getAccountID();
         BigDecimal amount = new BigDecimal(request.getTransferAmount().getAmount());
-        String ccy = affiliateCcy;
-        String type = affiliateType;
-        try{
-            Pair<FCUBSTransferResponse, FCUBSErrorResponse> response = null;
-            response = client.transfer(new FCCUBSTransferRequest(headerRequest, account, amount, ccy, type), token);
-            if (response != null) {
-                if (response.getValue0() != null) {
-                    return buildSuccessResponse(response.getValue0());
-                }
-                if (response.getValue1() != null) {
-                    return buildErrorResponse(response.getValue1());
-                }
-            }
 
-        }catch (Exception ex){
-            //ex.printStackTrace();
-            log.error(ex.getMessage());
-            return buildErrorExceptionResponse(new FCUBSCustomerEnquiryResponse());
-        }
-        return buildErrorExceptionResponse(new FCUBSCustomerEnquiryResponse());
+        FCCUBSTransferRequest fccubsTransferRequest = FCCUBSTransferRequest.transformTransaction(request.getAccountID(), Utilities.genRefNumber(), affiliateCode, amount, affiliateCcy, transType);
+
+        return client.transfer(fccubsTransferRequest, tokenService.getToken()).map( response -> {
+            if (response.getValue0() != null){
+                return buildSuccessResponse(response.getValue0());
+            }
+            if(response.getValue1() != null){
+                return buildErrorResponse(response.getValue1());
+            }
+            return buildErrorResponse(null);
+        }).onErrorResume(err ->{
+            log.error(err.getMessage());
+            return Mono.error(err);
+        });
     }
 
 
+
+
     private TransferResponse buildSuccessResponse(FCUBSTransferResponse response) {
+        if(response != null){
+            return new TransferResponse(new HeaderResponse(response.getHeaderResponse().getRequestId(), ResponseCodes.SUCCESS, "SUCCESS"), response.getEndToEndId(),  true, 200);
+        }
         return new TransferResponse();
     }
 
     private TransferResponse buildErrorResponse(FCUBSErrorResponse response) {
+        if(response != null){
+            return new TransferResponse(new HeaderResponse(response.getHeaderResponse().getRequestId(), ResponseCodes.CLIENT_NOT_FOUND, "FAILURE"), "", false, response.getHttpStatus());
+        }
         return new TransferResponse();
     }
 
-    private TransferResponse buildErrorExceptionResponse(FCUBSCustomerEnquiryResponse response) {
+    private TransferResponse buildErrorExceptionResponse(FCUBSErrorResponse response) {
+        if(response != null){
+            return new TransferResponse(new HeaderResponse(response.getHeaderResponse().getRequestId(), ResponseCodes.SYSTEM_INTERNAL_ERROR, "FAILURE"), "", false, response.getHttpStatus());
+        }
         return new TransferResponse();
     }
 }
