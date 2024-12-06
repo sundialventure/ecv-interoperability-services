@@ -23,7 +23,7 @@ COPY --from=build-stage target/*.jar ecv-payee-service.jar
 COPY ecv-payee-service/opentelemetry-javaagent.jar /opentelemetry-javaagent.jar
 
 COPY ecv-payee-service/src/main/resources/*.properties /application.properties
-COPY secure/*.key /*.key
+COPY ecv-payee-service/secure/*.key /*.key
 
 
 ENTRYPOINT ["java","-Duser.timezone=GMT", "-Dhttps.protocols=TLSv1.1,TLSv1.2,TLSv1.3", "-Djdk.internal.httpclient.disableHostnameVerification=true", "-jar","/ecv-payee-service.jar", "-spring.config.name=ecv-payee-service", "-spring.config.location=file:/application.properties", "spring.profiles.active=dev"]
