@@ -9,7 +9,7 @@ COPY ecv-payee-service/pom.xml ./
 COPY ecv-payee-service/src/ ./src/
 RUN mvn package -DskipTests
 
-FROM openjdk:21-jdk-slim-buster
+FROM openjdk:19-jdk-slim-buster
 WORKDIR /
 RUN apt-get update
 RUN apt-get upgrade -y
