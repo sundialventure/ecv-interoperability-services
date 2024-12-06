@@ -1,0 +1,51 @@
+image: maven:latest
+stages:
+  - package
+  - build_image
+
+variables:
+  MAVEN_OPTS: "-Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository"
+  MAVEN_CLI_OPTS: "-DskipTests --batch-mode --errors --fail-at-end --show-version"
+  CASHE_KEY: "$CI_COMMIT_REF_SLUG"
+  IMAGE_TAG: '$CI_REGISTRY_IMAGE:'
+  RUN_CI_MODULE: "TRUE"
+  RUN_DEPLOY_MODULE: "FALSE"
+  MANIFEST_DIR: "$CI_PROJECT_DIR/manifest/"
+  IMAGE_NAME: registry.gitlab.com/$CI_PROJECT_NAMESPACE/$CI_PROJECT_NAME:dev$CI_PIPELINE_ID
+  DOCKER_REGISTRY: registry.gitlab.com
+  ECR_REGISTRY: $ECR_REGISTRY
+  AWS_REGION: eu-west-2
+  DOCKER_SERVER: https://registry.gitlab.com/v2
+
+cache:
+  paths:
+    - .m2/repository
+
+build-app:
+  stage: package
+  script:
+    - apt-get update
+    - mvn clean package -DskipTests
+  artifacts:
+    untracked: false
+    expire_in: 10 days
+    paths:
+      - "target/*.jar"
+
+build-image:
+  stage: build_image
+  image: docker:stable
+  services:
+    - name: docker:dind
+  script:
+    - adduser --disabled-password --gecos "" builder
+    - adduser builder root
+    - su -l builder
+    - export application_name=$(echo "$APPLICATION_NAME" | tr '[:upper:]' '[:lower:]')
+    - echo "Building... $IMAGE_TAG$application_name image"
+    - su builder -c "docker build -t "$IMAGE_NAME" ."
+
+    - echo registry user "$CI_REGISTRY_USER"
+    - echo registry password "$CI_REGISTRY_PASSWORD"
+    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+    - docker
