@@ -31,7 +31,7 @@ build-app:
     untracked: false
     expire_in: 10 days
     paths:
-      - "target/*.jar"
+      - "ecv-payee-service/target/*.jar"
 
 build-image:
   stage: build_image
