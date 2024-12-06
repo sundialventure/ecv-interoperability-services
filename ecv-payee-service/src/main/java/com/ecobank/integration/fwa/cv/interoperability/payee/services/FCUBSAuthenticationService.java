@@ -2,6 +2,7 @@ package com.ecobank.integration.fwa.cv.interoperability.payee.services;
 
 
 import com.ecobank.integration.fwa.cv.interoperability.payee.clients.FCUBSClient;
+import com.ecobank.integration.fwa.cv.interoperability.payee.clients.reactive.FCUBSClientReactive;
 import com.ecobank.integration.fwa.cv.interoperability.payee.exception.BadRequestException;
 import com.ecobank.integration.fwa.cv.interoperability.payee.model.request.fcubs.FCUBSAccessTokenRequest;
 import com.ecobank.integration.fwa.cv.interoperability.payee.model.response.fcubs.FCUBSAccessTokenResponse;
@@ -10,6 +11,9 @@ import lombok.extern.slf4j.Slf4j;
 import org.javatuples.Pair;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
+import reactor.core.publisher.Mono;
+
+import java.util.concurrent.ExecutionException;
 
 @Slf4j
 @Component("RSAAccessToken")
@@ -20,9 +24,12 @@ public class FCUBSAuthenticationService {
     FCUBSClient client;
 
     @Autowired
+    FCUBSClientReactive reactiveClient;
+
+    @Autowired
     DBService logService;
 
-    public Pair<FCUBSAccessTokenResponse, FCUBSErrorResponse> accessToken(FCUBSAccessTokenRequest request)  {
+    public Mono<Pair<FCUBSAccessTokenResponse, FCUBSErrorResponse>> accessToken(FCUBSAccessTokenRequest request) throws ExecutionException, InterruptedException {
         log.info(request.toString());
 
         if (request.getClientId().isEmpty()) {
@@ -33,15 +40,13 @@ public class FCUBSAuthenticationService {
         }
 
 
-        try{
-            return client.accessToken(request);
-        }catch(Exception ex){
-            log.error(ex.getMessage());
-            //return new Pair<EDSAAccessTokenResponse, EDSAErrorResponse>(null, new EDSAErrorResponse());
-        }
+        return reactiveClient.accessToken(request).map(result -> {
+            return result;
+        }).onErrorResume(Mono::error);
 
 
-        return new Pair<FCUBSAccessTokenResponse, FCUBSErrorResponse>(null, null);
+
+
     }
 
 }

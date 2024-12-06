@@ -106,7 +106,10 @@ public class JsonRoute extends RouteBuilder {
 
             }
         });
- 
+
+        from("reactive-streams:retrieve_info")
+                .log("Received message: ${body}")
+                .bean(PayeeInfoService.class, "getPayeeInfo(${body})");
 
         from("direct:retrieve_info").log("Received body ${body}")
                 .bean(PayeeInfoService.class, "getPayeeInfo(${body})");

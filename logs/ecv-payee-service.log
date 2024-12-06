@@ -1,448 +1,404 @@
-05:45:52.458 [restartedMain] INFO  c.e.i.f.c.i.payee.EcvPayeeService - Starting EcvPayeeService using Java 23 with PID 92397 (/Users/sundayamosun/Documents/Dev/Ecobank/FWA/ECV/instant_payment/sources/ecv-interoperability-services/ecv-payee-service/target/classes started by sundayamosun in /Users/sundayamosun/Documents/Dev/Ecobank/FWA/ECV/instant_payment/sources/ecv-interoperability-services)
-05:45:52.494 [restartedMain] INFO  c.e.i.f.c.i.payee.EcvPayeeService - The following 1 profile is active: "dev"
-05:45:53.680 [restartedMain] WARN  o.s.b.w.s.c.AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: java.lang.IllegalStateException: Error processing condition on org.springframework.boot.autoconfigure.context.PropertyPlaceholderAutoConfiguration.propertySourcesPlaceholderConfigurer
-05:45:53.697 [restartedMain] INFO  o.s.b.a.l.ConditionEvaluationReportLogger - 
-
-Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
-05:45:53.709 [restartedMain] ERROR o.s.boot.SpringApplication - Application run failed
-java.lang.IllegalStateException: Error processing condition on org.springframework.boot.autoconfigure.context.PropertyPlaceholderAutoConfiguration.propertySourcesPlaceholderConfigurer
-	at org.springframework.boot.autoconfigure.condition.SpringBootCondition.matches(SpringBootCondition.java:60)
-	at org.springframework.context.annotation.ConditionEvaluator.shouldSkip(ConditionEvaluator.java:108)
-	at org.springframework.context.annotation.ConfigurationClassBeanDefinitionReader.loadBeanDefinitionsForBeanMethod(ConfigurationClassBeanDefinitionReader.java:183)
-	at org.springframework.context.annotation.ConfigurationClassBeanDefinitionReader.loadBeanDefinitionsForConfigurationClass(ConfigurationClassBeanDefinitionReader.java:144)
-	at org.springframework.context.annotation.ConfigurationClassBeanDefinitionReader.loadBeanDefinitions(ConfigurationClassBeanDefinitionReader.java:120)
-	at org.springframework.context.annotation.ConfigurationClassPostProcessor.processConfigBeanDefinitions(ConfigurationClassPostProcessor.java:429)
-	at org.springframework.context.annotation.ConfigurationClassPostProcessor.postProcessBeanDefinitionRegistry(ConfigurationClassPostProcessor.java:290)
-	at org.springframework.context.support.PostProcessorRegistrationDelegate.invokeBeanDefinitionRegistryPostProcessors(PostProcessorRegistrationDelegate.java:349)
-	at org.springframework.context.support.PostProcessorRegistrationDelegate.invokeBeanFactoryPostProcessors(PostProcessorRegistrationDelegate.java:118)
-	at org.springframework.context.support.AbstractApplicationContext.invokeBeanFactoryPostProcessors(AbstractApplicationContext.java:789)
-	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:607)
-	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146)
-	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:754)
-	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:456)
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:335)
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1363)
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1352)
-	at com.ecobank.integration.fwa.cv.interoperability.payee.EcvPayeeService.main(EcvPayeeService.java:19)
-	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-	at org.springframework.boot.devtools.restart.RestartLauncher.run(RestartLauncher.java:50)
-Caused by: java.lang.IllegalStateException: Failed to introspect Class [com.ecobank.integration.fwa.cv.interoperability.payee.configuration.ReactiveHttpClientConfig] from ClassLoader [org.springframework.boot.devtools.restart.classloader.RestartClassLoader@55fdfa59]
-	at org.springframework.util.ReflectionUtils.getDeclaredMethods(ReflectionUtils.java:483)
-	at org.springframework.util.ReflectionUtils.doWithMethods(ReflectionUtils.java:360)
-	at org.springframework.util.ReflectionUtils.getUniqueDeclaredMethods(ReflectionUtils.java:417)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.lambda$getTypeForFactoryMethod$1(AbstractAutowireCapableBeanFactory.java:750)
-	at java.base/java.util.concurrent.ConcurrentHashMap.computeIfAbsent(ConcurrentHashMap.java:1745)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.getTypeForFactoryMethod(AbstractAutowireCapableBeanFactory.java:749)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.determineTargetType(AbstractAutowireCapableBeanFactory.java:682)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.predictBeanType(AbstractAutowireCapableBeanFactory.java:653)
-	at org.springframework.beans.factory.support.AbstractBeanFactory.isFactoryBean(AbstractBeanFactory.java:1687)
-	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doGetBeanNamesForType(DefaultListableBeanFactory.java:562)
-	at org.springframework.beans.factory.support.DefaultListableBeanFactory.getBeanNamesForType(DefaultListableBeanFactory.java:534)
-	at org.springframework.boot.autoconfigure.condition.OnBeanCondition.collectBeanNamesForType(OnBeanCondition.java:247)
-	at org.springframework.boot.autoconfigure.condition.OnBeanCondition.getBeanNamesForType(OnBeanCondition.java:240)
-	at org.springframework.boot.autoconfigure.condition.OnBeanCondition.getBeanNamesForType(OnBeanCondition.java:230)
-	at org.springframework.boot.autoconfigure.condition.OnBeanCondition.getMatchingBeans(OnBeanCondition.java:183)
-	at org.springframework.boot.autoconfigure.condition.OnBeanCondition.getMatchOutcome(OnBeanCondition.java:158)
-	at org.springframework.boot.autoconfigure.condition.SpringBootCondition.matches(SpringBootCondition.java:47)
-	... 20 common frames omitted
-Caused by: java.lang.NoClassDefFoundError: org/apache/hc/client5/http/impl/async/CloseableHttpAsyncClient
-	at java.base/java.lang.Class.getDeclaredMethods0(Native Method)
-	at java.base/java.lang.Class.privateGetDeclaredMethods(Class.java:3650)
-	at java.base/java.lang.Class.getDeclaredMethods(Class.java:2735)
-	at org.springframework.util.ReflectionUtils.getDeclaredMethods(ReflectionUtils.java:465)
-	... 36 common frames omitted
-Caused by: java.lang.ClassNotFoundException: org.apache.hc.client5.http.impl.async.CloseableHttpAsyncClient
-	at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:641)
-	at java.base/jdk.internal.loader.ClassLoaders$AppClassLoader.loadClass(ClassLoaders.java:188)
-	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:528)
-	at java.base/java.lang.Class.forName0(Native Method)
-	at java.base/java.lang.Class.forName(Class.java:578)
-	at java.base/java.lang.Class.forName(Class.java:557)
-	at org.springframework.boot.devtools.restart.classloader.RestartClassLoader.loadClass(RestartClassLoader.java:121)
-	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:528)
-	... 40 common frames omitted
-05:46:00.930 [restartedMain] INFO  c.e.i.f.c.i.payee.EcvPayeeService - Starting EcvPayeeService using Java 23 with PID 92397 (/Users/sundayamosun/Documents/Dev/Ecobank/FWA/ECV/instant_payment/sources/ecv-interoperability-services/ecv-payee-service/target/classes started by sundayamosun in /Users/sundayamosun/Documents/Dev/Ecobank/FWA/ECV/instant_payment/sources/ecv-interoperability-services)
-05:46:00.931 [restartedMain] INFO  c.e.i.f.c.i.payee.EcvPayeeService - The following 1 profile is active: "dev"
-05:46:01.381 [restartedMain] WARN  o.s.b.w.s.c.AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: java.lang.IllegalStateException: Error processing condition on org.springframework.boot.autoconfigure.context.PropertyPlaceholderAutoConfiguration.propertySourcesPlaceholderConfigurer
-05:46:01.384 [restartedMain] INFO  o.s.b.a.l.ConditionEvaluationReportLogger - 
-
-Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
-05:46:01.388 [restartedMain] ERROR o.s.boot.SpringApplication - Application run failed
-java.lang.IllegalStateException: Error processing condition on org.springframework.boot.autoconfigure.context.PropertyPlaceholderAutoConfiguration.propertySourcesPlaceholderConfigurer
-	at org.springframework.boot.autoconfigure.condition.SpringBootCondition.matches(SpringBootCondition.java:60)
-	at org.springframework.context.annotation.ConditionEvaluator.shouldSkip(ConditionEvaluator.java:108)
-	at org.springframework.context.annotation.ConfigurationClassBeanDefinitionReader.loadBeanDefinitionsForBeanMethod(ConfigurationClassBeanDefinitionReader.java:183)
-	at org.springframework.context.annotation.ConfigurationClassBeanDefinitionReader.loadBeanDefinitionsForConfigurationClass(ConfigurationClassBeanDefinitionReader.java:144)
-	at org.springframework.context.annotation.ConfigurationClassBeanDefinitionReader.loadBeanDefinitions(ConfigurationClassBeanDefinitionReader.java:120)
-	at org.springframework.context.annotation.ConfigurationClassPostProcessor.processConfigBeanDefinitions(ConfigurationClassPostProcessor.java:429)
-	at org.springframework.context.annotation.ConfigurationClassPostProcessor.postProcessBeanDefinitionRegistry(ConfigurationClassPostProcessor.java:290)
-	at org.springframework.context.support.PostProcessorRegistrationDelegate.invokeBeanDefinitionRegistryPostProcessors(PostProcessorRegistrationDelegate.java:349)
-	at org.springframework.context.support.PostProcessorRegistrationDelegate.invokeBeanFactoryPostProcessors(PostProcessorRegistrationDelegate.java:118)
-	at org.springframework.context.support.AbstractApplicationContext.invokeBeanFactoryPostProcessors(AbstractApplicationContext.java:789)
-	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:607)
-	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146)
-	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:754)
-	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:456)
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:335)
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1363)
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1352)
-	at com.ecobank.integration.fwa.cv.interoperability.payee.EcvPayeeService.main(EcvPayeeService.java:19)
-	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-	at org.springframework.boot.devtools.restart.RestartLauncher.run(RestartLauncher.java:50)
-Caused by: java.lang.IllegalStateException: Failed to introspect Class [com.ecobank.integration.fwa.cv.interoperability.payee.configuration.ReactiveHttpClientConfig] from ClassLoader [org.springframework.boot.devtools.restart.classloader.RestartClassLoader@4015b0d9]
-	at org.springframework.util.ReflectionUtils.getDeclaredMethods(ReflectionUtils.java:483)
-	at org.springframework.util.ReflectionUtils.doWithMethods(ReflectionUtils.java:360)
-	at org.springframework.util.ReflectionUtils.getUniqueDeclaredMethods(ReflectionUtils.java:417)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.lambda$getTypeForFactoryMethod$1(AbstractAutowireCapableBeanFactory.java:750)
-	at java.base/java.util.concurrent.ConcurrentHashMap.computeIfAbsent(ConcurrentHashMap.java:1713)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.getTypeForFactoryMethod(AbstractAutowireCapableBeanFactory.java:749)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.determineTargetType(AbstractAutowireCapableBeanFactory.java:682)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.predictBeanType(AbstractAutowireCapableBeanFactory.java:653)
-	at org.springframework.beans.factory.support.AbstractBeanFactory.isFactoryBean(AbstractBeanFactory.java:1687)
-	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doGetBeanNamesForType(DefaultListableBeanFactory.java:562)
-	at org.springframework.beans.factory.support.DefaultListableBeanFactory.getBeanNamesForType(DefaultListableBeanFactory.java:534)
-	at org.springframework.boot.autoconfigure.condition.OnBeanCondition.collectBeanNamesForType(OnBeanCondition.java:247)
-	at org.springframework.boot.autoconfigure.condition.OnBeanCondition.getBeanNamesForType(OnBeanCondition.java:240)
-	at org.springframework.boot.autoconfigure.condition.OnBeanCondition.getBeanNamesForType(OnBeanCondition.java:230)
-	at org.springframework.boot.autoconfigure.condition.OnBeanCondition.getMatchingBeans(OnBeanCondition.java:183)
-	at org.springframework.boot.autoconfigure.condition.OnBeanCondition.getMatchOutcome(OnBeanCondition.java:158)
-	at org.springframework.boot.autoconfigure.condition.SpringBootCondition.matches(SpringBootCondition.java:47)
-	... 20 common frames omitted
-Caused by: java.lang.NoClassDefFoundError: org/apache/hc/client5/http/impl/async/CloseableHttpAsyncClient
-	at java.base/java.lang.Class.getDeclaredMethods0(Native Method)
-	at java.base/java.lang.Class.privateGetDeclaredMethods(Class.java:3650)
-	at java.base/java.lang.Class.getDeclaredMethods(Class.java:2735)
-	at org.springframework.util.ReflectionUtils.getDeclaredMethods(ReflectionUtils.java:465)
-	... 36 common frames omitted
-Caused by: java.lang.ClassNotFoundException: org.apache.hc.client5.http.impl.async.CloseableHttpAsyncClient
-	at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:641)
-	at java.base/jdk.internal.loader.ClassLoaders$AppClassLoader.loadClass(ClassLoaders.java:188)
-	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:528)
-	at java.base/java.lang.Class.forName0(Native Method)
-	at java.base/java.lang.Class.forName(Class.java:578)
-	at java.base/java.lang.Class.forName(Class.java:557)
-	at org.springframework.boot.devtools.restart.classloader.RestartClassLoader.loadClass(RestartClassLoader.java:121)
-	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:528)
-	... 40 common frames omitted
-05:46:03.088 [restartedMain] INFO  c.e.i.f.c.i.payee.EcvPayeeService - Starting EcvPayeeService using Java 23 with PID 92397 (/Users/sundayamosun/Documents/Dev/Ecobank/FWA/ECV/instant_payment/sources/ecv-interoperability-services/ecv-payee-service/target/classes started by sundayamosun in /Users/sundayamosun/Documents/Dev/Ecobank/FWA/ECV/instant_payment/sources/ecv-interoperability-services)
-05:46:03.089 [restartedMain] INFO  c.e.i.f.c.i.payee.EcvPayeeService - The following 1 profile is active: "dev"
-05:46:03.313 [restartedMain] WARN  o.s.b.w.s.c.AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: java.lang.IllegalStateException: Error processing condition on org.springframework.boot.autoconfigure.context.PropertyPlaceholderAutoConfiguration.propertySourcesPlaceholderConfigurer
-05:46:03.316 [restartedMain] INFO  o.s.b.a.l.ConditionEvaluationReportLogger - 
-
-Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
-05:46:03.317 [restartedMain] ERROR o.s.boot.SpringApplication - Application run failed
-java.lang.IllegalStateException: Error processing condition on org.springframework.boot.autoconfigure.context.PropertyPlaceholderAutoConfiguration.propertySourcesPlaceholderConfigurer
-	at org.springframework.boot.autoconfigure.condition.SpringBootCondition.matches(SpringBootCondition.java:60)
-	at org.springframework.context.annotation.ConditionEvaluator.shouldSkip(ConditionEvaluator.java:108)
-	at org.springframework.context.annotation.ConfigurationClassBeanDefinitionReader.loadBeanDefinitionsForBeanMethod(ConfigurationClassBeanDefinitionReader.java:183)
-	at org.springframework.context.annotation.ConfigurationClassBeanDefinitionReader.loadBeanDefinitionsForConfigurationClass(ConfigurationClassBeanDefinitionReader.java:144)
-	at org.springframework.context.annotation.ConfigurationClassBeanDefinitionReader.loadBeanDefinitions(ConfigurationClassBeanDefinitionReader.java:120)
-	at org.springframework.context.annotation.ConfigurationClassPostProcessor.processConfigBeanDefinitions(ConfigurationClassPostProcessor.java:429)
-	at org.springframework.context.annotation.ConfigurationClassPostProcessor.postProcessBeanDefinitionRegistry(ConfigurationClassPostProcessor.java:290)
-	at org.springframework.context.support.PostProcessorRegistrationDelegate.invokeBeanDefinitionRegistryPostProcessors(PostProcessorRegistrationDelegate.java:349)
-	at org.springframework.context.support.PostProcessorRegistrationDelegate.invokeBeanFactoryPostProcessors(PostProcessorRegistrationDelegate.java:118)
-	at org.springframework.context.support.AbstractApplicationContext.invokeBeanFactoryPostProcessors(AbstractApplicationContext.java:789)
-	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:607)
-	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146)
-	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:754)
-	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:456)
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:335)
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1363)
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1352)
-	at com.ecobank.integration.fwa.cv.interoperability.payee.EcvPayeeService.main(EcvPayeeService.java:19)
-	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-	at org.springframework.boot.devtools.restart.RestartLauncher.run(RestartLauncher.java:50)
-Caused by: java.lang.IllegalStateException: Failed to introspect Class [com.ecobank.integration.fwa.cv.interoperability.payee.configuration.ReactiveHttpClientConfig] from ClassLoader [org.springframework.boot.devtools.restart.classloader.RestartClassLoader@424c9d68]
-	at org.springframework.util.ReflectionUtils.getDeclaredMethods(ReflectionUtils.java:483)
-	at org.springframework.util.ReflectionUtils.doWithMethods(ReflectionUtils.java:360)
-	at org.springframework.util.ReflectionUtils.getUniqueDeclaredMethods(ReflectionUtils.java:417)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.lambda$getTypeForFactoryMethod$1(AbstractAutowireCapableBeanFactory.java:750)
-	at java.base/java.util.concurrent.ConcurrentHashMap.computeIfAbsent(ConcurrentHashMap.java:1713)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.getTypeForFactoryMethod(AbstractAutowireCapableBeanFactory.java:749)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.determineTargetType(AbstractAutowireCapableBeanFactory.java:682)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.predictBeanType(AbstractAutowireCapableBeanFactory.java:653)
-	at org.springframework.beans.factory.support.AbstractBeanFactory.isFactoryBean(AbstractBeanFactory.java:1687)
-	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doGetBeanNamesForType(DefaultListableBeanFactory.java:562)
-	at org.springframework.beans.factory.support.DefaultListableBeanFactory.getBeanNamesForType(DefaultListableBeanFactory.java:534)
-	at org.springframework.boot.autoconfigure.condition.OnBeanCondition.collectBeanNamesForType(OnBeanCondition.java:247)
-	at org.springframework.boot.autoconfigure.condition.OnBeanCondition.getBeanNamesForType(OnBeanCondition.java:240)
-	at org.springframework.boot.autoconfigure.condition.OnBeanCondition.getBeanNamesForType(OnBeanCondition.java:230)
-	at org.springframework.boot.autoconfigure.condition.OnBeanCondition.getMatchingBeans(OnBeanCondition.java:183)
-	at org.springframework.boot.autoconfigure.condition.OnBeanCondition.getMatchOutcome(OnBeanCondition.java:158)
-	at org.springframework.boot.autoconfigure.condition.SpringBootCondition.matches(SpringBootCondition.java:47)
-	... 20 common frames omitted
-Caused by: java.lang.NoClassDefFoundError: org/apache/hc/client5/http/impl/async/CloseableHttpAsyncClient
-	at java.base/java.lang.Class.getDeclaredMethods0(Native Method)
-	at java.base/java.lang.Class.privateGetDeclaredMethods(Class.java:3650)
-	at java.base/java.lang.Class.getDeclaredMethods(Class.java:2735)
-	at org.springframework.util.ReflectionUtils.getDeclaredMethods(ReflectionUtils.java:465)
-	... 36 common frames omitted
-Caused by: java.lang.ClassNotFoundException: org.apache.hc.client5.http.impl.async.CloseableHttpAsyncClient
-	at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:641)
-	at java.base/jdk.internal.loader.ClassLoaders$AppClassLoader.loadClass(ClassLoaders.java:188)
-	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:528)
-	at java.base/java.lang.Class.forName0(Native Method)
-	at java.base/java.lang.Class.forName(Class.java:578)
-	at java.base/java.lang.Class.forName(Class.java:557)
-	at org.springframework.boot.devtools.restart.classloader.RestartClassLoader.loadClass(RestartClassLoader.java:121)
-	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:528)
-	... 40 common frames omitted
-06:37:30.126 [restartedMain] INFO  c.e.i.f.c.i.payee.EcvPayeeService - Starting EcvPayeeService using Java 23 with PID 92397 (/Users/sundayamosun/Documents/Dev/Ecobank/FWA/ECV/instant_payment/sources/ecv-interoperability-services/ecv-payee-service/target/classes started by sundayamosun in /Users/sundayamosun/Documents/Dev/Ecobank/FWA/ECV/instant_payment/sources/ecv-interoperability-services)
-06:37:30.144 [restartedMain] INFO  c.e.i.f.c.i.payee.EcvPayeeService - The following 1 profile is active: "dev"
-06:37:30.704 [restartedMain] WARN  o.s.b.w.s.c.AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: java.lang.IllegalStateException: Error processing condition on org.springframework.boot.autoconfigure.context.PropertyPlaceholderAutoConfiguration.propertySourcesPlaceholderConfigurer
-06:37:30.714 [restartedMain] INFO  o.s.b.a.l.ConditionEvaluationReportLogger - 
-
-Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
-06:37:30.720 [restartedMain] ERROR o.s.boot.SpringApplication - Application run failed
-java.lang.IllegalStateException: Error processing condition on org.springframework.boot.autoconfigure.context.PropertyPlaceholderAutoConfiguration.propertySourcesPlaceholderConfigurer
-	at org.springframework.boot.autoconfigure.condition.SpringBootCondition.matches(SpringBootCondition.java:60)
-	at org.springframework.context.annotation.ConditionEvaluator.shouldSkip(ConditionEvaluator.java:108)
-	at org.springframework.context.annotation.ConfigurationClassBeanDefinitionReader.loadBeanDefinitionsForBeanMethod(ConfigurationClassBeanDefinitionReader.java:183)
-	at org.springframework.context.annotation.ConfigurationClassBeanDefinitionReader.loadBeanDefinitionsForConfigurationClass(ConfigurationClassBeanDefinitionReader.java:144)
-	at org.springframework.context.annotation.ConfigurationClassBeanDefinitionReader.loadBeanDefinitions(ConfigurationClassBeanDefinitionReader.java:120)
-	at org.springframework.context.annotation.ConfigurationClassPostProcessor.processConfigBeanDefinitions(ConfigurationClassPostProcessor.java:429)
-	at org.springframework.context.annotation.ConfigurationClassPostProcessor.postProcessBeanDefinitionRegistry(ConfigurationClassPostProcessor.java:290)
-	at org.springframework.context.support.PostProcessorRegistrationDelegate.invokeBeanDefinitionRegistryPostProcessors(PostProcessorRegistrationDelegate.java:349)
-	at org.springframework.context.support.PostProcessorRegistrationDelegate.invokeBeanFactoryPostProcessors(PostProcessorRegistrationDelegate.java:118)
-	at org.springframework.context.support.AbstractApplicationContext.invokeBeanFactoryPostProcessors(AbstractApplicationContext.java:789)
-	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:607)
-	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146)
-	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:754)
-	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:456)
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:335)
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1363)
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1352)
-	at com.ecobank.integration.fwa.cv.interoperability.payee.EcvPayeeService.main(EcvPayeeService.java:19)
-	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-	at org.springframework.boot.devtools.restart.RestartLauncher.run(RestartLauncher.java:50)
-Caused by: java.lang.IllegalStateException: Failed to introspect Class [com.ecobank.integration.fwa.cv.interoperability.payee.configuration.ReactiveHttpClientConfig] from ClassLoader [org.springframework.boot.devtools.restart.classloader.RestartClassLoader@53677496]
-	at org.springframework.util.ReflectionUtils.getDeclaredMethods(ReflectionUtils.java:483)
-	at org.springframework.util.ReflectionUtils.doWithMethods(ReflectionUtils.java:360)
-	at org.springframework.util.ReflectionUtils.getUniqueDeclaredMethods(ReflectionUtils.java:417)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.lambda$getTypeForFactoryMethod$1(AbstractAutowireCapableBeanFactory.java:750)
-	at java.base/java.util.concurrent.ConcurrentHashMap.computeIfAbsent(ConcurrentHashMap.java:1713)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.getTypeForFactoryMethod(AbstractAutowireCapableBeanFactory.java:749)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.determineTargetType(AbstractAutowireCapableBeanFactory.java:682)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.predictBeanType(AbstractAutowireCapableBeanFactory.java:653)
-	at org.springframework.beans.factory.support.AbstractBeanFactory.isFactoryBean(AbstractBeanFactory.java:1687)
-	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doGetBeanNamesForType(DefaultListableBeanFactory.java:562)
-	at org.springframework.beans.factory.support.DefaultListableBeanFactory.getBeanNamesForType(DefaultListableBeanFactory.java:534)
-	at org.springframework.boot.autoconfigure.condition.OnBeanCondition.collectBeanNamesForType(OnBeanCondition.java:247)
-	at org.springframework.boot.autoconfigure.condition.OnBeanCondition.getBeanNamesForType(OnBeanCondition.java:240)
-	at org.springframework.boot.autoconfigure.condition.OnBeanCondition.getBeanNamesForType(OnBeanCondition.java:230)
-	at org.springframework.boot.autoconfigure.condition.OnBeanCondition.getMatchingBeans(OnBeanCondition.java:183)
-	at org.springframework.boot.autoconfigure.condition.OnBeanCondition.getMatchOutcome(OnBeanCondition.java:158)
-	at org.springframework.boot.autoconfigure.condition.SpringBootCondition.matches(SpringBootCondition.java:47)
-	... 20 common frames omitted
-Caused by: java.lang.NoClassDefFoundError: org/apache/hc/client5/http/impl/async/CloseableHttpAsyncClient
-	at java.base/java.lang.Class.getDeclaredMethods0(Native Method)
-	at java.base/java.lang.Class.privateGetDeclaredMethods(Class.java:3650)
-	at java.base/java.lang.Class.getDeclaredMethods(Class.java:2735)
-	at org.springframework.util.ReflectionUtils.getDeclaredMethods(ReflectionUtils.java:465)
-	... 36 common frames omitted
-Caused by: java.lang.ClassNotFoundException: org.apache.hc.client5.http.impl.async.CloseableHttpAsyncClient
-	at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:641)
-	at java.base/jdk.internal.loader.ClassLoaders$AppClassLoader.loadClass(ClassLoaders.java:188)
-	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:528)
-	at java.base/java.lang.Class.forName0(Native Method)
-	at java.base/java.lang.Class.forName(Class.java:578)
-	at java.base/java.lang.Class.forName(Class.java:557)
-	at org.springframework.boot.devtools.restart.classloader.RestartClassLoader.loadClass(RestartClassLoader.java:121)
-	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:528)
-	... 40 common frames omitted
-06:37:32.334 [restartedMain] INFO  c.e.i.f.c.i.payee.EcvPayeeService - Starting EcvPayeeService using Java 23 with PID 92397 (/Users/sundayamosun/Documents/Dev/Ecobank/FWA/ECV/instant_payment/sources/ecv-interoperability-services/ecv-payee-service/target/classes started by sundayamosun in /Users/sundayamosun/Documents/Dev/Ecobank/FWA/ECV/instant_payment/sources/ecv-interoperability-services)
-06:37:32.334 [restartedMain] INFO  c.e.i.f.c.i.payee.EcvPayeeService - The following 1 profile is active: "dev"
-06:37:32.525 [restartedMain] WARN  o.s.b.w.s.c.AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: java.lang.IllegalStateException: Error processing condition on org.springframework.boot.autoconfigure.context.PropertyPlaceholderAutoConfiguration.propertySourcesPlaceholderConfigurer
-06:37:32.530 [restartedMain] INFO  o.s.b.a.l.ConditionEvaluationReportLogger - 
-
-Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
-06:37:32.534 [restartedMain] ERROR o.s.boot.SpringApplication - Application run failed
-java.lang.IllegalStateException: Error processing condition on org.springframework.boot.autoconfigure.context.PropertyPlaceholderAutoConfiguration.propertySourcesPlaceholderConfigurer
-	at org.springframework.boot.autoconfigure.condition.SpringBootCondition.matches(SpringBootCondition.java:60)
-	at org.springframework.context.annotation.ConditionEvaluator.shouldSkip(ConditionEvaluator.java:108)
-	at org.springframework.context.annotation.ConfigurationClassBeanDefinitionReader.loadBeanDefinitionsForBeanMethod(ConfigurationClassBeanDefinitionReader.java:183)
-	at org.springframework.context.annotation.ConfigurationClassBeanDefinitionReader.loadBeanDefinitionsForConfigurationClass(ConfigurationClassBeanDefinitionReader.java:144)
-	at org.springframework.context.annotation.ConfigurationClassBeanDefinitionReader.loadBeanDefinitions(ConfigurationClassBeanDefinitionReader.java:120)
-	at org.springframework.context.annotation.ConfigurationClassPostProcessor.processConfigBeanDefinitions(ConfigurationClassPostProcessor.java:429)
-	at org.springframework.context.annotation.ConfigurationClassPostProcessor.postProcessBeanDefinitionRegistry(ConfigurationClassPostProcessor.java:290)
-	at org.springframework.context.support.PostProcessorRegistrationDelegate.invokeBeanDefinitionRegistryPostProcessors(PostProcessorRegistrationDelegate.java:349)
-	at org.springframework.context.support.PostProcessorRegistrationDelegate.invokeBeanFactoryPostProcessors(PostProcessorRegistrationDelegate.java:118)
-	at org.springframework.context.support.AbstractApplicationContext.invokeBeanFactoryPostProcessors(AbstractApplicationContext.java:789)
-	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:607)
-	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146)
-	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:754)
-	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:456)
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:335)
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1363)
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1352)
-	at com.ecobank.integration.fwa.cv.interoperability.payee.EcvPayeeService.main(EcvPayeeService.java:19)
-	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-	at org.springframework.boot.devtools.restart.RestartLauncher.run(RestartLauncher.java:50)
-Caused by: java.lang.IllegalStateException: Failed to introspect Class [com.ecobank.integration.fwa.cv.interoperability.payee.configuration.ReactiveHttpClientConfig] from ClassLoader [org.springframework.boot.devtools.restart.classloader.RestartClassLoader@69726391]
-	at org.springframework.util.ReflectionUtils.getDeclaredMethods(ReflectionUtils.java:483)
-	at org.springframework.util.ReflectionUtils.doWithMethods(ReflectionUtils.java:360)
-	at org.springframework.util.ReflectionUtils.getUniqueDeclaredMethods(ReflectionUtils.java:417)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.lambda$getTypeForFactoryMethod$1(AbstractAutowireCapableBeanFactory.java:750)
-	at java.base/java.util.concurrent.ConcurrentHashMap.computeIfAbsent(ConcurrentHashMap.java:1713)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.getTypeForFactoryMethod(AbstractAutowireCapableBeanFactory.java:749)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.determineTargetType(AbstractAutowireCapableBeanFactory.java:682)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.predictBeanType(AbstractAutowireCapableBeanFactory.java:653)
-	at org.springframework.beans.factory.support.AbstractBeanFactory.isFactoryBean(AbstractBeanFactory.java:1687)
-	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doGetBeanNamesForType(DefaultListableBeanFactory.java:562)
-	at org.springframework.beans.factory.support.DefaultListableBeanFactory.getBeanNamesForType(DefaultListableBeanFactory.java:534)
-	at org.springframework.boot.autoconfigure.condition.OnBeanCondition.collectBeanNamesForType(OnBeanCondition.java:247)
-	at org.springframework.boot.autoconfigure.condition.OnBeanCondition.getBeanNamesForType(OnBeanCondition.java:240)
-	at org.springframework.boot.autoconfigure.condition.OnBeanCondition.getBeanNamesForType(OnBeanCondition.java:230)
-	at org.springframework.boot.autoconfigure.condition.OnBeanCondition.getMatchingBeans(OnBeanCondition.java:183)
-	at org.springframework.boot.autoconfigure.condition.OnBeanCondition.getMatchOutcome(OnBeanCondition.java:158)
-	at org.springframework.boot.autoconfigure.condition.SpringBootCondition.matches(SpringBootCondition.java:47)
-	... 20 common frames omitted
-Caused by: java.lang.NoClassDefFoundError: org/apache/hc/client5/http/impl/async/CloseableHttpAsyncClient
-	at java.base/java.lang.Class.getDeclaredMethods0(Native Method)
-	at java.base/java.lang.Class.privateGetDeclaredMethods(Class.java:3650)
-	at java.base/java.lang.Class.getDeclaredMethods(Class.java:2735)
-	at org.springframework.util.ReflectionUtils.getDeclaredMethods(ReflectionUtils.java:465)
-	... 36 common frames omitted
-Caused by: java.lang.ClassNotFoundException: org.apache.hc.client5.http.impl.async.CloseableHttpAsyncClient
-	at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:641)
-	at java.base/jdk.internal.loader.ClassLoaders$AppClassLoader.loadClass(ClassLoaders.java:188)
-	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:528)
-	at java.base/java.lang.Class.forName0(Native Method)
-	at java.base/java.lang.Class.forName(Class.java:578)
-	at java.base/java.lang.Class.forName(Class.java:557)
-	at org.springframework.boot.devtools.restart.classloader.RestartClassLoader.loadClass(RestartClassLoader.java:121)
-	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:528)
-	... 40 common frames omitted
-06:53:58.606 [restartedMain] INFO  c.e.i.f.c.i.payee.EcvPayeeService - Starting EcvPayeeService using Java 23 with PID 92397 (/Users/sundayamosun/Documents/Dev/Ecobank/FWA/ECV/instant_payment/sources/ecv-interoperability-services/ecv-payee-service/target/classes started by sundayamosun in /Users/sundayamosun/Documents/Dev/Ecobank/FWA/ECV/instant_payment/sources/ecv-interoperability-services)
-06:53:58.609 [restartedMain] INFO  c.e.i.f.c.i.payee.EcvPayeeService - The following 1 profile is active: "dev"
-06:53:59.207 [restartedMain] WARN  o.s.b.w.s.c.AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: java.lang.IllegalStateException: Error processing condition on org.springframework.boot.autoconfigure.context.PropertyPlaceholderAutoConfiguration.propertySourcesPlaceholderConfigurer
-06:53:59.212 [restartedMain] INFO  o.s.b.a.l.ConditionEvaluationReportLogger - 
-
-Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
-06:53:59.218 [restartedMain] ERROR o.s.boot.SpringApplication - Application run failed
-java.lang.IllegalStateException: Error processing condition on org.springframework.boot.autoconfigure.context.PropertyPlaceholderAutoConfiguration.propertySourcesPlaceholderConfigurer
-	at org.springframework.boot.autoconfigure.condition.SpringBootCondition.matches(SpringBootCondition.java:60)
-	at org.springframework.context.annotation.ConditionEvaluator.shouldSkip(ConditionEvaluator.java:108)
-	at org.springframework.context.annotation.ConfigurationClassBeanDefinitionReader.loadBeanDefinitionsForBeanMethod(ConfigurationClassBeanDefinitionReader.java:183)
-	at org.springframework.context.annotation.ConfigurationClassBeanDefinitionReader.loadBeanDefinitionsForConfigurationClass(ConfigurationClassBeanDefinitionReader.java:144)
-	at org.springframework.context.annotation.ConfigurationClassBeanDefinitionReader.loadBeanDefinitions(ConfigurationClassBeanDefinitionReader.java:120)
-	at org.springframework.context.annotation.ConfigurationClassPostProcessor.processConfigBeanDefinitions(ConfigurationClassPostProcessor.java:429)
-	at org.springframework.context.annotation.ConfigurationClassPostProcessor.postProcessBeanDefinitionRegistry(ConfigurationClassPostProcessor.java:290)
-	at org.springframework.context.support.PostProcessorRegistrationDelegate.invokeBeanDefinitionRegistryPostProcessors(PostProcessorRegistrationDelegate.java:349)
-	at org.springframework.context.support.PostProcessorRegistrationDelegate.invokeBeanFactoryPostProcessors(PostProcessorRegistrationDelegate.java:118)
-	at org.springframework.context.support.AbstractApplicationContext.invokeBeanFactoryPostProcessors(AbstractApplicationContext.java:789)
-	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:607)
-	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146)
-	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:754)
-	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:456)
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:335)
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1363)
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1352)
-	at com.ecobank.integration.fwa.cv.interoperability.payee.EcvPayeeService.main(EcvPayeeService.java:19)
-	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-	at org.springframework.boot.devtools.restart.RestartLauncher.run(RestartLauncher.java:50)
-Caused by: java.lang.IllegalStateException: Failed to introspect Class [com.ecobank.integration.fwa.cv.interoperability.payee.configuration.ReactiveHttpClientConfig] from ClassLoader [org.springframework.boot.devtools.restart.classloader.RestartClassLoader@48c851e]
-	at org.springframework.util.ReflectionUtils.getDeclaredMethods(ReflectionUtils.java:483)
-	at org.springframework.util.ReflectionUtils.doWithMethods(ReflectionUtils.java:360)
-	at org.springframework.util.ReflectionUtils.getUniqueDeclaredMethods(ReflectionUtils.java:417)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.lambda$getTypeForFactoryMethod$1(AbstractAutowireCapableBeanFactory.java:750)
-	at java.base/java.util.concurrent.ConcurrentHashMap.computeIfAbsent(ConcurrentHashMap.java:1713)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.getTypeForFactoryMethod(AbstractAutowireCapableBeanFactory.java:749)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.determineTargetType(AbstractAutowireCapableBeanFactory.java:682)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.predictBeanType(AbstractAutowireCapableBeanFactory.java:653)
-	at org.springframework.beans.factory.support.AbstractBeanFactory.isFactoryBean(AbstractBeanFactory.java:1687)
-	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doGetBeanNamesForType(DefaultListableBeanFactory.java:562)
-	at org.springframework.beans.factory.support.DefaultListableBeanFactory.getBeanNamesForType(DefaultListableBeanFactory.java:534)
-	at org.springframework.boot.autoconfigure.condition.OnBeanCondition.collectBeanNamesForType(OnBeanCondition.java:247)
-	at org.springframework.boot.autoconfigure.condition.OnBeanCondition.getBeanNamesForType(OnBeanCondition.java:240)
-	at org.springframework.boot.autoconfigure.condition.OnBeanCondition.getBeanNamesForType(OnBeanCondition.java:230)
-	at org.springframework.boot.autoconfigure.condition.OnBeanCondition.getMatchingBeans(OnBeanCondition.java:183)
-	at org.springframework.boot.autoconfigure.condition.OnBeanCondition.getMatchOutcome(OnBeanCondition.java:158)
-	at org.springframework.boot.autoconfigure.condition.SpringBootCondition.matches(SpringBootCondition.java:47)
-	... 20 common frames omitted
-Caused by: java.lang.NoClassDefFoundError: org/apache/hc/client5/http/impl/async/CloseableHttpAsyncClient
-	at java.base/java.lang.Class.getDeclaredMethods0(Native Method)
-	at java.base/java.lang.Class.privateGetDeclaredMethods(Class.java:3650)
-	at java.base/java.lang.Class.getDeclaredMethods(Class.java:2735)
-	at org.springframework.util.ReflectionUtils.getDeclaredMethods(ReflectionUtils.java:465)
-	... 36 common frames omitted
-Caused by: java.lang.ClassNotFoundException: org.apache.hc.client5.http.impl.async.CloseableHttpAsyncClient
-	at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:641)
-	at java.base/jdk.internal.loader.ClassLoaders$AppClassLoader.loadClass(ClassLoaders.java:188)
-	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:528)
-	at java.base/java.lang.Class.forName0(Native Method)
-	at java.base/java.lang.Class.forName(Class.java:578)
-	at java.base/java.lang.Class.forName(Class.java:557)
-	at org.springframework.boot.devtools.restart.classloader.RestartClassLoader.loadClass(RestartClassLoader.java:121)
-	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:528)
-	... 40 common frames omitted
-06:54:01.306 [restartedMain] INFO  c.e.i.f.c.i.payee.EcvPayeeService - Starting EcvPayeeService using Java 23 with PID 92397 (/Users/sundayamosun/Documents/Dev/Ecobank/FWA/ECV/instant_payment/sources/ecv-interoperability-services/ecv-payee-service/target/classes started by sundayamosun in /Users/sundayamosun/Documents/Dev/Ecobank/FWA/ECV/instant_payment/sources/ecv-interoperability-services)
-06:54:01.308 [restartedMain] INFO  c.e.i.f.c.i.payee.EcvPayeeService - The following 1 profile is active: "dev"
-06:54:02.217 [restartedMain] WARN  o.s.b.w.s.c.AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: java.lang.IllegalStateException: Error processing condition on org.springframework.boot.autoconfigure.context.PropertyPlaceholderAutoConfiguration.propertySourcesPlaceholderConfigurer
-06:54:02.220 [restartedMain] INFO  o.s.b.a.l.ConditionEvaluationReportLogger - 
-
-Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
-06:54:02.220 [restartedMain] ERROR o.s.boot.SpringApplication - Application run failed
-java.lang.IllegalStateException: Error processing condition on org.springframework.boot.autoconfigure.context.PropertyPlaceholderAutoConfiguration.propertySourcesPlaceholderConfigurer
-	at org.springframework.boot.autoconfigure.condition.SpringBootCondition.matches(SpringBootCondition.java:60)
-	at org.springframework.context.annotation.ConditionEvaluator.shouldSkip(ConditionEvaluator.java:108)
-	at org.springframework.context.annotation.ConfigurationClassBeanDefinitionReader.loadBeanDefinitionsForBeanMethod(ConfigurationClassBeanDefinitionReader.java:183)
-	at org.springframework.context.annotation.ConfigurationClassBeanDefinitionReader.loadBeanDefinitionsForConfigurationClass(ConfigurationClassBeanDefinitionReader.java:144)
-	at org.springframework.context.annotation.ConfigurationClassBeanDefinitionReader.loadBeanDefinitions(ConfigurationClassBeanDefinitionReader.java:120)
-	at org.springframework.context.annotation.ConfigurationClassPostProcessor.processConfigBeanDefinitions(ConfigurationClassPostProcessor.java:429)
-	at org.springframework.context.annotation.ConfigurationClassPostProcessor.postProcessBeanDefinitionRegistry(ConfigurationClassPostProcessor.java:290)
-	at org.springframework.context.support.PostProcessorRegistrationDelegate.invokeBeanDefinitionRegistryPostProcessors(PostProcessorRegistrationDelegate.java:349)
-	at org.springframework.context.support.PostProcessorRegistrationDelegate.invokeBeanFactoryPostProcessors(PostProcessorRegistrationDelegate.java:118)
-	at org.springframework.context.support.AbstractApplicationContext.invokeBeanFactoryPostProcessors(AbstractApplicationContext.java:789)
-	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:607)
-	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146)
-	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:754)
-	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:456)
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:335)
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1363)
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1352)
-	at com.ecobank.integration.fwa.cv.interoperability.payee.EcvPayeeService.main(EcvPayeeService.java:19)
-	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-	at org.springframework.boot.devtools.restart.RestartLauncher.run(RestartLauncher.java:50)
-Caused by: java.lang.IllegalStateException: Failed to introspect Class [com.ecobank.integration.fwa.cv.interoperability.payee.configuration.ReactiveHttpClientConfig] from ClassLoader [org.springframework.boot.devtools.restart.classloader.RestartClassLoader@220dff3a]
-	at org.springframework.util.ReflectionUtils.getDeclaredMethods(ReflectionUtils.java:483)
-	at org.springframework.util.ReflectionUtils.doWithMethods(ReflectionUtils.java:360)
-	at org.springframework.util.ReflectionUtils.getUniqueDeclaredMethods(ReflectionUtils.java:417)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.lambda$getTypeForFactoryMethod$1(AbstractAutowireCapableBeanFactory.java:750)
-	at java.base/java.util.concurrent.ConcurrentHashMap.computeIfAbsent(ConcurrentHashMap.java:1713)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.getTypeForFactoryMethod(AbstractAutowireCapableBeanFactory.java:749)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.determineTargetType(AbstractAutowireCapableBeanFactory.java:682)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.predictBeanType(AbstractAutowireCapableBeanFactory.java:653)
-	at org.springframework.beans.factory.support.AbstractBeanFactory.isFactoryBean(AbstractBeanFactory.java:1687)
-	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doGetBeanNamesForType(DefaultListableBeanFactory.java:562)
-	at org.springframework.beans.factory.support.DefaultListableBeanFactory.getBeanNamesForType(DefaultListableBeanFactory.java:534)
-	at org.springframework.boot.autoconfigure.condition.OnBeanCondition.collectBeanNamesForType(OnBeanCondition.java:247)
-	at org.springframework.boot.autoconfigure.condition.OnBeanCondition.getBeanNamesForType(OnBeanCondition.java:240)
-	at org.springframework.boot.autoconfigure.condition.OnBeanCondition.getBeanNamesForType(OnBeanCondition.java:230)
-	at org.springframework.boot.autoconfigure.condition.OnBeanCondition.getMatchingBeans(OnBeanCondition.java:183)
-	at org.springframework.boot.autoconfigure.condition.OnBeanCondition.getMatchOutcome(OnBeanCondition.java:158)
-	at org.springframework.boot.autoconfigure.condition.SpringBootCondition.matches(SpringBootCondition.java:47)
-	... 20 common frames omitted
-Caused by: java.lang.NoClassDefFoundError: org/apache/hc/client5/http/impl/async/CloseableHttpAsyncClient
-	at java.base/java.lang.Class.getDeclaredMethods0(Native Method)
-	at java.base/java.lang.Class.privateGetDeclaredMethods(Class.java:3650)
-	at java.base/java.lang.Class.getDeclaredMethods(Class.java:2735)
-	at org.springframework.util.ReflectionUtils.getDeclaredMethods(ReflectionUtils.java:465)
-	... 36 common frames omitted
-Caused by: java.lang.ClassNotFoundException: org.apache.hc.client5.http.impl.async.CloseableHttpAsyncClient
-	at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:641)
-	at java.base/jdk.internal.loader.ClassLoaders$AppClassLoader.loadClass(ClassLoaders.java:188)
-	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:528)
-	at java.base/java.lang.Class.forName0(Native Method)
-	at java.base/java.lang.Class.forName(Class.java:578)
-	at java.base/java.lang.Class.forName(Class.java:557)
-	at org.springframework.boot.devtools.restart.classloader.RestartClassLoader.loadClass(RestartClassLoader.java:121)
-	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:528)
-	... 40 common frames omitted
+06:09:08.322 [http-nio-8083-exec-10] INFO  o.s.api.AbstractOpenApiResource - Init duration for springdoc-openapi is: 527 ms
+06:10:01.886 [http-nio-8083-exec-5] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - FCUBSAccessTokenRequest(clientId=ecvclient, clientSecret=3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc=)
+06:10:01.892 [http-nio-8083-exec-5] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"clientId":"ecvclient","clientSecret":"3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc\u003d"}
+06:10:02.263 [httpclient-dispatch-4] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - URL http://localhost:8200/eco/mockup/v1/authenticate
+06:10:02.264 [httpclient-dispatch-4] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API response {"clientId":"ecvclient","token":"eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczMzQ2OTAwMiwiaWF0IjoxNzMzNDY1NDAyLCJzY29wZSI6WyJDTElFTlQiXX0.vo7bhgnVML9_m03uwFwpLvXfU83PZByC4OxMmS0Msms3ZMFezsquhj5Vcl2iNFLs4EZT-0kVHx6NaLasvD6kpD-FKDdCihYGuR25zX8v1O6n7_HdNf3LbjbzKBWoWMdSfwA2CsdDdSPfPdwCMHpBpP-3-P37rZOqkaERZAzb_w504R-vBTjoT6ZdMxkSc7Xvf5AnzsxiRdGrQhTF8IjCk91V1BkV6M--HGnp7EkfJq7ybePOcRv5rjaqOmefuv2L1FG4B38nRW9fxi8O2Gtl_vEcmmaYghvUgRX_m3k_ZJGFpeQoOuJ0htyoJo57AlWaCMvUIzeh831ALPU-ofYoyA","expiry":3600,"responseCode":"000","responseMessage":"SUCCESS"}
+06:10:02.264 [httpclient-dispatch-4] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API status code 200
+06:10:02.264 [httpclient-dispatch-4] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API headers [Vary: Origin, Vary: Access-Control-Request-Method, Vary: Access-Control-Request-Headers, Content-Type: application/json, Content-Length: 601, Cache-Control: no-cache, no-store, max-age=0, must-revalidate, Pragma: no-cache, Expires: 0, X-Content-Type-Options: nosniff, X-Frame-Options: DENY, X-XSS-Protection: 0, Referrer-Policy: no-referrer]
+06:10:02.277 [http-nio-8083-exec-5] INFO  c.e.i.f.c.i.p.services.TokenService - Token is invalid or expired
+06:10:02.278 [http-nio-8083-exec-5] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - FCUBSAccessTokenRequest(clientId=ecvclient, clientSecret=3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc=)
+06:10:02.278 [http-nio-8083-exec-5] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"clientId":"ecvclient","clientSecret":"3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc\u003d"}
+06:10:02.294 [httpclient-dispatch-4] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - URL http://localhost:8200/eco/mockup/v1/authenticate
+06:10:02.295 [httpclient-dispatch-4] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API response {"clientId":"ecvclient","token":"eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczMzQ2OTAwMiwiaWF0IjoxNzMzNDY1NDAyLCJzY29wZSI6WyJDTElFTlQiXX0.vo7bhgnVML9_m03uwFwpLvXfU83PZByC4OxMmS0Msms3ZMFezsquhj5Vcl2iNFLs4EZT-0kVHx6NaLasvD6kpD-FKDdCihYGuR25zX8v1O6n7_HdNf3LbjbzKBWoWMdSfwA2CsdDdSPfPdwCMHpBpP-3-P37rZOqkaERZAzb_w504R-vBTjoT6ZdMxkSc7Xvf5AnzsxiRdGrQhTF8IjCk91V1BkV6M--HGnp7EkfJq7ybePOcRv5rjaqOmefuv2L1FG4B38nRW9fxi8O2Gtl_vEcmmaYghvUgRX_m3k_ZJGFpeQoOuJ0htyoJo57AlWaCMvUIzeh831ALPU-ofYoyA","expiry":3600,"responseCode":"000","responseMessage":"SUCCESS"}
+06:10:02.295 [httpclient-dispatch-4] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API status code 200
+06:10:02.295 [httpclient-dispatch-4] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API headers [Vary: Origin, Vary: Access-Control-Request-Method, Vary: Access-Control-Request-Headers, Content-Type: application/json, Content-Length: 601, Cache-Control: no-cache, no-store, max-age=0, must-revalidate, Pragma: no-cache, Expires: 0, X-Content-Type-Options: nosniff, X-Frame-Options: DENY, X-XSS-Protection: 0, Referrer-Policy: no-referrer]
+06:10:02.297 [http-nio-8083-exec-5] INFO  c.e.i.f.c.i.p.s.p.PayeeInfoService - PayeeInfoRequest(partyIdType=MSDIS, partyIdentifier=09878889999, authToken=eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczMzQ2OTAwMiwiaWF0IjoxNzMzNDY1NDAyLCJzY29wZSI6WyJDTElFTlQiXX0.vo7bhgnVML9_m03uwFwpLvXfU83PZByC4OxMmS0Msms3ZMFezsquhj5Vcl2iNFLs4EZT-0kVHx6NaLasvD6kpD-FKDdCihYGuR25zX8v1O6n7_HdNf3LbjbzKBWoWMdSfwA2CsdDdSPfPdwCMHpBpP-3-P37rZOqkaERZAzb_w504R-vBTjoT6ZdMxkSc7Xvf5AnzsxiRdGrQhTF8IjCk91V1BkV6M--HGnp7EkfJq7ybePOcRv5rjaqOmefuv2L1FG4B38nRW9fxi8O2Gtl_vEcmmaYghvUgRX_m3k_ZJGFpeQoOuJ0htyoJo57AlWaCMvUIzeh831ALPU-ofYoyA)
+06:10:02.311 [http-nio-8083-exec-5] INFO  c.e.i.f.c.i.p.services.TokenService - Token is invalid or expired
+06:10:02.311 [http-nio-8083-exec-5] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - FCUBSAccessTokenRequest(clientId=ecvclient, clientSecret=3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc=)
+06:10:02.312 [http-nio-8083-exec-5] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"clientId":"ecvclient","clientSecret":"3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc\u003d"}
+06:10:02.323 [httpclient-dispatch-4] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - URL http://localhost:8200/eco/mockup/v1/authenticate
+06:10:02.323 [httpclient-dispatch-4] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API response {"clientId":"ecvclient","token":"eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczMzQ2OTAwMiwiaWF0IjoxNzMzNDY1NDAyLCJzY29wZSI6WyJDTElFTlQiXX0.vo7bhgnVML9_m03uwFwpLvXfU83PZByC4OxMmS0Msms3ZMFezsquhj5Vcl2iNFLs4EZT-0kVHx6NaLasvD6kpD-FKDdCihYGuR25zX8v1O6n7_HdNf3LbjbzKBWoWMdSfwA2CsdDdSPfPdwCMHpBpP-3-P37rZOqkaERZAzb_w504R-vBTjoT6ZdMxkSc7Xvf5AnzsxiRdGrQhTF8IjCk91V1BkV6M--HGnp7EkfJq7ybePOcRv5rjaqOmefuv2L1FG4B38nRW9fxi8O2Gtl_vEcmmaYghvUgRX_m3k_ZJGFpeQoOuJ0htyoJo57AlWaCMvUIzeh831ALPU-ofYoyA","expiry":3600,"responseCode":"000","responseMessage":"SUCCESS"}
+06:10:02.323 [httpclient-dispatch-4] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API status code 200
+06:10:02.324 [httpclient-dispatch-4] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API headers [Vary: Origin, Vary: Access-Control-Request-Method, Vary: Access-Control-Request-Headers, Content-Type: application/json, Content-Length: 601, Cache-Control: no-cache, no-store, max-age=0, must-revalidate, Pragma: no-cache, Expires: 0, X-Content-Type-Options: nosniff, X-Frame-Options: DENY, X-XSS-Protection: 0, Referrer-Policy: no-referrer]
+06:10:02.328 [http-nio-8083-exec-5] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"headerRequest":{"requestId":"40828890","affiliateCode":"ECV"},"accountNo":"09878889999"}
+06:10:06.021 [httpclient-dispatch-4] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - URL http://localhost:8200/eco/mockup/v1/account/validate
+06:10:06.026 [httpclient-dispatch-4] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API response {"headerResponse":{"requestId":"40828890","affiliateCode":"ECV","responseCode":"404","responseMessage":"Not found"},"status":"UNKNOWN","customerName":"","endToEndId":""}
+06:10:06.027 [httpclient-dispatch-4] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API status code 400
+06:10:06.027 [httpclient-dispatch-4] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API headers [Vary: Origin, Vary: Access-Control-Request-Method, Vary: Access-Control-Request-Headers, Content-Type: application/json, Content-Length: 169, X-Content-Type-Options: nosniff, Strict-Transport-Security: max-age=31622400; includeSubDomains, Content-Security-Policy: frame-ancestors 'self';, Access-Control-Allow-Methods: POST, Cache-Control: no-store, Pragma: no-cache, X-Frame-Options: DENY, X-XSS-Protection: 0, Referrer-Policy: no-referrer]
+06:10:06.029 [httpclient-dispatch-4] ERROR c.e.i.f.c.i.p.c.PayeeInfoController - Retrieve Payee Info Failed
+09:20:17.975 [http-nio-8083-exec-8] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - FCUBSAccessTokenRequest(clientId=ecvclient, clientSecret=3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc=)
+09:20:17.991 [http-nio-8083-exec-8] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"clientId":"ecvclient","clientSecret":"3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc\u003d"}
+09:20:18.582 [httpclient-dispatch-5] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - URL http://localhost:8200/eco/mockup/v1/authenticate
+09:20:18.582 [httpclient-dispatch-5] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API response {"clientId":"ecvclient","token":"eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczMzQ4MDQxOCwiaWF0IjoxNzMzNDc2ODE4LCJzY29wZSI6WyJDTElFTlQiXX0.MyrB4MUyNL3v_t9FLVow0zSm08R0HJW6WJrZQFLZA4dp9Fnj_2svHWbw3P2F_lEdKyt2GZDqpvK2qrFrdCdU6Ztsh7Gtx0MqIYeHEuY6A5Vp-Zrj7o6rTa_P4BeWjU7FjvnXTQUqQ1F99WqjLZxsaIyCpvhv3exOsn_QcuhnmTy1MJmqSpqB_JMHS_kzCVvxGxxTdJ5p2qbWpdqYcXCiCCEPiW0gs1-6rTwZx-tuFY6HZ4od-b3WibSP2Z4aGPsypjygJktaSpFSGKv1vRiMsuS-4odM--Ogv4Dwo5ECuBtTUxocT0Y119y_PBkzfB29ghcdIdmiHS0p4nvkZvK5ZQ","expiry":3600,"responseCode":"000","responseMessage":"SUCCESS"}
+09:20:18.582 [httpclient-dispatch-5] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API status code 200
+09:20:18.582 [httpclient-dispatch-5] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API headers [Vary: Origin, Vary: Access-Control-Request-Method, Vary: Access-Control-Request-Headers, Content-Type: application/json, Content-Length: 601, Cache-Control: no-cache, no-store, max-age=0, must-revalidate, Pragma: no-cache, Expires: 0, X-Content-Type-Options: nosniff, X-Frame-Options: DENY, X-XSS-Protection: 0, Referrer-Policy: no-referrer]
+09:20:18.600 [http-nio-8083-exec-8] INFO  c.e.i.f.c.i.p.services.TokenService - Token is invalid or expired
+09:20:18.601 [http-nio-8083-exec-8] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - FCUBSAccessTokenRequest(clientId=ecvclient, clientSecret=3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc=)
+09:20:18.601 [http-nio-8083-exec-8] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"clientId":"ecvclient","clientSecret":"3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc\u003d"}
+09:20:18.621 [httpclient-dispatch-5] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - URL http://localhost:8200/eco/mockup/v1/authenticate
+09:20:18.621 [httpclient-dispatch-5] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API response {"clientId":"ecvclient","token":"eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczMzQ4MDQxOCwiaWF0IjoxNzMzNDc2ODE4LCJzY29wZSI6WyJDTElFTlQiXX0.MyrB4MUyNL3v_t9FLVow0zSm08R0HJW6WJrZQFLZA4dp9Fnj_2svHWbw3P2F_lEdKyt2GZDqpvK2qrFrdCdU6Ztsh7Gtx0MqIYeHEuY6A5Vp-Zrj7o6rTa_P4BeWjU7FjvnXTQUqQ1F99WqjLZxsaIyCpvhv3exOsn_QcuhnmTy1MJmqSpqB_JMHS_kzCVvxGxxTdJ5p2qbWpdqYcXCiCCEPiW0gs1-6rTwZx-tuFY6HZ4od-b3WibSP2Z4aGPsypjygJktaSpFSGKv1vRiMsuS-4odM--Ogv4Dwo5ECuBtTUxocT0Y119y_PBkzfB29ghcdIdmiHS0p4nvkZvK5ZQ","expiry":3600,"responseCode":"000","responseMessage":"SUCCESS"}
+09:20:18.621 [httpclient-dispatch-5] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API status code 200
+09:20:18.621 [httpclient-dispatch-5] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API headers [Vary: Origin, Vary: Access-Control-Request-Method, Vary: Access-Control-Request-Headers, Content-Type: application/json, Content-Length: 601, Cache-Control: no-cache, no-store, max-age=0, must-revalidate, Pragma: no-cache, Expires: 0, X-Content-Type-Options: nosniff, X-Frame-Options: DENY, X-XSS-Protection: 0, Referrer-Policy: no-referrer]
+09:20:18.623 [http-nio-8083-exec-8] INFO  c.e.i.f.c.i.p.s.p.PayeeInfoService - PayeeInfoRequest(partyIdType=MSDIS, partyIdentifier=09878889999, authToken=eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczMzQ4MDQxOCwiaWF0IjoxNzMzNDc2ODE4LCJzY29wZSI6WyJDTElFTlQiXX0.MyrB4MUyNL3v_t9FLVow0zSm08R0HJW6WJrZQFLZA4dp9Fnj_2svHWbw3P2F_lEdKyt2GZDqpvK2qrFrdCdU6Ztsh7Gtx0MqIYeHEuY6A5Vp-Zrj7o6rTa_P4BeWjU7FjvnXTQUqQ1F99WqjLZxsaIyCpvhv3exOsn_QcuhnmTy1MJmqSpqB_JMHS_kzCVvxGxxTdJ5p2qbWpdqYcXCiCCEPiW0gs1-6rTwZx-tuFY6HZ4od-b3WibSP2Z4aGPsypjygJktaSpFSGKv1vRiMsuS-4odM--Ogv4Dwo5ECuBtTUxocT0Y119y_PBkzfB29ghcdIdmiHS0p4nvkZvK5ZQ)
+09:20:18.642 [http-nio-8083-exec-8] INFO  c.e.i.f.c.i.p.services.TokenService - Token is invalid or expired
+09:20:18.642 [http-nio-8083-exec-8] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - FCUBSAccessTokenRequest(clientId=ecvclient, clientSecret=3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc=)
+09:20:18.642 [http-nio-8083-exec-8] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"clientId":"ecvclient","clientSecret":"3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc\u003d"}
+09:20:18.661 [httpclient-dispatch-5] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - URL http://localhost:8200/eco/mockup/v1/authenticate
+09:20:18.661 [httpclient-dispatch-5] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API response {"clientId":"ecvclient","token":"eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczMzQ4MDQxOCwiaWF0IjoxNzMzNDc2ODE4LCJzY29wZSI6WyJDTElFTlQiXX0.MyrB4MUyNL3v_t9FLVow0zSm08R0HJW6WJrZQFLZA4dp9Fnj_2svHWbw3P2F_lEdKyt2GZDqpvK2qrFrdCdU6Ztsh7Gtx0MqIYeHEuY6A5Vp-Zrj7o6rTa_P4BeWjU7FjvnXTQUqQ1F99WqjLZxsaIyCpvhv3exOsn_QcuhnmTy1MJmqSpqB_JMHS_kzCVvxGxxTdJ5p2qbWpdqYcXCiCCEPiW0gs1-6rTwZx-tuFY6HZ4od-b3WibSP2Z4aGPsypjygJktaSpFSGKv1vRiMsuS-4odM--Ogv4Dwo5ECuBtTUxocT0Y119y_PBkzfB29ghcdIdmiHS0p4nvkZvK5ZQ","expiry":3600,"responseCode":"000","responseMessage":"SUCCESS"}
+09:20:18.661 [httpclient-dispatch-5] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API status code 200
+09:20:18.661 [httpclient-dispatch-5] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API headers [Vary: Origin, Vary: Access-Control-Request-Method, Vary: Access-Control-Request-Headers, Content-Type: application/json, Content-Length: 601, Cache-Control: no-cache, no-store, max-age=0, must-revalidate, Pragma: no-cache, Expires: 0, X-Content-Type-Options: nosniff, X-Frame-Options: DENY, X-XSS-Protection: 0, Referrer-Policy: no-referrer]
+09:20:18.663 [http-nio-8083-exec-8] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"headerRequest":{"requestId":"80352900","affiliateCode":"ECV"},"accountNo":"09878889999"}
+09:20:22.917 [httpclient-dispatch-5] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - URL http://localhost:8200/eco/mockup/v1/account/validate
+09:20:22.922 [httpclient-dispatch-5] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API response {"headerResponse":{"requestId":"80352900","affiliateCode":"ECV","responseCode":"404","responseMessage":"Not found"},"status":"UNKNOWN","customerName":"","endToEndId":""}
+09:20:22.922 [httpclient-dispatch-5] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API status code 400
+09:20:22.923 [httpclient-dispatch-5] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API headers [Vary: Origin, Vary: Access-Control-Request-Method, Vary: Access-Control-Request-Headers, Content-Type: application/json, Content-Length: 169, X-Content-Type-Options: nosniff, Strict-Transport-Security: max-age=31622400; includeSubDomains, Content-Security-Policy: frame-ancestors 'self';, Access-Control-Allow-Methods: POST, Cache-Control: no-store, Pragma: no-cache, X-Frame-Options: DENY, X-XSS-Protection: 0, Referrer-Policy: no-referrer]
+09:20:22.929 [httpclient-dispatch-5] ERROR c.e.i.f.c.i.p.c.PayeeInfoController - Retrieve Payee Info Failed
+09:25:01.529 [http-nio-8083-exec-3] INFO  c.e.i.f.c.i.p.services.TokenService - Token is invalid or expired
+09:25:01.530 [http-nio-8083-exec-3] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - FCUBSAccessTokenRequest(clientId=ecvclient, clientSecret=3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc=)
+09:25:01.531 [http-nio-8083-exec-3] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"clientId":"ecvclient","clientSecret":"3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc\u003d"}
+09:25:01.623 [httpclient-dispatch-6] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - URL http://localhost:8200/eco/mockup/v1/authenticate
+09:25:01.623 [httpclient-dispatch-6] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API response {"clientId":"ecvclient","token":"eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczMzQ4MDcwMSwiaWF0IjoxNzMzNDc3MTAxLCJzY29wZSI6WyJDTElFTlQiXX0.CaN4_26p_FK2NNtTP4Mx_5-hSz0sk8A24HOMYpz2sr2oA5ncagnYW3gOVRIQi1c9qPu0lIqU4m73raBDSqGlwDxkn5hlECLsqCH_jP8z9ZrL1qzWQHoLJYmQCK-iGeEDuadmCNPoxfdvAxBxPlQbBXZ2Rjlu1FUvhIRo__ZtkQ_wnizNaLFAiPq4C3A4Hr5U7WyRfbQiU2738utvFnVB95kpzxORFVi_zY3VGZE9Y8ttzDWHmjJeZJvuzxQd9jDHH2N3iAm6eu9jbgURHI8w8sl1wNe3-dZix9mQwwZfcP0R54_6IRAC3mfXirT6vxxPfoXHQuKiaQ0aQXLWtutjlA","expiry":3600,"responseCode":"000","responseMessage":"SUCCESS"}
+09:25:01.623 [httpclient-dispatch-6] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API status code 200
+09:25:01.623 [httpclient-dispatch-6] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API headers [Vary: Origin, Vary: Access-Control-Request-Method, Vary: Access-Control-Request-Headers, Content-Type: application/json, Content-Length: 601, Cache-Control: no-cache, no-store, max-age=0, must-revalidate, Pragma: no-cache, Expires: 0, X-Content-Type-Options: nosniff, X-Frame-Options: DENY, X-XSS-Protection: 0, Referrer-Policy: no-referrer]
+09:25:01.634 [http-nio-8083-exec-3] INFO  c.e.i.f.c.i.p.s.p.PayeeInfoService - PayeeInfoRequest(partyIdType=MSDIS, partyIdentifier=09878889999, authToken=eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczMzQ4MDcwMSwiaWF0IjoxNzMzNDc3MTAxLCJzY29wZSI6WyJDTElFTlQiXX0.CaN4_26p_FK2NNtTP4Mx_5-hSz0sk8A24HOMYpz2sr2oA5ncagnYW3gOVRIQi1c9qPu0lIqU4m73raBDSqGlwDxkn5hlECLsqCH_jP8z9ZrL1qzWQHoLJYmQCK-iGeEDuadmCNPoxfdvAxBxPlQbBXZ2Rjlu1FUvhIRo__ZtkQ_wnizNaLFAiPq4C3A4Hr5U7WyRfbQiU2738utvFnVB95kpzxORFVi_zY3VGZE9Y8ttzDWHmjJeZJvuzxQd9jDHH2N3iAm6eu9jbgURHI8w8sl1wNe3-dZix9mQwwZfcP0R54_6IRAC3mfXirT6vxxPfoXHQuKiaQ0aQXLWtutjlA)
+09:25:01.637 [http-nio-8083-exec-3] INFO  c.e.i.f.c.i.p.services.TokenService - Token is invalid or expired
+09:25:01.637 [http-nio-8083-exec-3] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - FCUBSAccessTokenRequest(clientId=ecvclient, clientSecret=3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc=)
+09:25:01.638 [http-nio-8083-exec-3] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"clientId":"ecvclient","clientSecret":"3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc\u003d"}
+09:25:01.649 [httpclient-dispatch-6] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - URL http://localhost:8200/eco/mockup/v1/authenticate
+09:25:01.650 [httpclient-dispatch-6] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API response {"clientId":"ecvclient","token":"eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczMzQ4MDcwMSwiaWF0IjoxNzMzNDc3MTAxLCJzY29wZSI6WyJDTElFTlQiXX0.CaN4_26p_FK2NNtTP4Mx_5-hSz0sk8A24HOMYpz2sr2oA5ncagnYW3gOVRIQi1c9qPu0lIqU4m73raBDSqGlwDxkn5hlECLsqCH_jP8z9ZrL1qzWQHoLJYmQCK-iGeEDuadmCNPoxfdvAxBxPlQbBXZ2Rjlu1FUvhIRo__ZtkQ_wnizNaLFAiPq4C3A4Hr5U7WyRfbQiU2738utvFnVB95kpzxORFVi_zY3VGZE9Y8ttzDWHmjJeZJvuzxQd9jDHH2N3iAm6eu9jbgURHI8w8sl1wNe3-dZix9mQwwZfcP0R54_6IRAC3mfXirT6vxxPfoXHQuKiaQ0aQXLWtutjlA","expiry":3600,"responseCode":"000","responseMessage":"SUCCESS"}
+09:25:01.650 [httpclient-dispatch-6] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API status code 200
+09:25:01.650 [httpclient-dispatch-6] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API headers [Vary: Origin, Vary: Access-Control-Request-Method, Vary: Access-Control-Request-Headers, Content-Type: application/json, Content-Length: 601, Cache-Control: no-cache, no-store, max-age=0, must-revalidate, Pragma: no-cache, Expires: 0, X-Content-Type-Options: nosniff, X-Frame-Options: DENY, X-XSS-Protection: 0, Referrer-Policy: no-referrer]
+09:25:01.653 [http-nio-8083-exec-3] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"headerRequest":{"requestId":"5585593","affiliateCode":"ECV"},"accountNo":"09878889999"}
+09:25:03.722 [httpclient-dispatch-6] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - URL http://localhost:8200/eco/mockup/v1/account/validate
+09:25:03.722 [httpclient-dispatch-6] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API response {"headerResponse":{"requestId":"5585593","affiliateCode":"ECV","responseCode":"404","responseMessage":"Not found"},"status":"UNKNOWN","customerName":"","endToEndId":""}
+09:25:03.725 [httpclient-dispatch-6] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API status code 400
+09:25:03.725 [httpclient-dispatch-6] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API headers [Vary: Origin, Vary: Access-Control-Request-Method, Vary: Access-Control-Request-Headers, Content-Type: application/json, Content-Length: 168, X-Content-Type-Options: nosniff, Strict-Transport-Security: max-age=31622400; includeSubDomains, Content-Security-Policy: frame-ancestors 'self';, Access-Control-Allow-Methods: POST, Cache-Control: no-store, Pragma: no-cache, X-Frame-Options: DENY, X-XSS-Protection: 0, Referrer-Policy: no-referrer]
+09:25:03.726 [httpclient-dispatch-6] ERROR c.e.i.f.c.i.p.c.PayeeInfoController - Retrieve Payee Info Failed
+10:37:50.151 [http-nio-8083-exec-4] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - FCUBSAccessTokenRequest(clientId=ecvclient, clientSecret=3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc=)
+10:37:50.170 [http-nio-8083-exec-4] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"clientId":"ecvclient","clientSecret":"3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc\u003d"}
+10:37:50.518 [httpclient-dispatch-7] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - URL http://localhost:8200/eco/mockup/v1/authenticate
+10:37:50.518 [httpclient-dispatch-7] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API response {"clientId":"ecvclient","token":"eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczMzQ4NTA3MCwiaWF0IjoxNzMzNDgxNDcwLCJzY29wZSI6WyJDTElFTlQiXX0.KkqhvRWoUwa1BpNJ9tEcmnAHgkDt4sSGyA4b4DbnIBMTbDhRIXEnG3Rmhq_D6q473NhXpXZT_CA7uSpOioKM0Q-Ggb-N9G34olPiVxLnviJiL2Tb9g_4KCKoPfWZ8jsICImfLJLR1PdecGmWa8CmYGuu1OB_2YPI9-OowymyIOSzpKQ9CxcjJGekC-F6KzJiHLaSFeOgSNA1uSm_fIIMcGMtHAwnVYF8Nk20uJR1iPEJhvEkNCLAid9ILHWeTDi2EshHjP1aBR32i2GP6uLuUXJ2YKs5ShcuKFAOsKrvf0pviNK7lC-_-AexN8j9FY3ryL8YDW0jsrmc3daqknmtnQ","expiry":3600,"responseCode":"000","responseMessage":"SUCCESS"}
+10:37:50.519 [httpclient-dispatch-7] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API status code 200
+10:37:50.519 [httpclient-dispatch-7] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API headers [Vary: Origin, Vary: Access-Control-Request-Method, Vary: Access-Control-Request-Headers, Content-Type: application/json, Content-Length: 601, Cache-Control: no-cache, no-store, max-age=0, must-revalidate, Pragma: no-cache, Expires: 0, X-Content-Type-Options: nosniff, X-Frame-Options: DENY, X-XSS-Protection: 0, Referrer-Policy: no-referrer]
+10:37:50.543 [http-nio-8083-exec-4] INFO  c.e.i.f.c.i.p.services.TokenService - Token is invalid or expired
+10:37:50.543 [http-nio-8083-exec-4] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - FCUBSAccessTokenRequest(clientId=ecvclient, clientSecret=3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc=)
+10:37:50.543 [http-nio-8083-exec-4] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"clientId":"ecvclient","clientSecret":"3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc\u003d"}
+10:37:50.561 [httpclient-dispatch-7] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - URL http://localhost:8200/eco/mockup/v1/authenticate
+10:37:50.561 [httpclient-dispatch-7] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API response {"clientId":"ecvclient","token":"eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczMzQ4NTA3MCwiaWF0IjoxNzMzNDgxNDcwLCJzY29wZSI6WyJDTElFTlQiXX0.KkqhvRWoUwa1BpNJ9tEcmnAHgkDt4sSGyA4b4DbnIBMTbDhRIXEnG3Rmhq_D6q473NhXpXZT_CA7uSpOioKM0Q-Ggb-N9G34olPiVxLnviJiL2Tb9g_4KCKoPfWZ8jsICImfLJLR1PdecGmWa8CmYGuu1OB_2YPI9-OowymyIOSzpKQ9CxcjJGekC-F6KzJiHLaSFeOgSNA1uSm_fIIMcGMtHAwnVYF8Nk20uJR1iPEJhvEkNCLAid9ILHWeTDi2EshHjP1aBR32i2GP6uLuUXJ2YKs5ShcuKFAOsKrvf0pviNK7lC-_-AexN8j9FY3ryL8YDW0jsrmc3daqknmtnQ","expiry":3600,"responseCode":"000","responseMessage":"SUCCESS"}
+10:37:50.561 [httpclient-dispatch-7] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API status code 200
+10:37:50.561 [httpclient-dispatch-7] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API headers [Vary: Origin, Vary: Access-Control-Request-Method, Vary: Access-Control-Request-Headers, Content-Type: application/json, Content-Length: 601, Cache-Control: no-cache, no-store, max-age=0, must-revalidate, Pragma: no-cache, Expires: 0, X-Content-Type-Options: nosniff, X-Frame-Options: DENY, X-XSS-Protection: 0, Referrer-Policy: no-referrer]
+10:37:50.564 [http-nio-8083-exec-4] INFO  c.e.i.f.c.i.p.s.p.PayeeInfoService - PayeeInfoRequest(partyIdType=MSDIS, partyIdentifier=29400005780, authToken=eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczMzQ4NTA3MCwiaWF0IjoxNzMzNDgxNDcwLCJzY29wZSI6WyJDTElFTlQiXX0.KkqhvRWoUwa1BpNJ9tEcmnAHgkDt4sSGyA4b4DbnIBMTbDhRIXEnG3Rmhq_D6q473NhXpXZT_CA7uSpOioKM0Q-Ggb-N9G34olPiVxLnviJiL2Tb9g_4KCKoPfWZ8jsICImfLJLR1PdecGmWa8CmYGuu1OB_2YPI9-OowymyIOSzpKQ9CxcjJGekC-F6KzJiHLaSFeOgSNA1uSm_fIIMcGMtHAwnVYF8Nk20uJR1iPEJhvEkNCLAid9ILHWeTDi2EshHjP1aBR32i2GP6uLuUXJ2YKs5ShcuKFAOsKrvf0pviNK7lC-_-AexN8j9FY3ryL8YDW0jsrmc3daqknmtnQ)
+10:37:50.577 [http-nio-8083-exec-4] INFO  c.e.i.f.c.i.p.services.TokenService - Token is invalid or expired
+10:37:50.577 [http-nio-8083-exec-4] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - FCUBSAccessTokenRequest(clientId=ecvclient, clientSecret=3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc=)
+10:37:50.578 [http-nio-8083-exec-4] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"clientId":"ecvclient","clientSecret":"3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc\u003d"}
+10:37:50.592 [httpclient-dispatch-7] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - URL http://localhost:8200/eco/mockup/v1/authenticate
+10:37:50.592 [httpclient-dispatch-7] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API response {"clientId":"ecvclient","token":"eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczMzQ4NTA3MCwiaWF0IjoxNzMzNDgxNDcwLCJzY29wZSI6WyJDTElFTlQiXX0.KkqhvRWoUwa1BpNJ9tEcmnAHgkDt4sSGyA4b4DbnIBMTbDhRIXEnG3Rmhq_D6q473NhXpXZT_CA7uSpOioKM0Q-Ggb-N9G34olPiVxLnviJiL2Tb9g_4KCKoPfWZ8jsICImfLJLR1PdecGmWa8CmYGuu1OB_2YPI9-OowymyIOSzpKQ9CxcjJGekC-F6KzJiHLaSFeOgSNA1uSm_fIIMcGMtHAwnVYF8Nk20uJR1iPEJhvEkNCLAid9ILHWeTDi2EshHjP1aBR32i2GP6uLuUXJ2YKs5ShcuKFAOsKrvf0pviNK7lC-_-AexN8j9FY3ryL8YDW0jsrmc3daqknmtnQ","expiry":3600,"responseCode":"000","responseMessage":"SUCCESS"}
+10:37:50.593 [httpclient-dispatch-7] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API status code 200
+10:37:50.593 [httpclient-dispatch-7] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API headers [Vary: Origin, Vary: Access-Control-Request-Method, Vary: Access-Control-Request-Headers, Content-Type: application/json, Content-Length: 601, Cache-Control: no-cache, no-store, max-age=0, must-revalidate, Pragma: no-cache, Expires: 0, X-Content-Type-Options: nosniff, X-Frame-Options: DENY, X-XSS-Protection: 0, Referrer-Policy: no-referrer]
+10:37:50.595 [http-nio-8083-exec-4] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"headerRequest":{"requestId":"12490670","affiliateCode":"ECV"},"accountNo":"29400005780"}
+10:37:54.440 [httpclient-dispatch-7] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - URL http://localhost:8200/eco/mockup/v1/account/validate
+10:37:54.442 [httpclient-dispatch-7] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API response {"headerResponse":{"requestId":"12490670","affiliateCode":"ECV","responseCode":"404","responseMessage":"Not found"},"status":"UNKNOWN","customerName":"","endToEndId":""}
+10:37:54.442 [httpclient-dispatch-7] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API status code 400
+10:37:54.442 [httpclient-dispatch-7] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API headers [Vary: Origin, Vary: Access-Control-Request-Method, Vary: Access-Control-Request-Headers, Content-Type: application/json, Content-Length: 169, X-Content-Type-Options: nosniff, Strict-Transport-Security: max-age=31622400; includeSubDomains, Content-Security-Policy: frame-ancestors 'self';, Access-Control-Allow-Methods: POST, Cache-Control: no-store, Pragma: no-cache, X-Frame-Options: DENY, X-XSS-Protection: 0, Referrer-Policy: no-referrer]
+10:37:54.446 [httpclient-dispatch-7] ERROR c.e.i.f.c.i.p.c.PayeeInfoController - Retrieve Payee Info Failed
+10:45:13.890 [http-nio-8083-exec-7] INFO  c.e.i.f.c.i.p.services.TokenService - Token is invalid or expired
+10:45:13.894 [http-nio-8083-exec-7] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - FCUBSAccessTokenRequest(clientId=ecvclient, clientSecret=3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc=)
+10:45:13.897 [http-nio-8083-exec-7] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"clientId":"ecvclient","clientSecret":"3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc\u003d"}
+10:45:14.405 [httpclient-dispatch-8] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - URL http://localhost:8200/eco/mockup/v1/authenticate
+10:45:14.406 [httpclient-dispatch-8] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API response {"clientId":"ecvclient","token":"eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczMzQ4NTUxNCwiaWF0IjoxNzMzNDgxOTE0LCJzY29wZSI6WyJDTElFTlQiXX0.V_4AOfti1FFa2YzraT-eRSYPLRWFyZ2cDhco_vQCz8E_f3z38yatlMgcaE5SunhVQqSAd_cRs1FPlH2DJfW_mBnLXPFOmybWoRsxRkrnU2yQfcdR5upibry30V60amNyF0OCG8u0ZfrW4bH_KDJvlS3LWXXUXNp5khS8MbJqoIpTXErM3XniJpC7CUdZQ94V761VIwA6FEpnQvN4P1zjc0lazcnCtLcU6fc6H_x_DrkgBw-E_xS_ZI0bl-xFNMhiXpz7605AbxVkK6X546JD3hZngDtLmlw70qXj0QEX0zTAsxKB660URaOqxXr8gfQ8s3j40hLofWgN1dJhW6zTXg","expiry":3600,"responseCode":"000","responseMessage":"SUCCESS"}
+10:45:14.406 [httpclient-dispatch-8] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API status code 200
+10:45:14.406 [httpclient-dispatch-8] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API headers [Vary: Origin, Vary: Access-Control-Request-Method, Vary: Access-Control-Request-Headers, Content-Type: application/json, Content-Length: 601, Cache-Control: no-cache, no-store, max-age=0, must-revalidate, Pragma: no-cache, Expires: 0, X-Content-Type-Options: nosniff, X-Frame-Options: DENY, X-XSS-Protection: 0, Referrer-Policy: no-referrer]
+10:45:14.414 [http-nio-8083-exec-7] INFO  c.e.i.f.c.i.p.s.p.PayeeInfoService - PayeeInfoRequest(partyIdType=MSDIS, partyIdentifier=29400005780, authToken=eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczMzQ4NTUxNCwiaWF0IjoxNzMzNDgxOTE0LCJzY29wZSI6WyJDTElFTlQiXX0.V_4AOfti1FFa2YzraT-eRSYPLRWFyZ2cDhco_vQCz8E_f3z38yatlMgcaE5SunhVQqSAd_cRs1FPlH2DJfW_mBnLXPFOmybWoRsxRkrnU2yQfcdR5upibry30V60amNyF0OCG8u0ZfrW4bH_KDJvlS3LWXXUXNp5khS8MbJqoIpTXErM3XniJpC7CUdZQ94V761VIwA6FEpnQvN4P1zjc0lazcnCtLcU6fc6H_x_DrkgBw-E_xS_ZI0bl-xFNMhiXpz7605AbxVkK6X546JD3hZngDtLmlw70qXj0QEX0zTAsxKB660URaOqxXr8gfQ8s3j40hLofWgN1dJhW6zTXg)
+10:45:14.432 [http-nio-8083-exec-7] INFO  c.e.i.f.c.i.p.services.TokenService - Token is invalid or expired
+10:45:14.432 [http-nio-8083-exec-7] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - FCUBSAccessTokenRequest(clientId=ecvclient, clientSecret=3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc=)
+10:45:14.432 [http-nio-8083-exec-7] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"clientId":"ecvclient","clientSecret":"3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc\u003d"}
+10:45:14.449 [httpclient-dispatch-8] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - URL http://localhost:8200/eco/mockup/v1/authenticate
+10:45:14.449 [httpclient-dispatch-8] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API response {"clientId":"ecvclient","token":"eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczMzQ4NTUxNCwiaWF0IjoxNzMzNDgxOTE0LCJzY29wZSI6WyJDTElFTlQiXX0.V_4AOfti1FFa2YzraT-eRSYPLRWFyZ2cDhco_vQCz8E_f3z38yatlMgcaE5SunhVQqSAd_cRs1FPlH2DJfW_mBnLXPFOmybWoRsxRkrnU2yQfcdR5upibry30V60amNyF0OCG8u0ZfrW4bH_KDJvlS3LWXXUXNp5khS8MbJqoIpTXErM3XniJpC7CUdZQ94V761VIwA6FEpnQvN4P1zjc0lazcnCtLcU6fc6H_x_DrkgBw-E_xS_ZI0bl-xFNMhiXpz7605AbxVkK6X546JD3hZngDtLmlw70qXj0QEX0zTAsxKB660URaOqxXr8gfQ8s3j40hLofWgN1dJhW6zTXg","expiry":3600,"responseCode":"000","responseMessage":"SUCCESS"}
+10:45:14.449 [httpclient-dispatch-8] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API status code 200
+10:45:14.449 [httpclient-dispatch-8] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API headers [Vary: Origin, Vary: Access-Control-Request-Method, Vary: Access-Control-Request-Headers, Content-Type: application/json, Content-Length: 601, Cache-Control: no-cache, no-store, max-age=0, must-revalidate, Pragma: no-cache, Expires: 0, X-Content-Type-Options: nosniff, X-Frame-Options: DENY, X-XSS-Protection: 0, Referrer-Policy: no-referrer]
+10:45:14.451 [http-nio-8083-exec-7] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"headerRequest":{"requestId":"85128425","affiliateCode":"ECV"},"accountNo":"29400005780"}
+10:45:16.161 [httpclient-dispatch-8] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - URL http://localhost:8200/eco/mockup/v1/account/validate
+10:45:16.161 [httpclient-dispatch-8] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API response {"headerResponse":{"requestId":"85128425","affiliateCode":"ECV","responseCode":"404","responseMessage":"Not found"},"status":"UNKNOWN","customerName":"","endToEndId":""}
+10:45:16.161 [httpclient-dispatch-8] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API status code 400
+10:45:16.162 [httpclient-dispatch-8] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API headers [Vary: Origin, Vary: Access-Control-Request-Method, Vary: Access-Control-Request-Headers, Content-Type: application/json, Content-Length: 169, X-Content-Type-Options: nosniff, Strict-Transport-Security: max-age=31622400; includeSubDomains, Content-Security-Policy: frame-ancestors 'self';, Access-Control-Allow-Methods: POST, Cache-Control: no-store, Pragma: no-cache, X-Frame-Options: DENY, X-XSS-Protection: 0, Referrer-Policy: no-referrer]
+10:45:16.162 [httpclient-dispatch-8] ERROR c.e.i.f.c.i.p.c.PayeeInfoController - Retrieve Payee Info Failed
+10:45:50.202 [http-nio-8083-exec-10] INFO  c.e.i.f.c.i.p.services.TokenService - Token is invalid or expired
+10:45:50.203 [http-nio-8083-exec-10] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - FCUBSAccessTokenRequest(clientId=ecvclient, clientSecret=3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc=)
+10:45:50.204 [http-nio-8083-exec-10] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"clientId":"ecvclient","clientSecret":"3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc\u003d"}
+10:45:50.275 [httpclient-dispatch-8] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - URL http://localhost:8200/eco/mockup/v1/authenticate
+10:45:50.275 [httpclient-dispatch-8] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API response {"clientId":"ecvclient","token":"eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczMzQ4NTU1MCwiaWF0IjoxNzMzNDgxOTUwLCJzY29wZSI6WyJDTElFTlQiXX0.UrAOyVprVUBTMqWwqCRpdvGlnBjT2_lv6T7uAgWxk9xvCqOb067vri4smDD8JjVJpmOhT667Gy3MaHuBQI02Jh5GBHhqmOMBDOLbFwddpjO0Q3rIHDA5wdEEbnLDfymGtyxG8poIWur3zkYNDIRiA_ZcT5ARxjuU-eU-zWOdvPgoNu61Jb5QwAsVGu_uTCnBF6oT1usyx43GDh9tlNpf8G_KDc0vJZhC-V-wTkqfqsp9nw0BbvxCCLIkPs2SKszwORVCellGHvyfNFypmg90DYI0bZUqZ3KnHpTRBSUFcMB20V9hg7_mxvF9fdSDRDnkeLeBIy1ncQ-BmE40wMZaUQ","expiry":3600,"responseCode":"000","responseMessage":"SUCCESS"}
+10:45:50.275 [httpclient-dispatch-8] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API status code 200
+10:45:50.275 [httpclient-dispatch-8] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API headers [Vary: Origin, Vary: Access-Control-Request-Method, Vary: Access-Control-Request-Headers, Content-Type: application/json, Content-Length: 601, Cache-Control: no-cache, no-store, max-age=0, must-revalidate, Pragma: no-cache, Expires: 0, X-Content-Type-Options: nosniff, X-Frame-Options: DENY, X-XSS-Protection: 0, Referrer-Policy: no-referrer]
+10:45:50.279 [http-nio-8083-exec-10] INFO  c.e.i.f.c.i.p.s.p.PayeeInfoService - PayeeInfoRequest(partyIdType=MSDIS, partyIdentifier=29400005780, authToken=eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczMzQ4NTU1MCwiaWF0IjoxNzMzNDgxOTUwLCJzY29wZSI6WyJDTElFTlQiXX0.UrAOyVprVUBTMqWwqCRpdvGlnBjT2_lv6T7uAgWxk9xvCqOb067vri4smDD8JjVJpmOhT667Gy3MaHuBQI02Jh5GBHhqmOMBDOLbFwddpjO0Q3rIHDA5wdEEbnLDfymGtyxG8poIWur3zkYNDIRiA_ZcT5ARxjuU-eU-zWOdvPgoNu61Jb5QwAsVGu_uTCnBF6oT1usyx43GDh9tlNpf8G_KDc0vJZhC-V-wTkqfqsp9nw0BbvxCCLIkPs2SKszwORVCellGHvyfNFypmg90DYI0bZUqZ3KnHpTRBSUFcMB20V9hg7_mxvF9fdSDRDnkeLeBIy1ncQ-BmE40wMZaUQ)
+10:45:50.282 [http-nio-8083-exec-10] INFO  c.e.i.f.c.i.p.services.TokenService - Token is invalid or expired
+10:45:50.283 [http-nio-8083-exec-10] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - FCUBSAccessTokenRequest(clientId=ecvclient, clientSecret=3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc=)
+10:45:50.283 [http-nio-8083-exec-10] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"clientId":"ecvclient","clientSecret":"3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc\u003d"}
+10:45:50.316 [httpclient-dispatch-8] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - URL http://localhost:8200/eco/mockup/v1/authenticate
+10:45:50.316 [httpclient-dispatch-8] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API response {"clientId":"ecvclient","token":"eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczMzQ4NTU1MCwiaWF0IjoxNzMzNDgxOTUwLCJzY29wZSI6WyJDTElFTlQiXX0.UrAOyVprVUBTMqWwqCRpdvGlnBjT2_lv6T7uAgWxk9xvCqOb067vri4smDD8JjVJpmOhT667Gy3MaHuBQI02Jh5GBHhqmOMBDOLbFwddpjO0Q3rIHDA5wdEEbnLDfymGtyxG8poIWur3zkYNDIRiA_ZcT5ARxjuU-eU-zWOdvPgoNu61Jb5QwAsVGu_uTCnBF6oT1usyx43GDh9tlNpf8G_KDc0vJZhC-V-wTkqfqsp9nw0BbvxCCLIkPs2SKszwORVCellGHvyfNFypmg90DYI0bZUqZ3KnHpTRBSUFcMB20V9hg7_mxvF9fdSDRDnkeLeBIy1ncQ-BmE40wMZaUQ","expiry":3600,"responseCode":"000","responseMessage":"SUCCESS"}
+10:45:50.316 [httpclient-dispatch-8] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API status code 200
+10:45:50.316 [httpclient-dispatch-8] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API headers [Vary: Origin, Vary: Access-Control-Request-Method, Vary: Access-Control-Request-Headers, Content-Type: application/json, Content-Length: 601, Cache-Control: no-cache, no-store, max-age=0, must-revalidate, Pragma: no-cache, Expires: 0, X-Content-Type-Options: nosniff, X-Frame-Options: DENY, X-XSS-Protection: 0, Referrer-Policy: no-referrer]
+10:45:50.321 [http-nio-8083-exec-10] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"headerRequest":{"requestId":"45622580","affiliateCode":"ECV"},"accountNo":"29400005780"}
+10:45:51.136 [httpclient-dispatch-8] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - URL http://localhost:8200/eco/mockup/v1/account/validate
+10:45:51.137 [httpclient-dispatch-8] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API response {"headerResponse":{"requestId":"45622580","affiliateCode":"ECV","responseCode":"404","responseMessage":"Not found"},"status":"UNKNOWN","customerName":"","endToEndId":""}
+10:45:51.137 [httpclient-dispatch-8] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API status code 400
+10:45:51.137 [httpclient-dispatch-8] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API headers [Vary: Origin, Vary: Access-Control-Request-Method, Vary: Access-Control-Request-Headers, Content-Type: application/json, Content-Length: 169, X-Content-Type-Options: nosniff, Strict-Transport-Security: max-age=31622400; includeSubDomains, Content-Security-Policy: frame-ancestors 'self';, Access-Control-Allow-Methods: POST, Cache-Control: no-store, Pragma: no-cache, X-Frame-Options: DENY, X-XSS-Protection: 0, Referrer-Policy: no-referrer]
+10:45:51.137 [httpclient-dispatch-8] ERROR c.e.i.f.c.i.p.c.PayeeInfoController - Retrieve Payee Info Failed
+10:54:17.863 [http-nio-8083-exec-2] INFO  c.e.i.f.c.i.p.services.TokenService - Token is invalid or expired
+10:54:17.865 [http-nio-8083-exec-2] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - FCUBSAccessTokenRequest(clientId=ecvclient, clientSecret=3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc=)
+10:54:17.867 [http-nio-8083-exec-2] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"clientId":"ecvclient","clientSecret":"3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc\u003d"}
+10:54:17.919 [httpclient-dispatch-9] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - URL http://localhost:8200/eco/mockup/v1/authenticate
+10:54:17.919 [httpclient-dispatch-9] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API response {"clientId":"ecvclient","token":"eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczMzQ4NjA1NywiaWF0IjoxNzMzNDgyNDU3LCJzY29wZSI6WyJDTElFTlQiXX0.rddZE3T80A0ILxFkSrGFOKHgIk_P4eWPlI5nfqHZq3fTSmenfQDrbbEmPa7HivDs_cAqXsWnOlK8hZdoEvt5vSXF0XVX0VjerQ34PQUm0L2isyB5xnsEALSnj-GsSPDji1an3fGckVgk039WrTTRCpgfqRUqb92mqE8-1wliuN3dowz6YHzugYUtWO5Fexi5j4da8qSMQzVzy1sA27-N29jEhUPDpVznyBpHSMfafrkAdGqZTdOAnkQVghA2mk09f3_Xg09y101IVzLRUqxQ8Nxw3xmcRWMyzWJ7SsC5xyh8vz1lbu-21o7Fepps52inK20H-Df3bxX5m8E6-9cBKw","expiry":3600,"responseCode":"000","responseMessage":"SUCCESS"}
+10:54:17.919 [httpclient-dispatch-9] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API status code 200
+10:54:17.919 [httpclient-dispatch-9] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API headers [Vary: Origin, Vary: Access-Control-Request-Method, Vary: Access-Control-Request-Headers, Content-Type: application/json, Content-Length: 601, Cache-Control: no-cache, no-store, max-age=0, must-revalidate, Pragma: no-cache, Expires: 0, X-Content-Type-Options: nosniff, X-Frame-Options: DENY, X-XSS-Protection: 0, Referrer-Policy: no-referrer]
+10:54:17.925 [http-nio-8083-exec-2] INFO  c.e.i.f.c.i.p.s.p.PayeeInfoService - PayeeInfoRequest(partyIdType=MSDIS, partyIdentifier=29400005780, authToken=eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczMzQ4NjA1NywiaWF0IjoxNzMzNDgyNDU3LCJzY29wZSI6WyJDTElFTlQiXX0.rddZE3T80A0ILxFkSrGFOKHgIk_P4eWPlI5nfqHZq3fTSmenfQDrbbEmPa7HivDs_cAqXsWnOlK8hZdoEvt5vSXF0XVX0VjerQ34PQUm0L2isyB5xnsEALSnj-GsSPDji1an3fGckVgk039WrTTRCpgfqRUqb92mqE8-1wliuN3dowz6YHzugYUtWO5Fexi5j4da8qSMQzVzy1sA27-N29jEhUPDpVznyBpHSMfafrkAdGqZTdOAnkQVghA2mk09f3_Xg09y101IVzLRUqxQ8Nxw3xmcRWMyzWJ7SsC5xyh8vz1lbu-21o7Fepps52inK20H-Df3bxX5m8E6-9cBKw)
+10:54:17.927 [http-nio-8083-exec-2] INFO  c.e.i.f.c.i.p.services.TokenService - Token is invalid or expired
+10:54:17.927 [http-nio-8083-exec-2] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - FCUBSAccessTokenRequest(clientId=ecvclient, clientSecret=3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc=)
+10:54:17.928 [http-nio-8083-exec-2] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"clientId":"ecvclient","clientSecret":"3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc\u003d"}
+10:54:17.936 [httpclient-dispatch-9] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - URL http://localhost:8200/eco/mockup/v1/authenticate
+10:54:17.937 [httpclient-dispatch-9] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API response {"clientId":"ecvclient","token":"eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczMzQ4NjA1NywiaWF0IjoxNzMzNDgyNDU3LCJzY29wZSI6WyJDTElFTlQiXX0.rddZE3T80A0ILxFkSrGFOKHgIk_P4eWPlI5nfqHZq3fTSmenfQDrbbEmPa7HivDs_cAqXsWnOlK8hZdoEvt5vSXF0XVX0VjerQ34PQUm0L2isyB5xnsEALSnj-GsSPDji1an3fGckVgk039WrTTRCpgfqRUqb92mqE8-1wliuN3dowz6YHzugYUtWO5Fexi5j4da8qSMQzVzy1sA27-N29jEhUPDpVznyBpHSMfafrkAdGqZTdOAnkQVghA2mk09f3_Xg09y101IVzLRUqxQ8Nxw3xmcRWMyzWJ7SsC5xyh8vz1lbu-21o7Fepps52inK20H-Df3bxX5m8E6-9cBKw","expiry":3600,"responseCode":"000","responseMessage":"SUCCESS"}
+10:54:17.937 [httpclient-dispatch-9] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API status code 200
+10:54:17.937 [httpclient-dispatch-9] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API headers [Vary: Origin, Vary: Access-Control-Request-Method, Vary: Access-Control-Request-Headers, Content-Type: application/json, Content-Length: 601, Cache-Control: no-cache, no-store, max-age=0, must-revalidate, Pragma: no-cache, Expires: 0, X-Content-Type-Options: nosniff, X-Frame-Options: DENY, X-XSS-Protection: 0, Referrer-Policy: no-referrer]
+10:54:17.941 [http-nio-8083-exec-2] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"headerRequest":{"requestId":"70488620","affiliateCode":"ECV"},"accountNo":"29400005780"}
+10:54:18.793 [httpclient-dispatch-9] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - URL http://localhost:8200/eco/mockup/v1/account/validate
+10:54:18.793 [httpclient-dispatch-9] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API response {"headerResponse":{"requestId":"70488620","affiliateCode":"ECV","responseCode":"404","responseMessage":"Not found"},"status":"UNKNOWN","customerName":"","endToEndId":""}
+10:54:18.794 [httpclient-dispatch-9] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API status code 400
+10:54:18.794 [httpclient-dispatch-9] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API headers [Vary: Origin, Vary: Access-Control-Request-Method, Vary: Access-Control-Request-Headers, Content-Type: application/json, Content-Length: 169, X-Content-Type-Options: nosniff, Strict-Transport-Security: max-age=31622400; includeSubDomains, Content-Security-Policy: frame-ancestors 'self';, Access-Control-Allow-Methods: POST, Cache-Control: no-store, Pragma: no-cache, X-Frame-Options: DENY, X-XSS-Protection: 0, Referrer-Policy: no-referrer]
+10:54:18.794 [httpclient-dispatch-9] ERROR c.e.i.f.c.i.p.c.PayeeInfoController - Retrieve Payee Info Failed
+10:56:08.990 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext - Apache Camel 4.7.0 (ecv-payee-service) is shutting down (timeout:45s)
+10:56:09.049 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext - Routes stopped (total:4)
+10:56:09.049 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext -     Stopped route4 (direct://balance_inquiry)
+10:56:09.049 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext -     Stopped route3 (direct://transfer)
+10:56:09.051 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext -     Stopped route2 (direct://retrieve_info)
+10:56:09.051 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext -     Stopped route1 (reactive-streams://retrieve_info)
+10:56:09.064 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext - Apache Camel 4.7.0 (ecv-payee-service) shutdown in 75ms (uptime:19h42m)
+10:56:15.651 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+10:56:15.690 [restartedMain] INFO  c.e.i.f.c.i.payee.EcvPayeeService - Starting EcvPayeeService using Java 23 with PID 49110 (/Users/sundayamosun/Documents/Dev/Ecobank/FWA/ECV/instant_payment/sources/ecv-interoperability-services/ecv-payee-service/target/classes started by sundayamosun in /Users/sundayamosun/Documents/Dev/Ecobank/FWA/ECV/instant_payment/sources/ecv-interoperability-services)
+10:56:15.691 [restartedMain] INFO  c.e.i.f.c.i.payee.EcvPayeeService - The following 1 profile is active: "dev"
+10:56:15.770 [restartedMain] INFO  o.s.b.d.restart.ChangeableUrls - The Class-Path manifest attribute in /Users/sundayamosun/.m2/repository/com/sun/xml/bind/jaxb-core/4.0.5/jaxb-core-4.0.5.jar referenced one or more files that do not exist: file:/Users/sundayamosun/.m2/repository/com/sun/xml/bind/jaxb-core/4.0.5/jakarta.activation-api.jar,file:/Users/sundayamosun/.m2/repository/com/sun/xml/bind/jaxb-core/4.0.5/jakarta.xml.bind-api.jar
+10:56:15.770 [restartedMain] INFO  o.s.b.d.restart.ChangeableUrls - The Class-Path manifest attribute in /Users/sundayamosun/.m2/repository/com/sun/xml/bind/jaxb-impl/4.0.5/jaxb-impl-4.0.5.jar referenced one or more files that do not exist: file:/Users/sundayamosun/.m2/repository/com/sun/xml/bind/jaxb-impl/4.0.5/jaxb-core.jar,file:/Users/sundayamosun/.m2/repository/com/sun/xml/bind/jaxb-impl/4.0.5/angus-activation.jar
+10:56:15.770 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+10:56:15.771 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+10:56:17.077 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+10:56:17.079 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data R2DBC repositories in DEFAULT mode.
+10:56:17.178 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 96 ms. Found 4 R2DBC repository interfaces.
+10:56:17.193 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+10:56:17.194 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+10:56:17.204 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.ecobank.integration.fwa.cv.interoperability.payee.repository.APIUserRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+10:56:17.205 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.ecobank.integration.fwa.cv.interoperability.payee.repository.AccountRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+10:56:17.205 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.ecobank.integration.fwa.cv.interoperability.payee.repository.CustomerRespository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+10:56:17.205 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.ecobank.integration.fwa.cv.interoperability.payee.repository.TransactionRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+10:56:17.205 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 5 ms. Found 0 Redis repository interfaces.
+10:56:17.836 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8083 (http)
+10:56:17.845 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8083"]
+10:56:17.850 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+10:56:17.850 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.31]
+10:56:17.883 [restartedMain] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+10:56:17.883 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 2112 ms
+10:56:18.428 [restartedMain] INFO  c.e.i.f.c.i.payee.helpers.JWTUtility - New KeyPair
+10:56:18.429 [restartedMain] INFO  o.s.b.f.a.AutowiredAnnotationBeanPostProcessor - Autowired annotation is not supported on static fields: static com.ecobank.integration.fwa.cv.interoperability.payee.helpers.JWTUtility com.ecobank.integration.fwa.cv.interoperability.payee.services.AuthenticateService.jwtUtility
+10:56:18.619 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+10:56:18.800 [restartedMain] ERROR i.n.r.d.DnsServerAddressStreamProviders - Unable to load io.netty.resolver.dns.macos.MacOSDnsServerAddressStreamProvider, fallback to system defaults. This may result in incorrect DNS resolutions on MacOS. Check whether you have a dependency on 'io.netty:netty-resolver-dns-native-macos'. Use DEBUG level to see the full stack: java.lang.UnsatisfiedLinkError: failed to load the required native library
+10:56:19.547 [restartedMain] INFO  c.e.i.f.c.i.payee.helpers.JWTUtility - New KeyPair
+10:56:19.590 [restartedMain] INFO  c.e.i.f.c.i.p.c.DBConfiguration - ============== Initializing database ================
+10:56:19.590 [restartedMain] INFO  c.e.i.f.c.i.p.c.DBConfiguration - user: root
+10:56:21.856 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8083"]
+10:56:21.865 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8083 (http) with context path '/'
+10:56:21.960 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8082 (http)
+10:56:21.960 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8082"]
+10:56:21.961 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+10:56:21.961 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.31]
+10:56:21.972 [restartedMain] INFO  o.a.c.c.C.[Tomcat-1].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+10:56:21.972 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 102 ms
+10:56:21.985 [restartedMain] INFO  o.s.b.a.e.web.EndpointLinksResolver - Exposing 16 endpoints beneath base path '/actuator'
+10:56:22.014 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8082"]
+10:56:22.016 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8082 (http) with context path '/'
+10:56:22.255 [restartedMain] INFO  o.a.c.i.engine.AbstractCamelContext - Apache Camel 4.7.0 (ecv-payee-service) is starting
+10:56:22.262 [restartedMain] INFO  o.a.c.i.engine.AbstractCamelContext - Routes startup (total:4)
+10:56:22.263 [restartedMain] INFO  o.a.c.i.engine.AbstractCamelContext -     Started route1 (reactive-streams://retrieve_info)
+10:56:22.263 [restartedMain] INFO  o.a.c.i.engine.AbstractCamelContext -     Started route2 (direct://retrieve_info)
+10:56:22.263 [restartedMain] INFO  o.a.c.i.engine.AbstractCamelContext -     Started route3 (direct://transfer)
+10:56:22.263 [restartedMain] INFO  o.a.c.i.engine.AbstractCamelContext -     Started route4 (direct://balance_inquiry)
+10:56:22.263 [restartedMain] INFO  o.a.c.i.engine.AbstractCamelContext - Apache Camel 4.7.0 (ecv-payee-service) started in 7ms (build:0ms init:0ms start:7ms)
+10:56:22.265 [restartedMain] INFO  c.e.i.f.c.i.payee.EcvPayeeService - Started EcvPayeeService in 7.388 seconds (process running for 8.179)
+10:56:49.378 [http-nio-8083-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+10:56:49.380 [http-nio-8083-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+10:56:49.386 [http-nio-8083-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 6 ms
+10:56:49.720 [http-nio-8083-exec-1] INFO  c.e.i.f.c.i.p.services.TokenService - Token is invalid or expired
+10:56:49.721 [http-nio-8083-exec-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - FCUBSAccessTokenRequest(clientId=ecvclient, clientSecret=3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc=)
+10:56:49.726 [http-nio-8083-exec-1] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"clientId":"ecvclient","clientSecret":"3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc\u003d"}
+10:56:49.850 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - URL http://localhost:8200/eco/mockup/v1/authenticate
+10:56:49.850 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API response {"clientId":"ecvclient","token":"eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczMzQ4NjIwOSwiaWF0IjoxNzMzNDgyNjA5LCJzY29wZSI6WyJDTElFTlQiXX0.rXghcISyB3FXKQXF4bJzlGk66WRUO_r-BJkh5Nbic1sj1QstUqCZ_NzTSNVIrAtVgFjCUifFS--_VHmZ1KqbxRaPdJs5iIrC2ahmi8FyY3GWajxR9Ao9DVx6Y51W2bI_UbwB9F1eCSDdVCU-p4WThZz4tX7ZBtVnz6xmVg1wk5tb7rDgiOXXcIYRm_wl1wMU7vB5kNmqE3BpLPFnbKAXbX9HLvgmKm31hrfPGsrJRL9Ngxaw5klkdCqoO_WaytmxRtYyOyhL20xYSFCWPvyZGDxDLYDiMPpYsx08TyRxAeT8JzUbKjdnq_obv0S0CWq36updKIYIfEwZobwN27KQTg","expiry":3600,"responseCode":"000","responseMessage":"SUCCESS"}
+10:56:49.850 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API status code 200
+10:56:49.850 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API headers [Vary: Origin, Vary: Access-Control-Request-Method, Vary: Access-Control-Request-Headers, Content-Type: application/json, Content-Length: 601, Cache-Control: no-cache, no-store, max-age=0, must-revalidate, Pragma: no-cache, Expires: 0, X-Content-Type-Options: nosniff, X-Frame-Options: DENY, X-XSS-Protection: 0, Referrer-Policy: no-referrer]
+10:56:49.879 [http-nio-8083-exec-1] INFO  c.e.i.f.c.i.p.s.p.PayeeInfoService - PayeeInfoRequest(partyIdType=MSDIS, partyIdentifier=29400005780, authToken=eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczMzQ4NjIwOSwiaWF0IjoxNzMzNDgyNjA5LCJzY29wZSI6WyJDTElFTlQiXX0.rXghcISyB3FXKQXF4bJzlGk66WRUO_r-BJkh5Nbic1sj1QstUqCZ_NzTSNVIrAtVgFjCUifFS--_VHmZ1KqbxRaPdJs5iIrC2ahmi8FyY3GWajxR9Ao9DVx6Y51W2bI_UbwB9F1eCSDdVCU-p4WThZz4tX7ZBtVnz6xmVg1wk5tb7rDgiOXXcIYRm_wl1wMU7vB5kNmqE3BpLPFnbKAXbX9HLvgmKm31hrfPGsrJRL9Ngxaw5klkdCqoO_WaytmxRtYyOyhL20xYSFCWPvyZGDxDLYDiMPpYsx08TyRxAeT8JzUbKjdnq_obv0S0CWq36updKIYIfEwZobwN27KQTg)
+10:56:49.880 [http-nio-8083-exec-1] INFO  c.e.i.f.c.i.p.services.TokenService - Token is invalid or expired
+10:56:49.880 [http-nio-8083-exec-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - FCUBSAccessTokenRequest(clientId=ecvclient, clientSecret=3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc=)
+10:56:49.881 [http-nio-8083-exec-1] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"clientId":"ecvclient","clientSecret":"3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc\u003d"}
+10:56:49.890 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - URL http://localhost:8200/eco/mockup/v1/authenticate
+10:56:49.890 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API response {"clientId":"ecvclient","token":"eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczMzQ4NjIwOSwiaWF0IjoxNzMzNDgyNjA5LCJzY29wZSI6WyJDTElFTlQiXX0.rXghcISyB3FXKQXF4bJzlGk66WRUO_r-BJkh5Nbic1sj1QstUqCZ_NzTSNVIrAtVgFjCUifFS--_VHmZ1KqbxRaPdJs5iIrC2ahmi8FyY3GWajxR9Ao9DVx6Y51W2bI_UbwB9F1eCSDdVCU-p4WThZz4tX7ZBtVnz6xmVg1wk5tb7rDgiOXXcIYRm_wl1wMU7vB5kNmqE3BpLPFnbKAXbX9HLvgmKm31hrfPGsrJRL9Ngxaw5klkdCqoO_WaytmxRtYyOyhL20xYSFCWPvyZGDxDLYDiMPpYsx08TyRxAeT8JzUbKjdnq_obv0S0CWq36updKIYIfEwZobwN27KQTg","expiry":3600,"responseCode":"000","responseMessage":"SUCCESS"}
+10:56:49.890 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API status code 200
+10:56:49.890 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API headers [Vary: Origin, Vary: Access-Control-Request-Method, Vary: Access-Control-Request-Headers, Content-Type: application/json, Content-Length: 601, Cache-Control: no-cache, no-store, max-age=0, must-revalidate, Pragma: no-cache, Expires: 0, X-Content-Type-Options: nosniff, X-Frame-Options: DENY, X-XSS-Protection: 0, Referrer-Policy: no-referrer]
+10:56:49.892 [http-nio-8083-exec-1] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"headerRequest":{"requestId":"33993294","affiliateCode":"ECV"},"account":"29400005780"}
+10:56:52.999 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - URL http://localhost:8200/eco/mockup/v1/account/validate
+10:56:53.002 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API response {"headerResponse":{"requestId":"33993294","affiliateCode":"ECV","responseCode":"000","responseMessage":"SUCCESS"},"status":"ACTIVE","customerName":"HABIB JEAN MARIE SIDIME","endToEndId":"EECC446255407300UaLnis3VRURRnJ"}
+10:56:53.002 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API status code 200
+10:56:53.002 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API headers [Vary: Origin, Vary: Access-Control-Request-Method, Vary: Access-Control-Request-Headers, Content-Type: application/json, Content-Length: 219, X-Content-Type-Options: nosniff, Strict-Transport-Security: max-age=31622400; includeSubDomains, Content-Security-Policy: frame-ancestors 'self';, Access-Control-Allow-Methods: POST, Cache-Control: no-store, Pragma: no-cache, X-Frame-Options: DENY, X-XSS-Protection: 0, Referrer-Policy: no-referrer]
+11:04:53.258 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext - Apache Camel 4.7.0 (ecv-payee-service) is shutting down (timeout:45s)
+11:04:53.286 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext - Routes stopped (total:4)
+11:04:53.286 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext -     Stopped route4 (direct://balance_inquiry)
+11:04:53.286 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext -     Stopped route3 (direct://transfer)
+11:04:53.286 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext -     Stopped route2 (direct://retrieve_info)
+11:04:53.287 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext -     Stopped route1 (reactive-streams://retrieve_info)
+11:04:53.295 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext - Apache Camel 4.7.0 (ecv-payee-service) shutdown in 37ms (uptime:8m31s)
+11:06:48.691 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+11:06:48.727 [restartedMain] INFO  c.e.i.f.c.i.payee.EcvPayeeService - Starting EcvPayeeService using Java 23 with PID 52875 (/Users/sundayamosun/Documents/Dev/Ecobank/FWA/ECV/instant_payment/sources/ecv-interoperability-services/ecv-payee-service/target/classes started by sundayamosun in /Users/sundayamosun/Documents/Dev/Ecobank/FWA/ECV/instant_payment/sources/ecv-interoperability-services)
+11:06:48.728 [restartedMain] INFO  c.e.i.f.c.i.payee.EcvPayeeService - The following 1 profile is active: "dev"
+11:06:48.783 [restartedMain] INFO  o.s.b.d.restart.ChangeableUrls - The Class-Path manifest attribute in /Users/sundayamosun/.m2/repository/com/sun/xml/bind/jaxb-core/4.0.5/jaxb-core-4.0.5.jar referenced one or more files that do not exist: file:/Users/sundayamosun/.m2/repository/com/sun/xml/bind/jaxb-core/4.0.5/jakarta.activation-api.jar,file:/Users/sundayamosun/.m2/repository/com/sun/xml/bind/jaxb-core/4.0.5/jakarta.xml.bind-api.jar
+11:06:48.783 [restartedMain] INFO  o.s.b.d.restart.ChangeableUrls - The Class-Path manifest attribute in /Users/sundayamosun/.m2/repository/com/sun/xml/bind/jaxb-impl/4.0.5/jaxb-impl-4.0.5.jar referenced one or more files that do not exist: file:/Users/sundayamosun/.m2/repository/com/sun/xml/bind/jaxb-impl/4.0.5/jaxb-core.jar,file:/Users/sundayamosun/.m2/repository/com/sun/xml/bind/jaxb-impl/4.0.5/angus-activation.jar
+11:06:48.783 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+11:06:48.783 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+11:06:49.859 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+11:06:49.861 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data R2DBC repositories in DEFAULT mode.
+11:06:49.950 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 87 ms. Found 4 R2DBC repository interfaces.
+11:06:49.964 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+11:06:49.965 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+11:06:49.974 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.ecobank.integration.fwa.cv.interoperability.payee.repository.APIUserRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+11:06:49.974 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.ecobank.integration.fwa.cv.interoperability.payee.repository.AccountRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+11:06:49.975 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.ecobank.integration.fwa.cv.interoperability.payee.repository.CustomerRespository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+11:06:49.975 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.ecobank.integration.fwa.cv.interoperability.payee.repository.TransactionRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+11:06:49.975 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 5 ms. Found 0 Redis repository interfaces.
+11:06:50.497 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8083 (http)
+11:06:50.508 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8083"]
+11:06:50.511 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+11:06:50.511 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.31]
+11:06:50.540 [restartedMain] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+11:06:50.541 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1757 ms
+11:06:51.259 [restartedMain] INFO  c.e.i.f.c.i.payee.helpers.JWTUtility - New KeyPair
+11:06:51.260 [restartedMain] INFO  o.s.b.f.a.AutowiredAnnotationBeanPostProcessor - Autowired annotation is not supported on static fields: static com.ecobank.integration.fwa.cv.interoperability.payee.helpers.JWTUtility com.ecobank.integration.fwa.cv.interoperability.payee.services.AuthenticateService.jwtUtility
+11:06:51.494 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+11:06:51.708 [restartedMain] ERROR i.n.r.d.DnsServerAddressStreamProviders - Unable to load io.netty.resolver.dns.macos.MacOSDnsServerAddressStreamProvider, fallback to system defaults. This may result in incorrect DNS resolutions on MacOS. Check whether you have a dependency on 'io.netty:netty-resolver-dns-native-macos'. Use DEBUG level to see the full stack: java.lang.UnsatisfiedLinkError: failed to load the required native library
+11:06:52.801 [restartedMain] INFO  c.e.i.f.c.i.payee.helpers.JWTUtility - New KeyPair
+11:06:53.052 [restartedMain] INFO  c.e.i.f.c.i.p.c.DBConfiguration - ============== Initializing database ================
+11:06:53.053 [restartedMain] INFO  c.e.i.f.c.i.p.c.DBConfiguration - user: root
+11:06:56.016 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8083"]
+11:06:56.025 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8083 (http) with context path '/'
+11:06:56.146 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8082 (http)
+11:06:56.148 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8082"]
+11:06:56.148 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+11:06:56.148 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.31]
+11:06:56.160 [restartedMain] INFO  o.a.c.c.C.[Tomcat-1].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+11:06:56.161 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 132 ms
+11:06:56.174 [restartedMain] INFO  o.s.b.a.e.web.EndpointLinksResolver - Exposing 16 endpoints beneath base path '/actuator'
+11:06:56.212 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8082"]
+11:06:56.213 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8082 (http) with context path '/'
+11:06:56.485 [restartedMain] INFO  o.a.c.i.engine.AbstractCamelContext - Apache Camel 4.7.0 (ecv-payee-service) is starting
+11:06:56.492 [restartedMain] INFO  o.a.c.i.engine.AbstractCamelContext - Routes startup (total:4)
+11:06:56.492 [restartedMain] INFO  o.a.c.i.engine.AbstractCamelContext -     Started route1 (reactive-streams://retrieve_info)
+11:06:56.492 [restartedMain] INFO  o.a.c.i.engine.AbstractCamelContext -     Started route2 (direct://retrieve_info)
+11:06:56.492 [restartedMain] INFO  o.a.c.i.engine.AbstractCamelContext -     Started route3 (direct://transfer)
+11:06:56.493 [restartedMain] INFO  o.a.c.i.engine.AbstractCamelContext -     Started route4 (direct://balance_inquiry)
+11:06:56.493 [restartedMain] INFO  o.a.c.i.engine.AbstractCamelContext - Apache Camel 4.7.0 (ecv-payee-service) started in 6ms (build:0ms init:0ms start:6ms)
+11:06:56.495 [restartedMain] INFO  c.e.i.f.c.i.payee.EcvPayeeService - Started EcvPayeeService in 8.461 seconds (process running for 9.159)
+11:07:09.205 [http-nio-8083-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+11:07:09.205 [http-nio-8083-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+11:07:09.215 [http-nio-8083-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 10 ms
+11:07:09.566 [http-nio-8083-exec-1] INFO  c.e.i.f.c.i.p.services.TokenService - Token is invalid or expired
+11:07:09.567 [http-nio-8083-exec-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - FCUBSAccessTokenRequest(clientId=ecvclient, clientSecret=3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc=)
+11:07:09.569 [http-nio-8083-exec-1] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"clientId":"ecvclient","clientSecret":"3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc\u003d"}
+11:07:09.783 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - URL http://localhost:8200/eco/mockup/v1/authenticate
+11:07:09.783 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API response {"clientId":"ecvclient","token":"eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczMzQ4NjgyOSwiaWF0IjoxNzMzNDgzMjI5LCJzY29wZSI6WyJDTElFTlQiXX0.lfnkHl2aNTrwsqfjiYzDGEBrBlKuPsdRHwAp5nRc4UvxBB0amHSD779VRdWtdDfKyn1s6ORjqeJ7dxP9PjJVfq_PE27o_E4uSaIDyV36htB9aRK_b4aHPD0O1SZNuj1kjkbfHkcIGlbQn5-Ti-IMqoL2JBd5ZVU1p16gZ4XjRLCN6160-_3IuT_yGv3vZ6dGKyhbt3Gf-yayXQsHpYIr98CmgmmvnvYJrUgwZrr4ShS6-560hMUTu5lnW3BwZo09zMhlxjL1OdM1pDfz7-rGYH0YgggskFJ-jIh2kZh3Qqw09hCVqWHIq2DUlguJchczz_XU0ubKyZ2WKy_Ofr0UZw","expiry":3600,"responseCode":"000","responseMessage":"SUCCESS"}
+11:07:09.783 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API status code 200
+11:07:09.783 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API headers [Vary: Origin, Vary: Access-Control-Request-Method, Vary: Access-Control-Request-Headers, Content-Type: application/json, Content-Length: 601, Cache-Control: no-cache, no-store, max-age=0, must-revalidate, Pragma: no-cache, Expires: 0, X-Content-Type-Options: nosniff, X-Frame-Options: DENY, X-XSS-Protection: 0, Referrer-Policy: no-referrer]
+11:07:09.813 [http-nio-8083-exec-1] INFO  c.e.i.f.c.i.p.s.p.PayeeInfoService - PayeeInfoRequest(partyIdType=MSDIS, partyIdentifier=29400005780, authToken=eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczMzQ4NjgyOSwiaWF0IjoxNzMzNDgzMjI5LCJzY29wZSI6WyJDTElFTlQiXX0.lfnkHl2aNTrwsqfjiYzDGEBrBlKuPsdRHwAp5nRc4UvxBB0amHSD779VRdWtdDfKyn1s6ORjqeJ7dxP9PjJVfq_PE27o_E4uSaIDyV36htB9aRK_b4aHPD0O1SZNuj1kjkbfHkcIGlbQn5-Ti-IMqoL2JBd5ZVU1p16gZ4XjRLCN6160-_3IuT_yGv3vZ6dGKyhbt3Gf-yayXQsHpYIr98CmgmmvnvYJrUgwZrr4ShS6-560hMUTu5lnW3BwZo09zMhlxjL1OdM1pDfz7-rGYH0YgggskFJ-jIh2kZh3Qqw09hCVqWHIq2DUlguJchczz_XU0ubKyZ2WKy_Ofr0UZw)
+11:07:09.814 [http-nio-8083-exec-1] INFO  c.e.i.f.c.i.p.services.TokenService - Token is invalid or expired
+11:07:09.814 [http-nio-8083-exec-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - FCUBSAccessTokenRequest(clientId=ecvclient, clientSecret=3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc=)
+11:07:09.814 [http-nio-8083-exec-1] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"clientId":"ecvclient","clientSecret":"3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc\u003d"}
+11:07:09.828 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - URL http://localhost:8200/eco/mockup/v1/authenticate
+11:07:09.828 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API response {"clientId":"ecvclient","token":"eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczMzQ4NjgyOSwiaWF0IjoxNzMzNDgzMjI5LCJzY29wZSI6WyJDTElFTlQiXX0.lfnkHl2aNTrwsqfjiYzDGEBrBlKuPsdRHwAp5nRc4UvxBB0amHSD779VRdWtdDfKyn1s6ORjqeJ7dxP9PjJVfq_PE27o_E4uSaIDyV36htB9aRK_b4aHPD0O1SZNuj1kjkbfHkcIGlbQn5-Ti-IMqoL2JBd5ZVU1p16gZ4XjRLCN6160-_3IuT_yGv3vZ6dGKyhbt3Gf-yayXQsHpYIr98CmgmmvnvYJrUgwZrr4ShS6-560hMUTu5lnW3BwZo09zMhlxjL1OdM1pDfz7-rGYH0YgggskFJ-jIh2kZh3Qqw09hCVqWHIq2DUlguJchczz_XU0ubKyZ2WKy_Ofr0UZw","expiry":3600,"responseCode":"000","responseMessage":"SUCCESS"}
+11:07:09.828 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API status code 200
+11:07:09.828 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API headers [Vary: Origin, Vary: Access-Control-Request-Method, Vary: Access-Control-Request-Headers, Content-Type: application/json, Content-Length: 601, Cache-Control: no-cache, no-store, max-age=0, must-revalidate, Pragma: no-cache, Expires: 0, X-Content-Type-Options: nosniff, X-Frame-Options: DENY, X-XSS-Protection: 0, Referrer-Policy: no-referrer]
+11:07:09.831 [http-nio-8083-exec-1] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"headerRequest":{"requestId":"61772513","affiliateCode":"ECV"},"account":"29400005780"}
+11:07:12.856 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - URL http://localhost:8200/eco/mockup/v1/account/validate
+11:07:12.860 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API response {"headerResponse":{"requestId":"61772513","affiliateCode":"ECV","responseCode":"000","responseMessage":"SUCCESS"},"status":"ACTIVE","customerName":"HABIB JEAN MARIE SIDIME","endToEndId":"EECB300358650604MDUi33f12v13Zs"}
+11:07:12.860 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API status code 200
+11:07:12.860 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API headers [Vary: Origin, Vary: Access-Control-Request-Method, Vary: Access-Control-Request-Headers, Content-Type: application/json, Content-Length: 219, X-Content-Type-Options: nosniff, Strict-Transport-Security: max-age=31622400; includeSubDomains, Content-Security-Policy: frame-ancestors 'self';, Access-Control-Allow-Methods: POST, Cache-Control: no-store, Pragma: no-cache, X-Frame-Options: DENY, X-XSS-Protection: 0, Referrer-Policy: no-referrer]
+11:07:22.762 [http-nio-8083-exec-4] INFO  c.e.i.f.c.i.p.services.TokenService - Token is invalid or expired
+11:07:22.764 [http-nio-8083-exec-4] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - FCUBSAccessTokenRequest(clientId=ecvclient, clientSecret=3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc=)
+11:07:22.765 [http-nio-8083-exec-4] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"clientId":"ecvclient","clientSecret":"3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc\u003d"}
+11:07:22.798 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - URL http://localhost:8200/eco/mockup/v1/authenticate
+11:07:22.798 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API response {"clientId":"ecvclient","token":"eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczMzQ4Njg0MiwiaWF0IjoxNzMzNDgzMjQyLCJzY29wZSI6WyJDTElFTlQiXX0.vXElNZwO1slbTcxqszgtcYcdry8PXgyO3zQT21SGtDk3g9gCb0FQRdcgOoByWncFUJa_GYM52lyGeKFDjCvoXmGcJJwldgMyLJdd1a7W_30dZMHX_dJb1hoQ5rDN9xxueKHsQHkoR48PdgBeWJcYW8u9MQTaBhUyUnQs1l5OnS7jyqFGerDXmbIM5zd-PUvHLQKVoGAVvGuZ5Hs4mqlliUwP3M-Rn4DViAm6LaVcnxABdDFPOpJ8gH6hx-DVbxwakFg3Wv5OqOnG09axUGvOMdgPEc3SH1uXylLONg7jzY1JXichuNbNWWozTZtiFe6P32k7O60-RxLUIuAg8Dv6pQ","expiry":3600,"responseCode":"000","responseMessage":"SUCCESS"}
+11:07:22.798 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API status code 200
+11:07:22.798 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API headers [Vary: Origin, Vary: Access-Control-Request-Method, Vary: Access-Control-Request-Headers, Content-Type: application/json, Content-Length: 601, Cache-Control: no-cache, no-store, max-age=0, must-revalidate, Pragma: no-cache, Expires: 0, X-Content-Type-Options: nosniff, X-Frame-Options: DENY, X-XSS-Protection: 0, Referrer-Policy: no-referrer]
+11:07:22.800 [http-nio-8083-exec-4] INFO  c.e.i.f.c.i.p.s.p.PayeeInfoService - PayeeInfoRequest(partyIdType=MSDIS, partyIdentifier=29400005780, authToken=eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczMzQ4Njg0MiwiaWF0IjoxNzMzNDgzMjQyLCJzY29wZSI6WyJDTElFTlQiXX0.vXElNZwO1slbTcxqszgtcYcdry8PXgyO3zQT21SGtDk3g9gCb0FQRdcgOoByWncFUJa_GYM52lyGeKFDjCvoXmGcJJwldgMyLJdd1a7W_30dZMHX_dJb1hoQ5rDN9xxueKHsQHkoR48PdgBeWJcYW8u9MQTaBhUyUnQs1l5OnS7jyqFGerDXmbIM5zd-PUvHLQKVoGAVvGuZ5Hs4mqlliUwP3M-Rn4DViAm6LaVcnxABdDFPOpJ8gH6hx-DVbxwakFg3Wv5OqOnG09axUGvOMdgPEc3SH1uXylLONg7jzY1JXichuNbNWWozTZtiFe6P32k7O60-RxLUIuAg8Dv6pQ)
+11:07:22.803 [http-nio-8083-exec-4] INFO  c.e.i.f.c.i.p.services.TokenService - Token is invalid or expired
+11:07:22.803 [http-nio-8083-exec-4] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - FCUBSAccessTokenRequest(clientId=ecvclient, clientSecret=3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc=)
+11:07:22.803 [http-nio-8083-exec-4] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"clientId":"ecvclient","clientSecret":"3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc\u003d"}
+11:07:22.812 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - URL http://localhost:8200/eco/mockup/v1/authenticate
+11:07:22.812 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API response {"clientId":"ecvclient","token":"eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczMzQ4Njg0MiwiaWF0IjoxNzMzNDgzMjQyLCJzY29wZSI6WyJDTElFTlQiXX0.vXElNZwO1slbTcxqszgtcYcdry8PXgyO3zQT21SGtDk3g9gCb0FQRdcgOoByWncFUJa_GYM52lyGeKFDjCvoXmGcJJwldgMyLJdd1a7W_30dZMHX_dJb1hoQ5rDN9xxueKHsQHkoR48PdgBeWJcYW8u9MQTaBhUyUnQs1l5OnS7jyqFGerDXmbIM5zd-PUvHLQKVoGAVvGuZ5Hs4mqlliUwP3M-Rn4DViAm6LaVcnxABdDFPOpJ8gH6hx-DVbxwakFg3Wv5OqOnG09axUGvOMdgPEc3SH1uXylLONg7jzY1JXichuNbNWWozTZtiFe6P32k7O60-RxLUIuAg8Dv6pQ","expiry":3600,"responseCode":"000","responseMessage":"SUCCESS"}
+11:07:22.812 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API status code 200
+11:07:22.812 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API headers [Vary: Origin, Vary: Access-Control-Request-Method, Vary: Access-Control-Request-Headers, Content-Type: application/json, Content-Length: 601, Cache-Control: no-cache, no-store, max-age=0, must-revalidate, Pragma: no-cache, Expires: 0, X-Content-Type-Options: nosniff, X-Frame-Options: DENY, X-XSS-Protection: 0, Referrer-Policy: no-referrer]
+11:07:22.823 [http-nio-8083-exec-4] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"headerRequest":{"requestId":"60916914","affiliateCode":"ECV"},"account":"29400005780"}
+11:07:25.403 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - URL http://localhost:8200/eco/mockup/v1/account/validate
+11:07:25.404 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API response {"headerResponse":{"requestId":"60916914","affiliateCode":"ECV","responseCode":"000","responseMessage":"SUCCESS"},"status":"ACTIVE","customerName":"HABIB JEAN MARIE SIDIME","endToEndId":"EECB905654429704T6s9NVujYXJpVR"}
+11:07:25.405 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API status code 200
+11:07:25.405 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API headers [Vary: Origin, Vary: Access-Control-Request-Method, Vary: Access-Control-Request-Headers, Content-Type: application/json, Content-Length: 219, X-Content-Type-Options: nosniff, Strict-Transport-Security: max-age=31622400; includeSubDomains, Content-Security-Policy: frame-ancestors 'self';, Access-Control-Allow-Methods: POST, Cache-Control: no-store, Pragma: no-cache, X-Frame-Options: DENY, X-XSS-Protection: 0, Referrer-Policy: no-referrer]
+11:07:35.806 [http-nio-8083-exec-7] INFO  c.e.i.f.c.i.p.services.TokenService - Token is invalid or expired
+11:07:35.808 [http-nio-8083-exec-7] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - FCUBSAccessTokenRequest(clientId=ecvclient, clientSecret=3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc=)
+11:07:35.809 [http-nio-8083-exec-7] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"clientId":"ecvclient","clientSecret":"3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc\u003d"}
+11:07:35.851 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - URL http://localhost:8200/eco/mockup/v1/authenticate
+11:07:35.851 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API response {"clientId":"ecvclient","token":"eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczMzQ4Njg1NSwiaWF0IjoxNzMzNDgzMjU1LCJzY29wZSI6WyJDTElFTlQiXX0.lcJc7XrzY1SMKNznAOxar9jbpVFWPQcjHfBl0hyMm2428KbAcO-5TmZWgc4LQPLiy5dD1o5-Mc9j4mgkCF4e_rFIlm0bbwSKLygBI3Ll9WleUweQrTt9cesx7lUomz3TGl7FPEwYIW-aWop2EkQPEVzlOMIq4EtiAsD-vPL-8HzF5lugVWFq4gjtlUpXIEX30CiN5PEbx_vxFu3ZmBuw2JHmi56b6TsWS1juNE9vKpqENRClLniwUbLJtcKDUM1wSpjY1xBSF-cyaYNTcJITmxqL3hLDcHbf5D2KEAiUMdH6az5N489Pet71eUvNsu0GXGtHXi5YEDiE7AM23hVUTg","expiry":3600,"responseCode":"000","responseMessage":"SUCCESS"}
+11:07:35.851 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API status code 200
+11:07:35.851 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API headers [Vary: Origin, Vary: Access-Control-Request-Method, Vary: Access-Control-Request-Headers, Content-Type: application/json, Content-Length: 601, Cache-Control: no-cache, no-store, max-age=0, must-revalidate, Pragma: no-cache, Expires: 0, X-Content-Type-Options: nosniff, X-Frame-Options: DENY, X-XSS-Protection: 0, Referrer-Policy: no-referrer]
+11:07:35.857 [http-nio-8083-exec-7] INFO  c.e.i.f.c.i.p.s.p.PayeeInfoService - PayeeInfoRequest(partyIdType=MSDIS, partyIdentifier=29400005781, authToken=eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczMzQ4Njg1NSwiaWF0IjoxNzMzNDgzMjU1LCJzY29wZSI6WyJDTElFTlQiXX0.lcJc7XrzY1SMKNznAOxar9jbpVFWPQcjHfBl0hyMm2428KbAcO-5TmZWgc4LQPLiy5dD1o5-Mc9j4mgkCF4e_rFIlm0bbwSKLygBI3Ll9WleUweQrTt9cesx7lUomz3TGl7FPEwYIW-aWop2EkQPEVzlOMIq4EtiAsD-vPL-8HzF5lugVWFq4gjtlUpXIEX30CiN5PEbx_vxFu3ZmBuw2JHmi56b6TsWS1juNE9vKpqENRClLniwUbLJtcKDUM1wSpjY1xBSF-cyaYNTcJITmxqL3hLDcHbf5D2KEAiUMdH6az5N489Pet71eUvNsu0GXGtHXi5YEDiE7AM23hVUTg)
+11:07:35.858 [http-nio-8083-exec-7] INFO  c.e.i.f.c.i.p.services.TokenService - Token is invalid or expired
+11:07:35.858 [http-nio-8083-exec-7] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - FCUBSAccessTokenRequest(clientId=ecvclient, clientSecret=3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc=)
+11:07:35.858 [http-nio-8083-exec-7] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"clientId":"ecvclient","clientSecret":"3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc\u003d"}
+11:07:35.869 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - URL http://localhost:8200/eco/mockup/v1/authenticate
+11:07:35.869 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API response {"clientId":"ecvclient","token":"eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczMzQ4Njg1NSwiaWF0IjoxNzMzNDgzMjU1LCJzY29wZSI6WyJDTElFTlQiXX0.lcJc7XrzY1SMKNznAOxar9jbpVFWPQcjHfBl0hyMm2428KbAcO-5TmZWgc4LQPLiy5dD1o5-Mc9j4mgkCF4e_rFIlm0bbwSKLygBI3Ll9WleUweQrTt9cesx7lUomz3TGl7FPEwYIW-aWop2EkQPEVzlOMIq4EtiAsD-vPL-8HzF5lugVWFq4gjtlUpXIEX30CiN5PEbx_vxFu3ZmBuw2JHmi56b6TsWS1juNE9vKpqENRClLniwUbLJtcKDUM1wSpjY1xBSF-cyaYNTcJITmxqL3hLDcHbf5D2KEAiUMdH6az5N489Pet71eUvNsu0GXGtHXi5YEDiE7AM23hVUTg","expiry":3600,"responseCode":"000","responseMessage":"SUCCESS"}
+11:07:35.869 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API status code 200
+11:07:35.869 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API headers [Vary: Origin, Vary: Access-Control-Request-Method, Vary: Access-Control-Request-Headers, Content-Type: application/json, Content-Length: 601, Cache-Control: no-cache, no-store, max-age=0, must-revalidate, Pragma: no-cache, Expires: 0, X-Content-Type-Options: nosniff, X-Frame-Options: DENY, X-XSS-Protection: 0, Referrer-Policy: no-referrer]
+11:07:35.871 [http-nio-8083-exec-7] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"headerRequest":{"requestId":"94799100","affiliateCode":"ECV"},"account":"29400005781"}
+11:07:38.749 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - URL http://localhost:8200/eco/mockup/v1/account/validate
+11:07:38.750 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API response {"headerResponse":{"requestId":"94799100","affiliateCode":"ECV","responseCode":"000","responseMessage":"SUCCESS"},"status":"ACTIVE","customerName":"BERNARD JOSEPH EKWALLA","endToEndId":"EECC526798322725SlK0Z9OB7oe2Ts"}
+11:07:38.751 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API status code 200
+11:07:38.751 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API headers [Vary: Origin, Vary: Access-Control-Request-Method, Vary: Access-Control-Request-Headers, Content-Type: application/json, Content-Length: 218, X-Content-Type-Options: nosniff, Strict-Transport-Security: max-age=31622400; includeSubDomains, Content-Security-Policy: frame-ancestors 'self';, Access-Control-Allow-Methods: POST, Cache-Control: no-store, Pragma: no-cache, X-Frame-Options: DENY, X-XSS-Protection: 0, Referrer-Policy: no-referrer]
+11:07:48.184 [http-nio-8083-exec-10] INFO  c.e.i.f.c.i.p.services.TokenService - Token is invalid or expired
+11:07:48.185 [http-nio-8083-exec-10] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - FCUBSAccessTokenRequest(clientId=ecvclient, clientSecret=3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc=)
+11:07:48.186 [http-nio-8083-exec-10] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"clientId":"ecvclient","clientSecret":"3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc\u003d"}
+11:07:48.226 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - URL http://localhost:8200/eco/mockup/v1/authenticate
+11:07:48.227 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API response {"clientId":"ecvclient","token":"eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczMzQ4Njg2OCwiaWF0IjoxNzMzNDgzMjY4LCJzY29wZSI6WyJDTElFTlQiXX0.uDihDcMcB9UoJxqMUVlvlFedZVEqQpC4HBApkPwSdgRMW2gdlfWc-MVZyFGnnzLZjkAggxHoxIJwsLyNnR8mhZ8Ndrz5mZcPUqoMl0ZSMaw_SQ8hu1P6l4-wlE6inRVBQLHqKLqlQhouQczg-5MuuSNB_Po-z_H5bFqDPeNqL1AWHzJKT9edcu15EU8croNVzx4FEUGudO6nX4V-B53BBSd1j-XA_nVWORj2RDRmJiepVanzvo4eQGOL4tvLCoirKfabd8M89KEQsqqUkbB3dPeQSF0rm6MfaHNQxQC42uI2Bw_5vVodF-tuJj-c2ygdYsE4WZoUhH_bqTrbGUfIGA","expiry":3600,"responseCode":"000","responseMessage":"SUCCESS"}
+11:07:48.227 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API status code 200
+11:07:48.227 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API headers [Vary: Origin, Vary: Access-Control-Request-Method, Vary: Access-Control-Request-Headers, Content-Type: application/json, Content-Length: 601, Cache-Control: no-cache, no-store, max-age=0, must-revalidate, Pragma: no-cache, Expires: 0, X-Content-Type-Options: nosniff, X-Frame-Options: DENY, X-XSS-Protection: 0, Referrer-Policy: no-referrer]
+11:07:48.228 [http-nio-8083-exec-10] INFO  c.e.i.f.c.i.p.s.p.PayeeInfoService - PayeeInfoRequest(partyIdType=MSDIS, partyIdentifier=29400005785, authToken=eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczMzQ4Njg2OCwiaWF0IjoxNzMzNDgzMjY4LCJzY29wZSI6WyJDTElFTlQiXX0.uDihDcMcB9UoJxqMUVlvlFedZVEqQpC4HBApkPwSdgRMW2gdlfWc-MVZyFGnnzLZjkAggxHoxIJwsLyNnR8mhZ8Ndrz5mZcPUqoMl0ZSMaw_SQ8hu1P6l4-wlE6inRVBQLHqKLqlQhouQczg-5MuuSNB_Po-z_H5bFqDPeNqL1AWHzJKT9edcu15EU8croNVzx4FEUGudO6nX4V-B53BBSd1j-XA_nVWORj2RDRmJiepVanzvo4eQGOL4tvLCoirKfabd8M89KEQsqqUkbB3dPeQSF0rm6MfaHNQxQC42uI2Bw_5vVodF-tuJj-c2ygdYsE4WZoUhH_bqTrbGUfIGA)
+11:07:48.233 [http-nio-8083-exec-10] INFO  c.e.i.f.c.i.p.services.TokenService - Token is invalid or expired
+11:07:48.234 [http-nio-8083-exec-10] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - FCUBSAccessTokenRequest(clientId=ecvclient, clientSecret=3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc=)
+11:07:48.234 [http-nio-8083-exec-10] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"clientId":"ecvclient","clientSecret":"3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc\u003d"}
+11:07:48.242 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - URL http://localhost:8200/eco/mockup/v1/authenticate
+11:07:48.242 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API response {"clientId":"ecvclient","token":"eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczMzQ4Njg2OCwiaWF0IjoxNzMzNDgzMjY4LCJzY29wZSI6WyJDTElFTlQiXX0.uDihDcMcB9UoJxqMUVlvlFedZVEqQpC4HBApkPwSdgRMW2gdlfWc-MVZyFGnnzLZjkAggxHoxIJwsLyNnR8mhZ8Ndrz5mZcPUqoMl0ZSMaw_SQ8hu1P6l4-wlE6inRVBQLHqKLqlQhouQczg-5MuuSNB_Po-z_H5bFqDPeNqL1AWHzJKT9edcu15EU8croNVzx4FEUGudO6nX4V-B53BBSd1j-XA_nVWORj2RDRmJiepVanzvo4eQGOL4tvLCoirKfabd8M89KEQsqqUkbB3dPeQSF0rm6MfaHNQxQC42uI2Bw_5vVodF-tuJj-c2ygdYsE4WZoUhH_bqTrbGUfIGA","expiry":3600,"responseCode":"000","responseMessage":"SUCCESS"}
+11:07:48.242 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API status code 200
+11:07:48.242 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API headers [Vary: Origin, Vary: Access-Control-Request-Method, Vary: Access-Control-Request-Headers, Content-Type: application/json, Content-Length: 601, Cache-Control: no-cache, no-store, max-age=0, must-revalidate, Pragma: no-cache, Expires: 0, X-Content-Type-Options: nosniff, X-Frame-Options: DENY, X-XSS-Protection: 0, Referrer-Policy: no-referrer]
+11:07:48.244 [http-nio-8083-exec-10] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"headerRequest":{"requestId":"12443038","affiliateCode":"ECV"},"account":"29400005785"}
+11:07:51.197 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - URL http://localhost:8200/eco/mockup/v1/account/validate
+11:07:51.199 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API response {"headerResponse":{"requestId":"12443038","affiliateCode":"ECV","responseCode":"000","responseMessage":"SUCCESS"},"status":"PND","customerName":"JOSE TOMAZ WAHNON CARVALHO VEIGA","endToEndId":"EECC14753964722820xfWyWWRPMYDu"}
+11:07:51.199 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API status code 200
+11:07:51.199 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API headers [Vary: Origin, Vary: Access-Control-Request-Method, Vary: Access-Control-Request-Headers, Content-Type: application/json, Content-Length: 225, X-Content-Type-Options: nosniff, Strict-Transport-Security: max-age=31622400; includeSubDomains, Content-Security-Policy: frame-ancestors 'self';, Access-Control-Allow-Methods: POST, Cache-Control: no-store, Pragma: no-cache, X-Frame-Options: DENY, X-XSS-Protection: 0, Referrer-Policy: no-referrer]
+11:08:00.001 [http-nio-8083-exec-3] INFO  c.e.i.f.c.i.p.services.TokenService - Token is invalid or expired
+11:08:00.003 [http-nio-8083-exec-3] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - FCUBSAccessTokenRequest(clientId=ecvclient, clientSecret=3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc=)
+11:08:00.005 [http-nio-8083-exec-3] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"clientId":"ecvclient","clientSecret":"3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc\u003d"}
+11:08:00.072 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - URL http://localhost:8200/eco/mockup/v1/authenticate
+11:08:00.072 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API response {"clientId":"ecvclient","token":"eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczMzQ4Njg4MCwiaWF0IjoxNzMzNDgzMjgwLCJzY29wZSI6WyJDTElFTlQiXX0.bDCz1Nn07f2vpYbTuYgn2ZofXUln8Yfzkun9L_yzOy0MdDczrV6rfHp5oTLdw-ZRljp2XASksAvUkD1H4CpoI7DHR7D-I6-xEh2E4Dqj8O0SrpEtLYX81Qo5oQXai5oAiPNm8bnL62AoGnzdKwgYEfbp0Mc06M1GdDbpMVlPbAXHpZDa5T-XkbTsBY1CTSIwGHydYXJbtkpHN9mNRW8BnUVZJxDTzxjDx8AJ44NVKm65bstrXH-Jx-3TiXRXaO4t2Yz9qRvf_gAQGIypFSjJq9o0G8zDBjyyAvxz_GHcnWGK1vh0EgzuKkXqCI3YUzNM2qbv2HOCNvEdM5xJycb9wA","expiry":3600,"responseCode":"000","responseMessage":"SUCCESS"}
+11:08:00.073 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API status code 200
+11:08:00.073 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API headers [Vary: Origin, Vary: Access-Control-Request-Method, Vary: Access-Control-Request-Headers, Content-Type: application/json, Content-Length: 601, Cache-Control: no-cache, no-store, max-age=0, must-revalidate, Pragma: no-cache, Expires: 0, X-Content-Type-Options: nosniff, X-Frame-Options: DENY, X-XSS-Protection: 0, Referrer-Policy: no-referrer]
+11:08:00.079 [http-nio-8083-exec-3] INFO  c.e.i.f.c.i.p.s.p.PayeeInfoService - PayeeInfoRequest(partyIdType=MSDIS, partyIdentifier=29400005780, authToken=eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczMzQ4Njg4MCwiaWF0IjoxNzMzNDgzMjgwLCJzY29wZSI6WyJDTElFTlQiXX0.bDCz1Nn07f2vpYbTuYgn2ZofXUln8Yfzkun9L_yzOy0MdDczrV6rfHp5oTLdw-ZRljp2XASksAvUkD1H4CpoI7DHR7D-I6-xEh2E4Dqj8O0SrpEtLYX81Qo5oQXai5oAiPNm8bnL62AoGnzdKwgYEfbp0Mc06M1GdDbpMVlPbAXHpZDa5T-XkbTsBY1CTSIwGHydYXJbtkpHN9mNRW8BnUVZJxDTzxjDx8AJ44NVKm65bstrXH-Jx-3TiXRXaO4t2Yz9qRvf_gAQGIypFSjJq9o0G8zDBjyyAvxz_GHcnWGK1vh0EgzuKkXqCI3YUzNM2qbv2HOCNvEdM5xJycb9wA)
+11:08:00.080 [http-nio-8083-exec-3] INFO  c.e.i.f.c.i.p.services.TokenService - Token is invalid or expired
+11:08:00.080 [http-nio-8083-exec-3] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - FCUBSAccessTokenRequest(clientId=ecvclient, clientSecret=3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc=)
+11:08:00.081 [http-nio-8083-exec-3] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"clientId":"ecvclient","clientSecret":"3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc\u003d"}
+11:08:00.093 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - URL http://localhost:8200/eco/mockup/v1/authenticate
+11:08:00.093 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API response {"clientId":"ecvclient","token":"eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczMzQ4Njg4MCwiaWF0IjoxNzMzNDgzMjgwLCJzY29wZSI6WyJDTElFTlQiXX0.bDCz1Nn07f2vpYbTuYgn2ZofXUln8Yfzkun9L_yzOy0MdDczrV6rfHp5oTLdw-ZRljp2XASksAvUkD1H4CpoI7DHR7D-I6-xEh2E4Dqj8O0SrpEtLYX81Qo5oQXai5oAiPNm8bnL62AoGnzdKwgYEfbp0Mc06M1GdDbpMVlPbAXHpZDa5T-XkbTsBY1CTSIwGHydYXJbtkpHN9mNRW8BnUVZJxDTzxjDx8AJ44NVKm65bstrXH-Jx-3TiXRXaO4t2Yz9qRvf_gAQGIypFSjJq9o0G8zDBjyyAvxz_GHcnWGK1vh0EgzuKkXqCI3YUzNM2qbv2HOCNvEdM5xJycb9wA","expiry":3600,"responseCode":"000","responseMessage":"SUCCESS"}
+11:08:00.094 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API status code 200
+11:08:00.094 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API headers [Vary: Origin, Vary: Access-Control-Request-Method, Vary: Access-Control-Request-Headers, Content-Type: application/json, Content-Length: 601, Cache-Control: no-cache, no-store, max-age=0, must-revalidate, Pragma: no-cache, Expires: 0, X-Content-Type-Options: nosniff, X-Frame-Options: DENY, X-XSS-Protection: 0, Referrer-Policy: no-referrer]
+11:08:00.096 [http-nio-8083-exec-3] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"headerRequest":{"requestId":"29718402","affiliateCode":"ECV"},"account":"29400005780"}
+11:08:02.886 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - URL http://localhost:8200/eco/mockup/v1/account/validate
+11:08:02.888 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API response {"headerResponse":{"requestId":"29718402","affiliateCode":"ECV","responseCode":"000","responseMessage":"SUCCESS"},"status":"ACTIVE","customerName":"HABIB JEAN MARIE SIDIME","endToEndId":"EECF675926684694N2otFrBIbU8AjZ"}
+11:08:02.889 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API status code 200
+11:08:02.889 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API headers [Vary: Origin, Vary: Access-Control-Request-Method, Vary: Access-Control-Request-Headers, Content-Type: application/json, Content-Length: 219, X-Content-Type-Options: nosniff, Strict-Transport-Security: max-age=31622400; includeSubDomains, Content-Security-Policy: frame-ancestors 'self';, Access-Control-Allow-Methods: POST, Cache-Control: no-store, Pragma: no-cache, X-Frame-Options: DENY, X-XSS-Protection: 0, Referrer-Policy: no-referrer]

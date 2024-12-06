@@ -19,6 +19,8 @@ import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
 import reactor.core.publisher.Mono;
 
+import java.util.Objects;
+
 @Service
 @Slf4j
 @Component("PayeeInfoService")
@@ -53,12 +55,12 @@ public class PayeeInfoService {
 
         return client.customerEnquiry(fcubsCustomerEnquiryRequest.transformCustomerEnquiry(request.getPartyIdentifier(), Utilities.genRefNumber(), affiliateCode), token).map( response -> {
             if (response.getValue0() != null){
-                return buildSuccessResponse(response.getValue0());
+                return buildSuccessResponse(response.getValue0(), request);
             }
             if(response.getValue1() != null){
-                return buildErrorResponse(response.getValue1());
+                return buildErrorResponse(response.getValue1(), request);
             }
-            return buildErrorResponse(null);
+            return buildErrorResponse(null, request);
         }).onErrorResume(err ->{
             log.error(err.getMessage());
             return Mono.error(err);
@@ -66,16 +68,20 @@ public class PayeeInfoService {
 
     }
 
-    private PayeeInfoResponse buildSuccessResponse(FCUBSCustomerEnquiryResponse response) {
+    private PayeeInfoResponse buildSuccessResponse(FCUBSCustomerEnquiryResponse response, PayeeInfoRequest request) {
         if(response != null){
-            return new PayeeInfoResponse(new HeaderResponse(response.getHeaderResponse().getRequestId(), ResponseCodes.SUCCESS, "SUCCESS"), response.getName(), response.getAccountId(), true, 200);
+            if(Objects.equals(response.getHeaderResponse().getResponseCode(), "000")){
+                return new PayeeInfoResponse(new HeaderResponse(response.getHeaderResponse().getRequestId(), ResponseCodes.SUCCESS, "SUCCESS"), response.getCustomerName(), request.getPartyIdentifier(), true, 200);
+            }else{
+                return new PayeeInfoResponse(new HeaderResponse(response.getHeaderResponse().getRequestId(), response.getHeaderResponse().getResponseCode(), response.getHeaderResponse().getResponseMessage()), response.getCustomerName(), request.getPartyIdentifier(), false, Integer.parseInt(response.getHeaderResponse().getResponseCode()));
+            }
         }
         return new PayeeInfoResponse();
     }
 
-    private PayeeInfoResponse buildErrorResponse(FCUBSErrorResponse response) {
+    private PayeeInfoResponse buildErrorResponse(FCUBSErrorResponse response, PayeeInfoRequest request) {
         if(response != null){
-            return new PayeeInfoResponse(new HeaderResponse(response.getHeaderResponse().getRequestId(), ResponseCodes.CLIENT_NOT_FOUND, "FAILURE"), "", "", true, response.getHttpStatus());
+            return new PayeeInfoResponse(new HeaderResponse(response.getHeaderResponse().getRequestId(), ResponseCodes.CLIENT_NOT_FOUND, "FAILURE"), "", request.getPartyIdentifier(), true, response.getHttpStatus());
         }
         return new PayeeInfoResponse();
     }

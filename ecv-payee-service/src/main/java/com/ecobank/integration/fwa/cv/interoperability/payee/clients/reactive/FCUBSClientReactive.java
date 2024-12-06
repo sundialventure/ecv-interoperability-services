@@ -61,15 +61,12 @@ public class FCUBSClientReactive {
     public Mono<Pair<FCUBSAccessTokenResponse, FCUBSErrorResponse>> accessToken(FCUBSAccessTokenRequest payload) throws ExecutionException, InterruptedException {
         String model = new Gson().toJson(payload);
         logHTTPRequest(model);
+        FCUBSAccessTokenResponse fcubsAccessTokenResponse = new FCUBSAccessTokenResponse();
 
-        return reactiveHttpService.postJson(FCUBS_WEBSERVICE_AUTHENTICATE_ENDPOINT, payload, "", Map.of()).map(response -> {
-            SimpleHttpResponse httpResponse = (SimpleHttpResponse)response;
-            logHTTPResponse(httpResponse, FCUBS_WEBSERVICE_AUTHENTICATE_ENDPOINT);
-            if(httpResponse.getCode() == 200){
-                return new Pair<FCUBSAccessTokenResponse, FCUBSErrorResponse>(new Gson().fromJson(httpResponse.getBodyText(), FCUBSAccessTokenResponse.class), null);
-            }else{
-                return new Pair<FCUBSAccessTokenResponse, FCUBSErrorResponse>(null, new Gson().fromJson(httpResponse.getBodyText(), FCUBSErrorResponse.class));
-            }
+        return reactiveHttpService.postJson(FCUBS_WEBSERVICE_AUTHENTICATE_ENDPOINT, payload, fcubsAccessTokenResponse, "", Map.of()).map(response -> {
+            var tokenResponse = (FCUBSAccessTokenResponse)response;
+            return new Pair<FCUBSAccessTokenResponse, FCUBSErrorResponse>(tokenResponse, null);
+
         }).onErrorResume(err->{
             log.error(err.getMessage());
             return Mono.error(err);
@@ -80,17 +77,12 @@ public class FCUBSClientReactive {
 
         String model = new Gson().toJson(payload);
         logHTTPRequest(model);
+        FCUBSCustomerEnquiryResponse fcubsCustomerEnquiryResponse = new FCUBSCustomerEnquiryResponse();
+        return reactiveHttpService.postJson(FCUBS_WEBSERVICE_CUSTOMER_ENDPOINT, payload, fcubsCustomerEnquiryResponse, authToken, Map.of()).map(response -> {
+            var enquiryResponse = (FCUBSCustomerEnquiryResponse)response;
 
-        return reactiveHttpService.postJson(FCUBS_WEBSERVICE_CUSTOMER_ENDPOINT, payload, authToken, Map.of()).map(response -> {
-            SimpleHttpResponse httpResponse = (SimpleHttpResponse)response;
-            logHTTPResponse(httpResponse, FCUBS_WEBSERVICE_CUSTOMER_ENDPOINT);
-            if(httpResponse.getCode() == 200){
-                return new Pair<FCUBSCustomerEnquiryResponse, FCUBSErrorResponse>(new Gson().fromJson(httpResponse.getBodyText(), FCUBSCustomerEnquiryResponse.class), null);
-            }else{
+            return new Pair<FCUBSCustomerEnquiryResponse, FCUBSErrorResponse>(enquiryResponse, null);
 
-                return new Pair<FCUBSCustomerEnquiryResponse, FCUBSErrorResponse>(null, new FCUBSErrorResponse(
-                        new HeaderResponse(payload.getHeaderRequest().getRequestId(), String.format("%s", httpResponse.getCode()), ""), httpResponse.getCode(), model, httpResponse.getBodyText()));
-            }
         }).onErrorResume(err->{
             log.error(err.getMessage());
             return Mono.error(err);
@@ -104,15 +96,13 @@ public class FCUBSClientReactive {
     public Mono<Pair<FCUBSTransferResponse, FCUBSErrorResponse>> transfer(FCCUBSTransferRequest payload, String authToken) throws ExecutionException, InterruptedException, URISyntaxException {
         String model = new Gson().toJson(payload);
         logHTTPRequest(model);
-
-        return reactiveHttpService.postJson(FCUBS_WEBSERVICE_TRANSACTION_ENDPOINT, payload, authToken, Map.of()).map(response -> {
-            SimpleHttpResponse httpResponse = (SimpleHttpResponse)response;
-            logHTTPResponse(httpResponse, FCUBS_WEBSERVICE_TRANSACTION_ENDPOINT);
-            if(httpResponse.getCode() == 200){
-                return new Pair<FCUBSTransferResponse, FCUBSErrorResponse>(new Gson().fromJson(httpResponse.getBodyText(), FCUBSTransferResponse.class), null);
-            }else{
+        FCCUBSTransferRequest fccubsTransferRequest = new FCCUBSTransferRequest();
+        return reactiveHttpService.postJson(FCUBS_WEBSERVICE_TRANSACTION_ENDPOINT, payload, fccubsTransferRequest, authToken, Map.of()).map(response -> {
+            var transferResponse = (FCUBSTransferResponse)response;
+            return new Pair<FCUBSTransferResponse, FCUBSErrorResponse>(transferResponse, null);
+            /*}else{
                 return new Pair<FCUBSTransferResponse, FCUBSErrorResponse>(null, new Gson().fromJson(httpResponse.getBodyText(), FCUBSErrorResponse.class));
-            }
+            }*/
         }).onErrorResume(err->{
             log.error(err.getMessage());
             return Mono.error(err);

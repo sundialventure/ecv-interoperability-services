@@ -13,7 +13,9 @@ FROM openjdk:21-jdk-slim-buster
 WORKDIR /
 RUN apt-get update
 RUN apt-get upgrade -y
-RUN apt-get install -y curl telnet nano tcpdump less coreutils bash
+RUN apt-get install -y curl telnet nano tcpdump less coreutils bash redis redis-tools mysql-server
+RUN systemctl start mysql.service
+RUN systemctl start redis.service
 EXPOSE 8084
 EXPOSE 8380
 ARG JAR=ecv-payee-service-0.0.1-SNAPSHOT.jar

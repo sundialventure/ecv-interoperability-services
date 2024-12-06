@@ -1,6 +1,7 @@
 package com.ecobank.integration.fwa.cv.interoperability.payee.services;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import lombok.extern.slf4j.Slf4j;
 import org.apache.hc.client5.http.impl.async.CloseableHttpAsyncClient;
 import org.apache.hc.client5.http.async.methods.SimpleHttpRequest;
 import org.apache.hc.client5.http.async.methods.SimpleHttpResponse;
@@ -14,6 +15,7 @@ import java.util.Map;
 
 import static io.netty.handler.codec.http.HttpHeaders.addHeader;
 
+@Slf4j
 @Service
 public class ReactiveHttpService {
 
@@ -24,7 +26,7 @@ public class ReactiveHttpService {
 
     private final ObjectMapper objectMapper = new ObjectMapper();
 
-    public Mono<Object> postJson(String url, Object requestObject, String token, Map<String, Object> headers) {
+    public Mono<Object> postJson(String url, Object requestObject, Object responseObject, String token, Map<String, Object> headers) {
         try {
             String jsonBody = objectMapper.writeValueAsString(requestObject);
 
@@ -41,7 +43,7 @@ public class ReactiveHttpService {
             request.setBody(jsonBody, ContentType.APPLICATION_JSON);
 
             return executeReactiveRequest(request)
-                    .flatMap(response -> mapResponseBody(response, requestObject.getClass()));
+                    .flatMap(response -> mapResponseBody(response, url, responseObject.getClass()));
         } catch (Exception e) {
             return Mono.error(e);
         }
@@ -51,6 +53,7 @@ public class ReactiveHttpService {
         return Mono.create(sink -> httpAsyncClient.execute(request, new org.apache.hc.core5.concurrent.FutureCallback<>() {
             @Override
             public void completed(SimpleHttpResponse result) {
+                var bodyres = result.getBodyText();
                 sink.success(result);
             }
 
@@ -66,7 +69,15 @@ public class ReactiveHttpService {
         }));
     }
 
-    private <T> Mono<T> mapResponseBody(SimpleHttpResponse response, Class<T> clazz) {
-        return Mono.fromCallable(() -> objectMapper.readValue(response.getBodyText(), clazz));
+    private <T> Mono<T> mapResponseBody(SimpleHttpResponse response, String url, Class<T> clazz) {
+        logHTTPResponse(response, url);
+        return Mono.fromCallable(() -> objectMapper.readValue(response.getBodyText(), clazz)).onErrorResume(Mono::error);
+    }
+
+    private void logHTTPResponse(SimpleHttpResponse response, String URL) {
+        log.info("URL {}", URL);
+        log.info("API response {}", response.getBodyText());
+        log.info("API status code {}", response.getCode());
+        log.info("API headers {}", (Object) response.getHeaders());
     }
 }

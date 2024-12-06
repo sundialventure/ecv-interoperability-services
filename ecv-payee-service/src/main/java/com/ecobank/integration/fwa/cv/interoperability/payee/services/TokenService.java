@@ -10,7 +10,9 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
+import reactor.core.publisher.Mono;
 
+import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
 
 @Service
@@ -52,30 +54,33 @@ public class TokenService {
         return redisTemplate.opsForValue().get("accessToken:" + userId);
     }
 
-    public String getApiToken() {
+    public String getApiToken() throws ExecutionException, InterruptedException {
         String token = redisTemplate.opsForValue().get("apiToken");
         if (token != null) {
             return token;
         }
-        return fetchAndCacheApiToken();
+        return fetchAndCacheApiToken().block();
     }
 
-    public String fetchAndCacheApiToken() {
-        Pair<FCUBSAccessTokenResponse, FCUBSErrorResponse> tokenResponse = accessTokenService.accessToken(new FCUBSAccessTokenRequest(username, password));
-        if(tokenResponse.getValue0() != null){
-            String newToken = tokenResponse.getValue0().getToken(); // API call to get token
-            redisTemplate.opsForValue().set("apiToken", newToken, 3600, TimeUnit.SECONDS); // Cache for 1 hour
-            return newToken;
-        }
-        return "";
+    public Mono<String> fetchAndCacheApiToken() throws ExecutionException, InterruptedException {
+        return accessTokenService.accessToken(new FCUBSAccessTokenRequest(username, password)).map(tokenResponse -> {
+            if(tokenResponse.getValue0() != null){
+                String newToken = tokenResponse.getValue0().getToken(); // API call to get token
+                redisTemplate.opsForValue().set("apiToken", newToken, 3600, TimeUnit.SECONDS); // Cache for 1 hour
+                return newToken;
+            }
+            return "";
+        }).onErrorResume(Mono::error);
+
+
     }
 
-    public String getToken(){
+    public String getToken() throws ExecutionException, InterruptedException {
         String token = getApiToken();
 
         if (!isTokenValid(token)) {
             log.info ("Token is invalid or expired");
-            return fetchAndCacheApiToken();
+            return fetchAndCacheApiToken().block();
         }
         return token;
     }

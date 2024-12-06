@@ -16,18 +16,18 @@ import org.springframework.stereotype.Component;
 @Component
 public class FCUBSCustomerEnquiryRequest {
     private FCUBSHeaderRequest headerRequest;
-    private String accountNo;
+    private String account;
     private String phoneNum;
 
     public FCUBSCustomerEnquiryRequest transformCustomerEnquiry(String accountNo, String requestId, String affCode) {
         this.setHeaderRequest(new FCUBSHeaderRequest(requestId, affCode));
-        this.setAccountNo(accountNo);
+        this.setAccount(accountNo);
         return this;
     }
 
     public PayeeInfoRequest deTransformCustomerEnquiry(FCUBSCustomerEnquiryRequest request) {
         PayeeInfoRequest payeeInfoRequest = new PayeeInfoRequest();
-        payeeInfoRequest.setPartyIdentifier(request.getAccountNo());
+        payeeInfoRequest.setPartyIdentifier(request.getAccount());
         return payeeInfoRequest;
     }
 }

@@ -16,7 +16,8 @@ import java.math.BigDecimal;
 public class FCUBSCustomerEnquiryResponse {
     private FCUBSHeaderResponse headerResponse;
     private String  name;
-    private String accountId;
-    private String accountClass;
-    private BigDecimal balance;
+    private String customerName;
+    private String endToEndId;
+    private String status;
+    //private BigDecimal balance;
 }
