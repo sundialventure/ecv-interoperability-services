@@ -24,6 +24,7 @@ cache:
 build-app:
   stage: package
   script:
+    - cd ecv-payee-service
     - apt-get update
     - mvn clean package -DskipTests
   artifacts:
