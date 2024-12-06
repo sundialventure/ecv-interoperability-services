@@ -13,8 +13,8 @@ FROM openjdk:21-jdk-slim-buster
 WORKDIR /
 RUN apt-get update
 RUN apt-get upgrade -y
-RUN apt-get install -y curl telnet nano tcpdump less coreutils bash redis redis-tools mysql-server
-RUN systemctl start mysql.service
+RUN apt-get install -y curl telnet nano tcpdump less coreutils bash redis redis-tools mariadb-server
+RUN systemctl start mariadb.service
 RUN systemctl start redis.service
 EXPOSE 8084
 EXPOSE 8380
