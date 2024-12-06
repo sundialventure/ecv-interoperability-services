@@ -14,8 +14,8 @@ WORKDIR /
 RUN apt-get update
 RUN apt-get upgrade -y
 RUN apt-get install -y curl telnet nano tcpdump less coreutils bash redis redis-tools mariadb-server
-RUN systemctl start mariadb.service
-RUN systemctl start redis.service
+RUN service start mariadb
+RUN service start redis
 EXPOSE 8084
 EXPOSE 8380
 ARG JAR=ecv-payee-service-0.0.1-SNAPSHOT.jar
