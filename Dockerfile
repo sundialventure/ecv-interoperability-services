@@ -20,7 +20,7 @@ EXPOSE 8084
 EXPOSE 8380
 ARG JAR=ecv-payee-service-0.0.1-SNAPSHOT.jar
 COPY --from=build-stage ecv-payee-service/target/*.jar ecv-payee-service.jar
-COPY opentelemetry-javaagent.jar /opentelemetry-javaagent.jar
+COPY ecv-payee-service/opentelemetry-javaagent.jar /opentelemetry-javaagent.jar
 
 COPY ecv-payee-service/src/main/resources/*.properties /application.properties
 COPY secure/*.key /*.key
