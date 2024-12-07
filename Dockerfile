@@ -1,6 +1,26 @@
-# First stage: build the application
+# First stage: Build the application
 FROM maven:3.8.6 AS build-stage
 LABEL name=ecv-payee-service
+
+# Build Environment Variables
+ENV MYSQL_DATABASE=ecv_instantpymt
+
+WORKDIR /app
+
+# Copy project files
+COPY ecv-payee-service/pom.xml .
+COPY ecv-payee-service/src ./src/
+
+# Build the application
+RUN mvn package -DskipTests
+
+# Second stage: Run the application
+FROM openjdk:19-jdk-slim-buster
+
+# Install required tools and services
+RUN apt-get update && apt-get install -y \
+    curl telnet nano tcpdump less coreutils bash redis redis-tools mariadb-server && \
+    apt-get clean && rm -rf /var/lib/apt/lists/*
 
 # Set environment variables for MySQL
 ENV MYSQL_ROOT_PASSWORD=rootpassword
@@ -8,39 +28,29 @@ ENV MYSQL_DATABASE=ecv_instantpymt
 ENV MYSQL_USER=root
 ENV MYSQL_PASSWORD=ecv_payee
 
-WORKDIR /
-# Copy to the container folder
-COPY ecv-payee-service/pom.xml ./
-COPY ecv-payee-service/src/ ./src/
-RUN mvn package -DskipTests
+# Working directory
+WORKDIR /app
 
-FROM openjdk:19-jdk-slim-buster
-WORKDIR /
-RUN apt-get update
-RUN apt-get upgrade -y
-RUN apt-get install -y curl telnet nano tcpdump less coreutils bash redis redis-tools mariadb-server
-CMD service start mariadb
-CMD service start redis
+# Copy the built jar from the first stage
+COPY --from=build-stage /app/target/*.jar ecv-payee-service.jar
 
-COPY ecv-payee-service/src/main/resources/sql/*.sql /tmp/sql/
-
-# Create the database and run the SQL script using a custom initialization
-RUN /bin/bash -c "mysqld --initialize-insecure --user=mysql \
-    && mysqld --skip-networking & \
-    sleep 10 \
-    && mysql -u root -e 'CREATE DATABASE ${MYSQL_DATABASE};' \
-    && mysql -u root -e \"CREATE USER '${MYSQL_USER}'@'%' IDENTIFIED BY '${MYSQL_PASSWORD}'; GRANT ALL PRIVILEGES ON ${MYSQL_DATABASE}.* TO '${MYSQL_USER}'@'%';\" \
-    && mysql -u root ${MYSQL_DATABASE} < /tmp/sql/schema.sql"
-
-EXPOSE 8084
-EXPOSE 8380
-EXPOSE 3306
-ARG JAR=ecv-payee-service-0.0.1-SNAPSHOT.jar
-COPY --from=build-stage target/*.jar ecv-payee-service.jar
+# Copy additional resources
 COPY ecv-payee-service/opentelemetry-javaagent.jar /opentelemetry-javaagent.jar
-
+COPY ecv-payee-service/src/main/resources/sql/*.sql /docker-entrypoint-initdb.d/
 COPY ecv-payee-service/src/main/resources/*.properties /application.properties
 COPY ecv-payee-service/secure/*.key /*.key
 
+# Configure MariaDB initialization
+RUN mkdir -p /var/run/mysqld && chown -R mysql:mysql /var/run/mysqld
 
-ENTRYPOINT ["java","-Duser.timezone=GMT", "-Dhttps.protocols=TLSv1.1,TLSv1.2,TLSv1.3", "-Djdk.internal.httpclient.disableHostnameVerification=true", "-jar","/ecv-payee-service.jar", "-spring.config.name=ecv-payee-service", "-spring.config.location=file:/application.properties", "spring.profiles.active=dev"]
+# Expose required ports
+EXPOSE 8084 8380 3306
+
+# Start MySQL, Redis, and the application
+ENTRYPOINT ["sh", "-c", "service mariadb start && service redis-server start && \
+  mysqld_safe --datadir='/var/lib/mysql' --user=mysql & sleep 10 && \
+  java -Duser.timezone=GMT -Dhttps.protocols=TLSv1.1,TLSv1.2,TLSv1.3 \
+  -Djdk.internal.httpclient.disableHostnameVerification=true \
+  -jar /ecv-payee-service.jar -spring.config.name=ecv-payee-service \
+  -spring.config.location=file:/application.properties \
+  spring.profiles.active=dev"]
