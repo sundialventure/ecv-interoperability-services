@@ -50,4 +50,18 @@ build-image:
     - echo registry password "$CI_REGISTRY_PASSWORD"
     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
     - docker
+    - docker push "$IMAGE_NAME"
+    - echo "Push to gitlab registry"
+
+    - export AWS_ACCESS_KEY_ID="$AWS_ACCESS_KEY_ID"
+    - export AWS_SECRET_ACCESS_KEY="$AWS_SECRET_ACCESS_KEY"
+    - echo "AWS_ACCESS_KEY_ID:" "$AWS_ACCESS_KEY_ID"
+    - echo "AWS_SECRET_ACCESS_KEY:" "$AWS_SECRET_ACCESS_KEY"
+    - echo "ECR_REGISTRY:" "$ECR_REGISTRY"
+    - echo "ECR_IMAGE_NAME:" "$ECR_IMAGE_NAME"
+    - su builder -c "docker build -t $ECR_REGISTRY/$ECR_IMAGE_NAME:$IMAGE_TAG ."
+    - aws ecr get-login-password --region "$AWS_REGION" | docker login --username AWS --password-stdin "$ECR_REGISTRY/$ECR_IMAGE_NAME"
+    - docker push "$ECR_REGISTRY/$ECR_IMAGE_NAME:$IMAGE_TAG"
+    - echo "$ECR_REGISTRY/$ECR_IMAGE_NAME:$IMAGE_TAG"
+    - echo "Build completed."
 
