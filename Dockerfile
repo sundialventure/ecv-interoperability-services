@@ -27,5 +27,3 @@ COPY ecv-payee-service/secure/*.key /*.key
 
 
 ENTRYPOINT ["java","-Duser.timezone=GMT", "-Dhttps.protocols=TLSv1.1,TLSv1.2,TLSv1.3", "-Djdk.internal.httpclient.disableHostnameVerification=true", "-jar","/ecv-payee-service.jar", "-spring.config.name=ecv-payee-service", "-spring.config.location=file:/application.properties", "spring.profiles.active=dev"]
-
-# docker run -p 8084:8084 registry.gitlab.com/ice-team/ext-dev-fwa-cluster/sundailventure/ecobank-ene-negelec:1233098801
