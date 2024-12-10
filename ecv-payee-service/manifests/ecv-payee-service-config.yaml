@@ -1,0 +1,8 @@
+apiVersion: v1
+data:
+  mysql-url: jdbc:mysql://localhost:3306/slrsa
+  esl-rsa-vpn-ip: 197.157.235.73
+kind: ConfigMap
+metadata:
+  name: esl-rsa-config
+  namespace: esl-rsa

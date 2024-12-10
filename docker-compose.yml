@@ -1,0 +1,150 @@
+version: "3.9"
+
+networks:
+  ecv-payee-service:
+
+services:
+  # Database service
+  db:
+    image: mariadb:10.6
+    container_name: ecv-payee-db
+    environment:
+      MYSQL_ROOT_PASSWORD:
+      MYSQL_DATABASE: ecv_instantpymt
+      MYSQL_USER: root
+      MYSQL_PASSWORD:
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./ecv-payee-service/src/main/resources/sql:/docker-entrypoint-initdb.d
+    ports:
+      - "3306:3306"
+    networks:
+      - ecv-payee-service
+
+  # Redis service
+  redis:
+    image: redis:6.2
+    container_name: ecv-payee-redis
+    ports:
+      - "6379:6379"
+    networks:
+      - ecv-payee-service
+
+
+  # Grafana Loki
+  loki:
+    image: grafana/loki:2.9.2
+    ports:
+      - "3100:3100"
+    command: -config.file=/etc/loki/local-config.yaml
+    networks:
+      - ecv-payee-service
+
+  # Grafana Promtail
+  promtail:
+    image: grafana/promtail:2.9.2
+    volumes:
+      - /var/log:/var/log
+    command: -config.file=/etc/promtail/config.yml
+    networks:
+      - ecv-payee-service
+
+  # Grafana
+  grafana:
+    environment:
+      - GF_PATHS_PROVISIONING=/etc/grafana/provisioning
+      - GF_AUTH_ANONYMOUS_ENABLED=true
+      - GF_AUTH_ANONYMOUS_ORG_ROLE=Admin
+    entrypoint:
+      - sh
+      - -euc
+      - |
+        mkdir -p /etc/grafana/provisioning/datasources
+        cat <<EOF > /etc/grafana/provisioning/datasources/ds.yaml
+        apiVersion: 1
+        datasources:
+        - name: Prometheus
+          type: prometheus
+          uid: prometheus
+          access: proxy
+          orgId: 1
+          url: http://prometheus:9090
+          basicAuth: false
+          isDefault: false
+          version: 1
+          editable: false
+          jsonData:
+            httpMethod: GET
+        - name: Tempo
+          type: tempo
+          access: proxy
+          orgId: 1
+          url: http://tempo:3200
+          basicAuth: false
+          isDefault: false
+          version: 1
+          editable: false
+          apiVersion: 1
+          uid: tempo
+          jsonData:
+            httpMethod: GET
+            serviceMap:
+              datasourceUid: prometheus
+            streamingEnabled:
+                search: true
+        - name: Loki
+            type: loki
+            access: proxy
+            orgId: 1
+            url: http://loki:3100
+            basicAuth: false
+            isDefault: true
+            version: 1
+            editable: false
+        EOF
+        /run.sh
+    image: grafana/grafana:latest
+    ports:
+      - "3000:3000"
+    networks:
+      - ecv-payee-service
+
+  # Application service
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ecv-payee-service
+    depends_on:
+      - db
+      - redis
+      - loki
+    ports:
+      - "8084:8084"
+      - "8380:8380"
+    volumes:
+      - ./ecv-payee-service/src/main/resources/:/app/resources
+      - ./ecv-payee-service/secure:/app/secure
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+    command: >
+      java -javaagent:./opentelemetry-javaagent.jar
+      -Duser.timezone=GMT
+      -Dotel.resource.attributes=service.name=ecv-payee-service  
+      -Dotel.metrics.exporter=otlp 
+      -Dotel.logs.exporter=otlp 
+      -Dotel.exporter.otlp.endpoint=http://localhost:4318 
+      -Dotel.exporter.otlp.metrics.endpoint=http://localhost:9090 
+      -Dotel.bsp.max.export.batch.size=512 
+      -Dotel.bsp.schedule.delay=1000
+      -Dhttps.protocols=TLSv1.1,TLSv1.2,TLSv1.3
+      -Djdk.internal.httpclient.disableHostnameVerification=true
+      -jar /app/ecv-payee-service.jar
+      -spring.config.name=ecv-payee-service
+      -spring.config.location=file:/app/resources/application.properties
+    networks:
+      - ecv-payee-service
+
+
+volumes:
+  db_data:

@@ -5,6 +5,7 @@ import com.ecobank.integration.fwa.cv.interoperability.payee.clients.FCUBSClient
 import com.ecobank.integration.fwa.cv.interoperability.payee.clients.reactive.FCUBSClientReactive;
 import com.ecobank.integration.fwa.cv.interoperability.payee.exception.BadRequestException;
 import com.ecobank.integration.fwa.cv.interoperability.payee.helpers.ResponseCodes;
+import com.ecobank.integration.fwa.cv.interoperability.payee.model.entities.IOSTransactions;
 import com.ecobank.integration.fwa.cv.interoperability.payee.model.request.TransferRequest;
 import com.ecobank.integration.fwa.cv.interoperability.payee.model.request.fcubs.FCCUBSTransferRequest;
 import com.ecobank.integration.fwa.cv.interoperability.payee.model.request.fcubs.FCUBSHeaderRequest;
@@ -14,6 +15,7 @@ import com.ecobank.integration.fwa.cv.interoperability.payee.model.response.fcub
 import com.ecobank.integration.fwa.cv.interoperability.payee.model.response.fcubs.FCUBSErrorResponse;
 import com.ecobank.integration.fwa.cv.interoperability.payee.model.response.fcubs.FCUBSTransferResponse;
 import com.ecobank.integration.fwa.cv.interoperability.payee.model.response.fcubs.common.HeaderResponse;
+import com.ecobank.integration.fwa.cv.interoperability.payee.repository.TransactionRepository;
 import com.ecobank.integration.fwa.cv.interoperability.payee.services.TokenService;
 import com.ecobank.integration.fwa.cv.interoperability.payee.utilities.Utilities;
 import lombok.extern.slf4j.Slf4j;
@@ -25,6 +27,8 @@ import org.springframework.stereotype.Service;
 import reactor.core.publisher.Mono;
 
 import java.math.BigDecimal;
+import java.sql.Timestamp;
+import java.time.LocalDateTime;
 
 @Service
 @Slf4j
@@ -47,6 +51,8 @@ public class TransferService {
     private String transType;
 
 
+    @Autowired
+    TransactionRepository transactionRepository;
 
     public Mono<TransferResponse> receivePayment(TransferRequest request) throws Exception {
         log.info(request.toString());
@@ -63,22 +69,34 @@ public class TransferService {
         if (request.getPayeeFsp().isEmpty()) {
             throw new BadRequestException("Payee Id is required");
         }
+
         if (request.getPayerFsp().isEmpty()) {
             throw new BadRequestException("Payer Id is required");
+        }
+        if (request.getNote().isEmpty()) {
+            throw new BadRequestException("Transaction narration is required");
         }
 
         BigDecimal amount = new BigDecimal(request.getTransferAmount().getAmount());
 
         FCCUBSTransferRequest fccubsTransferRequest = FCCUBSTransferRequest.transformTransaction(request.getAccountID(), Utilities.genRefNumber(), affiliateCode, amount, affiliateCcy, transType);
+        IOSTransactions trans = new IOSTransactions(0L, transType, request.getTransferAmount().getAmount(), request.getPayeeFsp(), request.getPayerFsp(), request.getNote(), Timestamp.valueOf(LocalDateTime.now()), request.getTransferId(), "");
+
 
         return client.transfer(fccubsTransferRequest, tokenService.getToken()).map( response -> {
             if (response.getValue0() != null){
+                trans.setCorrTransId(response.getValue0().getEndToEndId());
+                transactionRepository.save(trans).subscribe();
                 return buildSuccessResponse(response.getValue0());
             }
             if(response.getValue1() != null){
                 return buildErrorResponse(response.getValue1());
             }
             return buildErrorResponse(null);
+        }).flatMap(resp->{
+            //trans.setCorrTransId(resp.getTransactionId());
+            transactionRepository.save(trans);
+            return Mono.just(resp);
         }).onErrorResume(err ->{
             log.error(err.getMessage());
             return Mono.error(err);

@@ -1,0 +1,113 @@
+
+apiVersion: v1
+data:
+  mysql-url: r2dbc:pool:mysql://localhost:3306/ecv_instantpymt
+  ecv-inter-payee-vpn-ip: 197.157.235.73
+  fcub-baseurl: http://localhost:8200/eco/mockup/v1
+  fcubs-clientId: ecvclient
+  ecpayee-db-user: root
+kind: ConfigMap
+metadata:
+  name: ecv-inter-payee-config
+  namespace: ecv-dev
+
+
+---
+apiVersion: v1
+data:
+  fcubs-clientSecret: 3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc=
+  mysql-password:
+kind: Secret
+metadata:
+  name: ecv-inter-payee-secrets
+  namespace: ecv-dev
+type: Opaque
+---
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ecobank-cv-inter-payee
+  namespace: ecv-dev
+  labels:
+    app.kubernetes.io/name: ecobank-cv-inter-payee
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: ecobank-cv-inter-payee
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: ecobank-cv-inter-payee
+    spec:
+      containers:
+        - name: ecobank-cv-inter-payee
+          image: 600197618921.dkr.ecr.eu-west-2.amazonaws.com/ecobank:slra-latest #replaced with the image url from pipeline CI/CD
+          resources:
+            limits:
+              memory: "1024Mi"
+              cpu: "500m"
+            requests:
+              memory: "128Mi"
+              cpu: "250m"
+          ports:
+            - containerPort: 8083
+              name: rsa-port
+              protocol: TCP
+          env:
+            - name: JWT_PRIVATE_KEY
+              value: /jwt_private.key
+            - name: JWT_PUBLIC_KEY
+              value: /jwt_public.key
+            - name: MYSQL_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: ecv-inter-payee-config
+                  key: mysql-url
+
+            - name: MYSQL_USERNAME
+              valueFrom:
+                configMapKeyRef:
+                  name: ecv-inter-payee-config
+                  key: ecpayee-db-user
+            - name: MYSQL_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: ecv-inter-payee-secret
+                  key: mysql-password
+            - name: FCUBS_CLIENT_ID
+              valueFrom:
+                secretKeyRef:
+                  name: ecv-inter-payee-config
+                  key: fcubs-clientId
+            - name: FCUBS_BASEURL
+              valueFrom:
+                configMapKeyRef:
+                  name: ecv-inter-payee-config
+                  key: fcub-baseurl
+            - name: FCUBS_CLIENT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: ecv-inter-payee-secret
+                  key: fcubs-clientSecret
+            - name: HMAC.KEY
+              value: dUGND5HZYIKIN0pToMU4Qo8n
+      imagePullSecrets:
+        - name: ecv-inter-payee-secret-docker
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ecobank-cv-inter-payee
+  namespace: ecv-dev
+  labels:
+    app.kubernetes.io/name: ecobank-cv-inter-payee
+spec:
+  selector:
+    app.kubernetes.io/name: ecobank-cv-inter-payee
+  ports:
+    - port: 8083
+      protocol: TCP
+      targetPort: rsa-port
+  type: ClusterIP
