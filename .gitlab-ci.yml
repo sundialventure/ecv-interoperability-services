@@ -38,6 +38,11 @@ build-image:
   image: docker:stable
   services:
     - name: docker:dind
+  before_script:
+    - apk add --no-cache python3 py3-pip
+    - pip3 install --no-cache-dir awscli
+    - aws --version
+    - docker --version
   script:
     - adduser --disabled-password --gecos "" builder
     - adduser builder root
