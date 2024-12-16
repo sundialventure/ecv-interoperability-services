@@ -19,6 +19,8 @@ target/
 *.iml
 *.ipr
 *.sh
+*.log
+*.log.gz
 
 ### NetBeans ###
 /nbproject/private/
@@ -29,11 +31,11 @@ target/
 build/
 !**/src/main/**/build/
 !**/src/test/**/build/
+logs/
+LOG_ROOT_IS_UNDEFINED/
 
 
 ### VS Code ###
 .vscode/
 .mvn/
 .idea/
-logs/
-LOG_ROOT_IS_UNDEFINED/

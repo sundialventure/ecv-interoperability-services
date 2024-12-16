@@ -43,7 +43,7 @@ spec:
     spec:
       containers:
         - name: ecobank-cv-inter-payee
-          image: 600197618921.dkr.ecr.eu-west-2.amazonaws.com/ecobank:slra-latest #replaced with the image url from pipeline CI/CD
+          image: 600197618921.dkr.ecr.eu-west-2.amazonaws.com/ecobank:ecv-payee-service-latest #replaced with the image url from pipeline CI/CD
           resources:
             limits:
               memory: "1024Mi"
