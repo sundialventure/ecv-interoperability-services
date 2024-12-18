@@ -13,12 +13,12 @@ variables:
   MANIFEST_DIR: "$CI_PROJECT_DIR/manifest/"
   IMAGE_NAME: registry.gitlab.com/$CI_PROJECT_NAMESPACE/$CI_PROJECT_NAME:dev$CI_PIPELINE_ID
   DOCKER_REGISTRY: registry.gitlab.com
-  ECR_REGISTRY: 195128951726.dkr.ecr.eu-west-2.amazonaws.com
-  ECR_IMAGE_NAME: ecv-dev
+  ECR_FWA_DEV_REGISTRY: 195128951726.dkr.ecr.eu-west-2.amazonaws.com
+  ECR_FWA_DEV_IMAGE_NAME: ecv-dev
   AWS_REGION: eu-west-2
   DOCKER_SERVER: https://registry.gitlab.com/v2
-  AWS_ACCESS_KEY_ID: AKIAS23UXQOXDUABZUZE
-  AWS_SECRET_ACCESS_KEY: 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
+  AWS_FWA_DEV_ACCESS_KEY_ID: AKIAS23UXQOXDUABZUZE
+  AWS_FWA_DEV_SECRET_ACCESS_KEY: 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
 
 
 cache:
@@ -62,15 +62,15 @@ build-image:
     - docker push "$IMAGE_NAME"
     - echo "Push to gitlab registry"
 
-    - export AWS_ACCESS_KEY_ID="$AWS_ACCESS_KEY_ID"
-    - export AWS_SECRET_ACCESS_KEY="$AWS_SECRET_ACCESS_KEY"
-    - echo "AWS_ACCESS_KEY_ID:" "$AWS_ACCESS_KEY_ID"
-    - echo "AWS_SECRET_ACCESS_KEY:" "$AWS_SECRET_ACCESS_KEY"
-    - echo "ECR_REGISTRY:" "$ECR_REGISTRY"
-    - echo "ECR_IMAGE_NAME:" "$ECR_IMAGE_NAME"
-    - su builder -c "docker build -t $ECR_REGISTRY/$ECR_IMAGE_NAME:$IMAGE_TAG ."
+    - export AWS_ACCESS_KEY_ID="$AWS_FWA_DEV_ACCESS_KEY_ID"
+    - export AWS_SECRET_ACCESS_KEY="$AWS_FWA_DEV_SECRET_ACCESS_KEY"
+    - echo "AWS_ACCESS_KEY_ID:" "$AWS_FWA_DEV_ACCESS_KEY_ID"
+    - echo "AWS_SECRET_ACCESS_KEY:" "$AWS_FWA_DEV_SECRET_ACCESS_KEY"
+    - echo "ECR_REGISTRY:" "$ECR_FWA_DEV_REGISTRY"
+    - echo "ECR_IMAGE_NAME:" "$ECR_FWA_DEV_IMAGE_NAME"
+    - su builder -c "docker build -t $ECR_FWA_DEV_REGISTRY/$ECR_FWA_DEV_IMAGE_NAME:$IMAGE_TAG ."
     - aws ecr get-login-password --region "$AWS_REGION" | docker login --username AWS --password-stdin "$ECR_REGISTRY/$ECR_IMAGE_NAME"
-    - docker push "$ECR_REGISTRY/$ECR_IMAGE_NAME:$IMAGE_TAG"
-    - echo "$ECR_REGISTRY/$ECR_IMAGE_NAME:$IMAGE_TAG"
+    - docker push "$ECR_FWA_DEV_REGISTRY/$ECR_FWA_DEV_IMAGE_NAME:$IMAGE_TAG"
+    - echo "$ECR_FWA_DEV_REGISTRY/$ECR_FWA_DEV_IMAGE_NAME:$IMAGE_TAG"
     - echo "Build completed."
 
