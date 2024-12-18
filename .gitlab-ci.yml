@@ -13,9 +13,13 @@ variables:
   MANIFEST_DIR: "$CI_PROJECT_DIR/manifest/"
   IMAGE_NAME: registry.gitlab.com/$CI_PROJECT_NAMESPACE/$CI_PROJECT_NAME:dev$CI_PIPELINE_ID
   DOCKER_REGISTRY: registry.gitlab.com
-  ECR_REGISTRY: $ECR_REGISTRY
+  ECR_REGISTRY: 195128951726.dkr.ecr.eu-west-2.amazonaws.com
+  ECR_IMAGE_NAME: ecv-dev
   AWS_REGION: eu-west-2
   DOCKER_SERVER: https://registry.gitlab.com/v2
+  AWS_ACCESS_KEY_ID: AKIAS23UXQOXDUABZUZE
+  AWS_SECRET_ACCESS_KEY: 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
+
 
 cache:
   paths:
