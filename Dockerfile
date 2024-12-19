@@ -63,18 +63,17 @@ RUN mkdir -p /var/run/mysqld && chown -R mysql:mysql /var/run/mysqld
 EXPOSE 8084 8380 3306 8084 8200
 
 # Start MySQL, Redis, and the application
-ENTRYPOINT ["sh", "-c", "java -Duser.timezone=GMT -Dhttps.protocols=TLSv1.1,TLSv1.2,TLSv1.3 \
+ENTRYPOINT ["sh", "-c", "java -Dspring.profiles.active=k8 -Duser.timezone=GMT -Dhttps.protocols=TLSv1.1,TLSv1.2,TLSv1.3 \
   -Djdk.internal.httpclient.disableHostnameVerification=true \
   -jar ecv-payee-service.jar -spring.config.name=ecv-payee-service \
-  -spring.config.location=file:/application.properties \
-  spring.profiles.active=k8 && \
+  -spring.config.location=file:/application.properties && \
   java -Duser.timezone=GMT -Dhttps.protocols=TLSv1.1,TLSv1.2,TLSv1.3 \
          -Djdk.internal.httpclient.disableHostnameVerification=true \
          -jar /executables/ecv-api-gateway.jar -spring.config.name=ecv-api-gateway \
          -spring.config.location=file:executables/application.yaml \
-         spring.profiles.active=k8 && \
+         spring.profiles.active=default && \
   java -Duser.timezone=GMT -Dhttps.protocols=TLSv1.1,TLSv1.2,TLSv1.3 \
            -Djdk.internal.httpclient.disableHostnameVerification=true \
            -jar /executables/ecv-engine.jar -spring.config.name=ecv-engine \
            -spring.config.location=file:executables/application-dev.properties \
-           spring.profiles.active=k8"]
+           spring.profiles.active=dev"]
