@@ -10,10 +10,14 @@
         <module name="ecv-payee-service" />
       </profile>
     </annotationProcessing>
+    <bytecodeTargetLevel>
+      <module name="ecv-payer-service" target="23" />
+    </bytecodeTargetLevel>
   </component>
   <component name="JavacSettings">
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
       <module name="ecv-payee-service" options="-parameters" />
+      <module name="ecv-payer-service" options="" />
     </option>
   </component>
 </project>

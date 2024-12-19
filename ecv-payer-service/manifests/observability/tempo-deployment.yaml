@@ -1,0 +1,63 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tempo
+  namespace: ecv-dev
+  labels:
+    app: tempo
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: tempo
+  template:
+    metadata:
+      labels:
+        app: tempo
+    spec:
+      containers:
+        - name: tempo
+          image: grafana/tempo:latest
+          args:
+            - -config.file=/etc/tempo/tempo.yaml
+          ports:
+            - containerPort: 3100
+          volumeMounts:
+            - name: tempo-data
+              mountPath: /loki/chunks
+      volumes:
+        - name: tempo-data
+          persistentVolumeClaim:
+            claimName: tempo-pvc
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: tempo-config
+  namespace: ecv-dev
+data:
+  tempo.yaml: |
+    server:
+      http_listen_port: 3100
+    distributor:
+      receivers:
+        jaeger:
+          protocols:
+            grpc:
+            thrift_binary:
+            thrift_compact:
+            thrift_http:
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tempo
+  namespace: ecv-dev
+spec:
+  selector:
+    app: tempo
+  ports:
+    - protocol: TCP
+      port: 3100
+      targetPort: 3100
+  type: ClusterIP

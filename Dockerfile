@@ -35,16 +35,19 @@ WORKDIR /app
 COPY --from=build-stage /app/target/*.jar ecv-payee-service.jar
 
 # Copy additional resources
-COPY ecv-payee-service/opentelemetry-javaagent.jar /opentelemetry-javaagent.jar
-COPY ecv-payee-service/src/main/resources/sql/*.sql /docker-entrypoint-initdb.d/
-COPY ecv-payee-service/src/main/resources/*.properties /application.properties
-COPY ecv-payee-service/secure/*.key /*.key
+COPY ecv-payee-service/opentelemetry-javaagent.jar opentelemetry-javaagent.jar
+COPY ecv-payee-service/src/main/resources/sql/*.sql docker-entrypoint-initdb.d/
+COPY ecv-payee-service/src/main/resources/application.properties application.properties
+COPY ecv-payee-service/src/main/resources/application-k8.properties application-k8.properties
+COPY ecv-payee-service/src/main/resources/application-dev.properties application-dev.properties
+COPY ecv-payee-service/secure/jwt_private.key jwt_private.key
+COPY ecv-payee-service/secure/jwt_public.key jwt_public.key
 
 COPY ecv-payee-service/src/main/resources/executables/*.pem /*.pem
-COPY ecv-payee-service/src/main/resources/executables/*.properties /executables/application-dev.properties
-COPY ecv-payee-service/src/main/resources/executables/*.yaml /executables/application.yaml
-COPY ecv-payee-service/src/main/resources/executables/ecv-api-gateway.jar /executables/ecv-api-gateway.jar
-COPY ecv-payee-service/src/main/resources/executables/ecv-engine.jar /executables/ecv-engine.jar
+COPY ecv-payee-service/src/main/resources/executables/application-dev.properties executables/application-dev.properties
+COPY ecv-payee-service/src/main/resources/executables/application.yaml executables/application.yaml
+COPY ecv-payee-service/src/main/resources/executables/ecv-api-gateway.jar executables/ecv-api-gateway.jar
+COPY ecv-payee-service/src/main/resources/executables/ecv-engine.jar executables/ecv-engine.jar
 
 # Configure MariaDB initialization
 RUN mkdir -p /var/run/mysqld && chown -R mysql:mysql /var/run/mysqld

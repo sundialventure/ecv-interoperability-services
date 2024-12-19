@@ -1,0 +1,142 @@
+06:35:36.722 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext - Apache Camel 4.7.0 (ecv-payee-service) is shutting down (timeout:45s)
+06:35:37.060 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext - Routes stopped (total:3)
+06:35:37.061 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext -     Stopped route3 (direct://balance_inquiry)
+06:35:37.061 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext -     Stopped route2 (direct://transfer)
+06:35:37.061 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext -     Stopped route1 (direct://retrieve_info)
+06:35:37.075 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext - Apache Camel 4.7.0 (ecv-payee-service) shutdown in 355ms (uptime:9h0m)
+06:54:45.296 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+06:54:45.318 [main] INFO  c.e.i.f.c.i.p.EcvPayeeServiceApplicationTests - Starting EcvPayeeServiceApplicationTests using Java 21.0.5 with PID 3214 (started by sundayamosun in /Users/sundayamosun/Documents/Dev/Ecobank/FWA/ECV/instant_payment/sources/ecv-interoperability-services/ecv-payee-service)
+06:54:45.318 [main] INFO  c.e.i.f.c.i.p.EcvPayeeServiceApplicationTests - The following 1 profile is active: "dev"
+06:54:46.317 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+06:54:46.318 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data R2DBC repositories in DEFAULT mode.
+06:54:46.423 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 102 ms. Found 4 R2DBC repository interfaces.
+06:54:46.438 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+06:54:46.439 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+06:54:46.456 [main] INFO  o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.ecobank.integration.fwa.cv.interoperability.payee.repository.APIUserRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+06:54:46.457 [main] INFO  o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.ecobank.integration.fwa.cv.interoperability.payee.repository.AccountRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+06:54:46.457 [main] INFO  o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.ecobank.integration.fwa.cv.interoperability.payee.repository.CustomerRespository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+06:54:46.457 [main] INFO  o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.ecobank.integration.fwa.cv.interoperability.payee.repository.TransactionRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+06:54:46.458 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 11 ms. Found 0 Redis repository interfaces.
+06:54:47.266 [main] INFO  c.e.i.f.c.i.payee.helpers.JWTUtility - New KeyPair
+06:54:47.267 [main] INFO  o.s.b.f.a.AutowiredAnnotationBeanPostProcessor - Autowired annotation is not supported on static fields: static com.ecobank.integration.fwa.cv.interoperability.payee.helpers.JWTUtility com.ecobank.integration.fwa.cv.interoperability.payee.services.AuthenticateService.jwtUtility
+06:54:47.662 [main] ERROR i.n.r.d.DnsServerAddressStreamProviders - Unable to load io.netty.resolver.dns.macos.MacOSDnsServerAddressStreamProvider, fallback to system defaults. This may result in incorrect DNS resolutions on MacOS. Check whether you have a dependency on 'io.netty:netty-resolver-dns-native-macos'. Use DEBUG level to see the full stack: java.lang.UnsatisfiedLinkError: failed to load the required native library
+06:54:48.250 [main] INFO  c.e.i.f.c.i.payee.helpers.JWTUtility - New KeyPair
+06:54:48.382 [main] INFO  c.e.i.f.c.i.p.c.DBConfiguration - ============== Initializing database ================
+06:54:48.382 [main] INFO  c.e.i.f.c.i.p.c.DBConfiguration - user: root
+06:54:50.508 [main] INFO  o.a.c.i.engine.AbstractCamelContext - Apache Camel 4.7.0 (ecv-payee-service) is starting
+06:54:50.515 [main] INFO  o.a.c.i.engine.AbstractCamelContext - Routes startup (total:3)
+06:54:50.515 [main] INFO  o.a.c.i.engine.AbstractCamelContext -     Started route1 (direct://retrieve_info)
+06:54:50.515 [main] INFO  o.a.c.i.engine.AbstractCamelContext -     Started route2 (direct://transfer)
+06:54:50.515 [main] INFO  o.a.c.i.engine.AbstractCamelContext -     Started route3 (direct://balance_inquiry)
+06:54:50.515 [main] INFO  o.a.c.i.engine.AbstractCamelContext - Apache Camel 4.7.0 (ecv-payee-service) started in 5ms (build:0ms init:0ms start:5ms)
+06:54:50.519 [main] INFO  c.e.i.f.c.i.p.EcvPayeeServiceApplicationTests - Started EcvPayeeServiceApplicationTests in 5.714 seconds (process running for 6.518)
+06:54:51.293 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext - Apache Camel 4.7.0 (ecv-payee-service) is shutting down (timeout:45s)
+06:54:51.300 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext - Routes stopped (total:3)
+06:54:51.301 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext -     Stopped route3 (direct://balance_inquiry)
+06:54:51.301 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext -     Stopped route2 (direct://transfer)
+06:54:51.301 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext -     Stopped route1 (direct://retrieve_info)
+06:54:51.302 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext - Apache Camel 4.7.0 (ecv-payee-service) shutdown in 9ms (uptime:0s)
+06:55:02.143 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+06:55:02.234 [main] INFO  c.e.i.f.c.i.payee.EcvPayeeService - Starting EcvPayeeService v0.0.1-SNAPSHOT using Java 21.0.5 with PID 3421 (/Users/sundayamosun/Documents/Dev/Ecobank/FWA/ECV/instant_payment/sources/ecv-interoperability-services/ecv-payee-service/target/ecv-payee-service-0.0.1-SNAPSHOT.jar started by sundayamosun in /Users/sundayamosun/Documents/Dev/Ecobank/FWA/ECV/instant_payment/sources/ecv-interoperability-services/ecv-payee-service)
+06:55:02.235 [main] INFO  c.e.i.f.c.i.payee.EcvPayeeService - The following 1 profile is active: "dev"
+06:55:03.760 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+06:55:03.763 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data R2DBC repositories in DEFAULT mode.
+06:55:04.005 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 236 ms. Found 4 R2DBC repository interfaces.
+06:55:04.022 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+06:55:04.023 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+06:55:04.034 [main] INFO  o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.ecobank.integration.fwa.cv.interoperability.payee.repository.CustomerRespository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+06:55:04.035 [main] INFO  o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.ecobank.integration.fwa.cv.interoperability.payee.repository.TransactionRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+06:55:04.035 [main] INFO  o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.ecobank.integration.fwa.cv.interoperability.payee.repository.APIUserRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+06:55:04.035 [main] INFO  o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.ecobank.integration.fwa.cv.interoperability.payee.repository.AccountRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+06:55:04.036 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 5 ms. Found 0 Redis repository interfaces.
+06:55:04.572 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8083 (http)
+06:55:04.593 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8083"]
+06:55:04.598 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+06:55:04.598 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.31]
+06:55:04.632 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+06:55:04.633 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 2340 ms
+06:55:05.011 [main] INFO  c.e.i.f.c.i.payee.helpers.JWTUtility - New KeyPair
+06:55:05.012 [main] INFO  o.s.b.f.a.AutowiredAnnotationBeanPostProcessor - Autowired annotation is not supported on static fields: static com.ecobank.integration.fwa.cv.interoperability.payee.helpers.JWTUtility com.ecobank.integration.fwa.cv.interoperability.payee.services.AuthenticateService.jwtUtility
+06:55:05.840 [main] ERROR i.n.r.d.DnsServerAddressStreamProviders - Unable to load io.netty.resolver.dns.macos.MacOSDnsServerAddressStreamProvider, fallback to system defaults. This may result in incorrect DNS resolutions on MacOS. Check whether you have a dependency on 'io.netty:netty-resolver-dns-native-macos'. Use DEBUG level to see the full stack: java.lang.UnsatisfiedLinkError: failed to load the required native library
+06:55:06.241 [main] INFO  c.e.i.f.c.i.payee.helpers.JWTUtility - New KeyPair
+06:55:06.340 [main] INFO  c.e.i.f.c.i.p.c.DBConfiguration - ============== Initializing database ================
+06:55:06.340 [main] INFO  c.e.i.f.c.i.p.c.DBConfiguration - user: root
+06:55:08.461 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8083"]
+06:55:08.484 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8083 (http) with context path '/'
+06:55:08.558 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8082 (http)
+06:55:08.559 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8082"]
+06:55:08.560 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+06:55:08.560 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.31]
+06:55:08.563 [main] INFO  o.a.c.c.C.[Tomcat-1].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+06:55:08.563 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 74 ms
+06:55:08.574 [main] INFO  o.s.b.a.e.web.EndpointLinksResolver - Exposing 16 endpoints beneath base path '/actuator'
+06:55:08.601 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8082"]
+06:55:08.603 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8082 (http) with context path '/'
+06:55:08.805 [main] INFO  o.a.c.i.engine.AbstractCamelContext - Apache Camel 4.7.0 (ecv-payee-service) is starting
+06:55:08.814 [main] INFO  o.a.c.i.engine.AbstractCamelContext - Routes startup (total:3)
+06:55:08.815 [main] INFO  o.a.c.i.engine.AbstractCamelContext -     Started route1 (direct://retrieve_info)
+06:55:08.815 [main] INFO  o.a.c.i.engine.AbstractCamelContext -     Started route2 (direct://transfer)
+06:55:08.815 [main] INFO  o.a.c.i.engine.AbstractCamelContext -     Started route3 (direct://balance_inquiry)
+06:55:08.815 [main] INFO  o.a.c.i.engine.AbstractCamelContext - Apache Camel 4.7.0 (ecv-payee-service) started in 9ms (build:0ms init:0ms start:9ms)
+06:55:08.817 [main] INFO  c.e.i.f.c.i.payee.EcvPayeeService - Started EcvPayeeService in 7.302 seconds (process running for 9.374)
+06:56:17.561 [http-nio-8083-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+06:56:17.565 [http-nio-8083-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+06:56:17.580 [http-nio-8083-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 15 ms
+06:56:17.988 [http-nio-8083-exec-1] INFO  c.e.i.f.c.i.p.c.AuthenticateController - ========Start Authenticate=========
+06:56:18.182 [http-nio-8083-exec-1] INFO  c.e.i.f.c.i.p.c.AuthenticateController - done with the validation....
+06:56:18.183 [http-nio-8083-exec-1] ERROR c.e.i.f.c.i.p.c.AuthenticateController - Authentication failed
+11:22:32.445 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext - Apache Camel 4.7.0 (ecv-payee-service) is shutting down (timeout:45s)
+11:22:32.560 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext - Routes stopped (total:3)
+11:22:32.560 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext -     Stopped route3 (direct://balance_inquiry)
+11:22:32.560 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext -     Stopped route2 (direct://transfer)
+11:22:32.560 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext -     Stopped route1 (direct://retrieve_info)
+11:22:32.595 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext - Apache Camel 4.7.0 (ecv-payee-service) shutdown in 149ms (uptime:44m54s)
+11:23:04.316 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+11:23:04.432 [main] INFO  c.e.i.f.c.i.payee.EcvPayeeService - Starting EcvPayeeService v0.0.1-SNAPSHOT using Java 21.0.5 with PID 35577 (/Users/sundayamosun/Documents/Dev/Ecobank/FWA/ECV/instant_payment/sources/ecv-interoperability-services/ecv-payee-service/target/ecv-payee-service-0.0.1-SNAPSHOT.jar started by sundayamosun in /Users/sundayamosun/Documents/Dev/Ecobank/FWA/ECV/instant_payment/sources/ecv-interoperability-services/ecv-payee-service)
+11:23:04.434 [main] INFO  c.e.i.f.c.i.payee.EcvPayeeService - The following 1 profile is active: "dev"
+11:23:06.143 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+11:23:06.145 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data R2DBC repositories in DEFAULT mode.
+11:23:06.422 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 263 ms. Found 4 R2DBC repository interfaces.
+11:23:06.440 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+11:23:06.441 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+11:23:06.455 [main] INFO  o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.ecobank.integration.fwa.cv.interoperability.payee.repository.CustomerRespository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+11:23:06.455 [main] INFO  o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.ecobank.integration.fwa.cv.interoperability.payee.repository.TransactionRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+11:23:06.455 [main] INFO  o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.ecobank.integration.fwa.cv.interoperability.payee.repository.APIUserRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+11:23:06.456 [main] INFO  o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.ecobank.integration.fwa.cv.interoperability.payee.repository.AccountRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+11:23:06.456 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 5 ms. Found 0 Redis repository interfaces.
+11:23:07.192 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8083 (http)
+11:23:07.214 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8083"]
+11:23:07.219 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+11:23:07.220 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.31]
+11:23:07.272 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+11:23:07.272 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 2771 ms
+11:23:07.762 [main] INFO  c.e.i.f.c.i.payee.helpers.JWTUtility - New KeyPair
+11:23:07.763 [main] INFO  o.s.b.f.a.AutowiredAnnotationBeanPostProcessor - Autowired annotation is not supported on static fields: static com.ecobank.integration.fwa.cv.interoperability.payee.helpers.JWTUtility com.ecobank.integration.fwa.cv.interoperability.payee.services.AuthenticateService.jwtUtility
+11:23:08.661 [main] ERROR i.n.r.d.DnsServerAddressStreamProviders - Unable to load io.netty.resolver.dns.macos.MacOSDnsServerAddressStreamProvider, fallback to system defaults. This may result in incorrect DNS resolutions on MacOS. Check whether you have a dependency on 'io.netty:netty-resolver-dns-native-macos'. Use DEBUG level to see the full stack: java.lang.UnsatisfiedLinkError: failed to load the required native library
+11:23:09.055 [main] INFO  c.e.i.f.c.i.payee.helpers.JWTUtility - New KeyPair
+11:23:09.152 [main] INFO  c.e.i.f.c.i.p.c.DBConfiguration - ============== Initializing database ================
+11:23:09.152 [main] INFO  c.e.i.f.c.i.p.c.DBConfiguration - user: root
+11:23:11.312 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8083"]
+11:23:11.334 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8083 (http) with context path '/'
+11:23:11.409 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8082 (http)
+11:23:11.410 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8082"]
+11:23:11.410 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+11:23:11.410 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.31]
+11:23:11.413 [main] INFO  o.a.c.c.C.[Tomcat-1].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+11:23:11.413 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 74 ms
+11:23:11.425 [main] INFO  o.s.b.a.e.web.EndpointLinksResolver - Exposing 16 endpoints beneath base path '/actuator'
+11:23:11.464 [main] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8082"]
+11:23:11.465 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8082 (http) with context path '/'
+11:23:11.750 [main] INFO  o.a.c.i.engine.AbstractCamelContext - Apache Camel 4.7.0 (ecv-payee-service) is starting
+11:23:11.758 [main] INFO  o.a.c.i.engine.AbstractCamelContext - Routes startup (total:3)
+11:23:11.758 [main] INFO  o.a.c.i.engine.AbstractCamelContext -     Started route1 (direct://retrieve_info)
+11:23:11.758 [main] INFO  o.a.c.i.engine.AbstractCamelContext -     Started route2 (direct://transfer)
+11:23:11.758 [main] INFO  o.a.c.i.engine.AbstractCamelContext -     Started route3 (direct://balance_inquiry)
+11:23:11.758 [main] INFO  o.a.c.i.engine.AbstractCamelContext - Apache Camel 4.7.0 (ecv-payee-service) started in 7ms (build:0ms init:0ms start:7ms)
+11:23:11.760 [main] INFO  c.e.i.f.c.i.payee.EcvPayeeService - Started EcvPayeeService in 8.279 seconds (process running for 10.977)
+11:24:22.786 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext - Apache Camel 4.7.0 (ecv-payee-service) is shutting down (timeout:45s)
+11:24:22.801 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext - Routes stopped (total:3)
+11:24:22.801 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext -     Stopped route3 (direct://balance_inquiry)
+11:24:22.801 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext -     Stopped route2 (direct://transfer)
+11:24:22.801 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext -     Stopped route1 (direct://retrieve_info)
+11:24:22.806 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext - Apache Camel 4.7.0 (ecv-payee-service) shutdown in 19ms (uptime:1m11s)

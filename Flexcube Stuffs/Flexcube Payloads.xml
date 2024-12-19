@@ -1,0 +1,126 @@
+
+Balance Inquiry URL : http://https://devtuat.ecobank.com/accountenquiryserviceaffiliate/accountenquiry/ecomobileflex/getaccountbalance
+
+## Request
+
+<?xml version="1.0" encoding="UTF-8"?>
+<AccountBalanceInquiryRequest>
+    <hostHeaderInfo>
+        <sourceCode>ECOMOBILE</sourceCode>
+        <requestId>CDM-0001115</requestId>
+        <requestToken>91179d0ea6a191e7795d3372fc5d88ec483eb8a57ade1a5de9239734c18704d3b91b4c01395e584dfb417eb370a9043534c8f7c0a009cecef63bbfd64aa5d1dd</requestToken>
+        <requestType>GETACCBAL</requestType>
+        <affiliateCode>EKE</affiliateCode>
+        <IPAddress>1.1.1.1</IPAddress>
+        <sourceChannelId>BACKEND</sourceChannelId>
+    </hostHeaderInfo>
+    <accountNo>6580008863</accountNo>
+</AccountBalanceInquiryRequest>
+
+## Response
+
+<?xml version="1.0" encoding="UTF-8"?>
+<AccountBalanceInquiryResponse>
+    <hostHeaderInfo>
+        <sourceCode>ECOMOBILE</sourceCode>
+        <requestId>CDM-0001115</requestId>
+        <affiliateCode>EKE</affiliateCode>
+        <responseCode>000</responseCode>
+        <responseMessage>SUCCESS</responseMessage>
+    </hostHeaderInfo>
+    <accountNo>6580008863</accountNo>
+    <accountName>JANE GAKUNGA KIONGERA</accountName>
+    <ccy>KES</ccy>
+    <branchCode>P01</branchCode>
+    <customerID>470012685</customerID>
+    <availableBalance>99032.31</availableBalance>
+    <currentBalance>99032.31</currentBalance>
+    <odlimit>0.0</odlimit>
+    <accountType>S</accountType>
+    <accountClass>KESAIN</accountClass>
+    <accountStatus>ACTIVE</accountStatus>
+</AccountBalanceInquiryResponse>
+
+
+Posting URL = http://https://devtuat.ecobank.com/FCUBSPostingInterfaceF12/webresources/transactions/transactionBatchPosting
+
+I - Request
+
+<?xml version="1.0" encoding="UTF-8"?>
+<BatchPostingRequest>
+    <hostHeaderInfo>
+        <sourceCode>CDM</sourceCode>
+        <requestId>CDM-0011118</requestId>
+        <requestToken>4ytUfJjo+okEusMaVZSijrBHTR2EX+KKCrNgHiySB5O=54</requestToken>
+        <requestType>CASH_DEPOSIT</requestType>
+        <affiliateCode>EKE</affiliateCode>
+        <sourceChannelId>BACKEND</sourceChannelId>
+    </hostHeaderInfo>
+    <batchNo>ARU9</batchNo>
+    <batchRefNo>CDM-0011118</batchRefNo>
+    <batchTitle>Cash Deposit Machime</batchTitle>
+    <tranType>CDM</tranType>
+    <noOfEntries>2</noOfEntries>
+    <postingBranchCode>P01</postingBranchCode>
+    <TransactionEntry>
+        <serialNo>1</serialNo>
+        <instrumentNo>CDM-0011118</instrumentNo>
+        <ccy>KES</ccy>
+        <amount>5200.0</amount>
+        <lcyAmount>5200.0</lcyAmount>
+        <exchRate>1.0</exchRate>
+        <narration>TEST BY EMMANUEL ROTICH</narration>
+        <tranDate>2024-09-17T12:00:05.867+01:00</tranDate>
+        <valueDate>2024-09-17T12:00:05.867+01:00</valueDate>
+        <externalRefNo>CDM-0011115</externalRefNo>
+        <costCenterCode>CDP</costCenterCode>
+        <accountBranchCode>P01</accountBranchCode>
+        <accountNo>6580009117</accountNo>
+        <customerID>470009374</customerID>
+        <tranCode>H70</tranCode>
+        <debitOrCredit>D</debitOrCredit>
+    </TransactionEntry>
+    <TransactionEntry>
+        <serialNo>2</serialNo>
+        <instrumentNo>CDM-0011118</instrumentNo>
+        <ccy>KES</ccy>
+        <amount>5200.0</amount>
+        <lcyAmount>5200.0</lcyAmount>
+        <exchRate>1.0</exchRate>
+        <narration>TEST BY EMMANUEL ROTICH</narration>
+        <tranDate>2024-09-17T12:00:05.867+01:00</tranDate>
+        <valueDate>2024-09-17T12:00:05.867+01:00</valueDate>
+        <externalRefNo>CDM-0011118</externalRefNo>
+        <costCenterCode>CDP</costCenterCode>
+        <accountBranchCode>P01</accountBranchCode>
+        <accountNo>6580009278</accountNo>
+        <customerID>470002622</customerID>
+        <tranCode>H70</tranCode>
+        <debitOrCredit>C</debitOrCredit>
+    </TransactionEntry>
+</BatchPostingRequest>
+
+III - Success 
+
+<?xml version="1.0" encoding="UTF-8"?>
+<BatchPostingResponse>
+    <hostHeaderInfo>
+        <requestId>CDM-0011118</requestId>
+        <affiliateCode>EKE</affiliateCode>
+        <responseCode>000</responseCode>
+        <responseMessage>TRANSACTION WAS SUCCESSFUL</responseMessage>
+    </hostHeaderInfo>
+    <batchNo>CDM-0011118</batchNo>
+</BatchPostingResponse>
+
+III - Failed 
+<?xml version="1.0" encoding="UTF-8"?>
+<BatchPostingResponse>
+    <hostHeaderInfo>
+        <requestId>CDM-0011115</requestId>
+        <affiliateCode>EKE</affiliateCode>
+        <responseCode>94</responseCode>
+        <responseMessage>DUPLICATE EXT_REFERENCE .CDMECIU010163. WITH EVENT  count 4</responseMessage>
+    </hostHeaderInfo>
+    <batchNo></batchNo>
+</BatchPostingResponse>

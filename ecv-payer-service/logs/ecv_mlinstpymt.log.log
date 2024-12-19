@@ -1,0 +1,35 @@
+03:58:09.735 [restartedMain] INFO  c.e.i.f.c.m.MlinstpymtApplication - Starting MlinstpymtApplication using Java 23 with PID 28159 (/Users/sundayamosun/Documents/Dev/Ecobank/FWA/ECV/instant_payment/sources/mlinstpymt/target/classes started by sundayamosun in /Users/sundayamosun/Documents/Dev/Ecobank/FWA/ECV/instant_payment/sources/mlinstpymt)
+03:58:09.737 [restartedMain] INFO  c.e.i.f.c.m.MlinstpymtApplication - The following 1 profile is active: "dev"
+03:58:09.780 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+03:58:09.780 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+03:58:10.666 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+03:58:10.709 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 32 ms. Found 1 JPA repository interface.
+03:58:11.351 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8083 (http)
+03:58:11.363 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8083"]
+03:58:11.370 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+03:58:11.370 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.31]
+03:58:11.404 [restartedMain] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+03:58:11.404 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1624 ms
+03:58:11.443 [restartedMain] INFO  c.e.i.f.c.m.c.DBConfiguration - ============== Initializing database ================
+03:58:11.443 [restartedMain] INFO  c.e.i.f.c.m.c.DBConfiguration - user: root
+03:58:12.064 [restartedMain] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+03:58:12.113 [restartedMain] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 6.5.3.Final
+03:58:12.137 [restartedMain] INFO  o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+03:58:12.351 [restartedMain] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+03:58:13.118 [restartedMain] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+03:58:13.120 [restartedMain] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+03:58:13.301 [restartedMain] INFO  c.e.i.f.c.m.helpers.JWTUtility - New KeyPair
+03:58:13.302 [restartedMain] INFO  o.s.b.f.a.AutowiredAnnotationBeanPostProcessor - Autowired annotation is not supported on static fields: static com.ecobank.integration.fwa.cv.mlinstpymt.helpers.JWTUtility com.ecobank.integration.fwa.cv.mlinstpymt.services.AuthenticateService.jwtUtility
+03:58:13.864 [restartedMain] INFO  c.e.i.f.c.m.helpers.JWTUtility - New KeyPair
+03:58:13.987 [restartedMain] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+03:58:14.889 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+03:58:14.920 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8083"]
+03:58:14.931 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8083 (http) with context path '/'
+03:58:15.010 [restartedMain] INFO  o.a.c.i.engine.AbstractCamelContext - Apache Camel 4.8.1 (mlinstpymt) is starting
+03:58:15.024 [restartedMain] INFO  o.a.c.i.engine.AbstractCamelContext - Routes startup (total:0)
+03:58:15.025 [restartedMain] INFO  o.a.c.i.engine.AbstractCamelContext - Apache Camel 4.8.1 (mlinstpymt) started in 14ms (build:0ms init:0ms start:14ms)
+03:58:15.034 [restartedMain] INFO  c.e.i.f.c.m.MlinstpymtApplication - Started MlinstpymtApplication in 6.101 seconds (process running for 7.352)
+03:59:45.093 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext - Apache Camel 4.8.1 (mlinstpymt) is shutting down (timeout:45s)
+03:59:45.120 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext - Routes stopped (total:0)
+03:59:45.128 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext - Apache Camel 4.8.1 (mlinstpymt) shutdown in 35ms (uptime:1m30s)
+03:59:45.140 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
