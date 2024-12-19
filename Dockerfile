@@ -49,16 +49,15 @@ COPY ecv-payee-service/src/main/resources/executables/ecv-engine.jar /executable
 # Configure MariaDB initialization
 RUN mkdir -p /var/run/mysqld && chown -R mysql:mysql /var/run/mysqld
 
-RUN service mysqld start
-RUN service redis-server start
-RUN service mariadb start
+RUN systemctl mysqld start
+RUN systemctl redis-server start
+RUN systemctl mariadb start
 
 # Expose required ports
 EXPOSE 8084 8380 3306 8084 8200
 
 # Start MySQL, Redis, and the application
-ENTRYPOINT ["sh", "-c", "systemctl redis-server start && \
-  mysqld_safe --datadir='/var/lib/mysql' --user=mysql & sleep 10 && \
+ENTRYPOINT ["sh", "-c", "mysqld_safe --datadir='/var/lib/mysql' --user=mysql & sleep 10 && \
   java -Duser.timezone=GMT -Dhttps.protocols=TLSv1.1,TLSv1.2,TLSv1.3 \
   -Djdk.internal.httpclient.disableHostnameVerification=true \
   -jar ecv-payee-service.jar -spring.config.name=ecv-payee-service \
