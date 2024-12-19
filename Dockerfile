@@ -53,11 +53,11 @@ RUN mkdir -p /var/run/mysqld && chown -R mysql:mysql /var/run/mysqld
 EXPOSE 8084 8380 3306 8084 8200
 
 # Start MySQL, Redis, and the application
-ENTRYPOINT ["sh", "-c", "service mariadb start && service redis-server start && \
+ENTRYPOINT ["sh", "-c", "systemctl enable mariadb && systemctl mariadb start && systemctl redis-server start && \
   mysqld_safe --datadir='/var/lib/mysql' --user=mysql & sleep 10 && \
   java -Duser.timezone=GMT -Dhttps.protocols=TLSv1.1,TLSv1.2,TLSv1.3 \
   -Djdk.internal.httpclient.disableHostnameVerification=true \
-  -jar /ecv-payee-service.jar -spring.config.name=ecv-payee-service \
+  -jar ecv-payee-service.jar -spring.config.name=ecv-payee-service \
   -spring.config.location=file:/application.properties \
   spring.profiles.active=dev && \
   java -Duser.timezone=GMT -Dhttps.protocols=TLSv1.1,TLSv1.2,TLSv1.3 \
