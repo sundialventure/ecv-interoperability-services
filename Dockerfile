@@ -49,9 +49,12 @@ COPY ecv-payee-service/src/main/resources/executables/ecv-engine.jar /executable
 # Configure MariaDB initialization
 RUN mkdir -p /var/run/mysqld && chown -R mysql:mysql /var/run/mysqld
 
-RUN systemctl mysqld start
-RUN systemctl redis-server start
-RUN systemctl mariadb start
+RUN service list-unit-files | grep -i mariadb
+RUN service list-unit-files | grep -i mysql
+
+# RUN service mysqld start
+# RUN service redis-server start
+# RUN service mariadb start
 
 # Expose required ports
 EXPOSE 8084 8380 3306 8084 8200
