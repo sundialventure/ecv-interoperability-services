@@ -7,7 +7,7 @@ variables:
   MAVEN_OPTS: "-Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository"
   MAVEN_CLI_OPTS: "-DskipTests --batch-mode --errors --fail-at-end --show-version"
   CASHE_KEY: "$CI_COMMIT_REF_SLUG"
-  IMAGE_TAG: ecv-payee-service-latest
+  IMAGE_TAG: ecv-payee-service-$CI_PIPELINE_ID
   RUN_CI_MODULE: "TRUE"
   RUN_DEPLOY_MODULE: "FALSE"
   MANIFEST_DIR: "$CI_PROJECT_DIR/manifest/"
