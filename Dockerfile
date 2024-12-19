@@ -32,7 +32,7 @@ ENV MYSQL_PASSWORD=ecv_payee
 WORKDIR /app
 
 # Copy the built jar from the first stage
-COPY --from=build-stage /target/*.jar ecv-payee-service.jar
+COPY --from=build-stage /app/target/*.jar ecv-payee-service.jar
 
 # Copy additional resources
 COPY ecv-payee-service/opentelemetry-javaagent.jar /opentelemetry-javaagent.jar
