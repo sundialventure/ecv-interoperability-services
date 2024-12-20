@@ -45,7 +45,7 @@ public class AuthenticateController {
                         new LoginResponse(request.getClientId(), "", 0, ResponseCodes.AUTHENTICATION_FAILURE, "FAILURE"));
             }
             String token = response.getValue1().getValue0();
-            tokenService.saveToken(token, 900); // Save token with 900 seconds (15 mins) TTL
+            //tokenService.saveToken(token, 900); // Save token with 900 seconds (15 mins) TTL
             return ResponseEntity.ok().body(
                     new LoginResponse(request.getClientId(), response.getValue1().getValue0(), response.getValue1().getValue1().getTime(), ResponseCodes.SUCCESS, "SUCCESS"));
         }).onErrorResume(err ->{
