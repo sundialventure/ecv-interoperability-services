@@ -233,3 +233,14 @@
 07:44:57.618 [reactor-tcp-nio-1] INFO  c.e.i.f.c.i.p.s.AuthenticateService - Test
 07:45:07.485 [reactor-tcp-nio-1] INFO  c.e.i.f.c.i.payee.helpers.JWTUtility - Fri Dec 20 07:51:07 GMT 2024
 07:45:08.013 [reactor-tcp-nio-1] INFO  c.e.i.f.c.i.p.s.AuthenticateService - eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiJlY3ZjbGllbnRAZWNvYmFuay5jb20iLCJpYXQiOjE3MzQ2ODA3MDcsImV4cCI6MTczNDY4MTA2NywianRpIjoiZWN2Y2xpZW50Iiwic2NvcGUiOiJjb20uZWNvYmFuay5pbnRlZ3JhdGlvbi5hd2Euc2wuZWRzYSJ9.cdXRHGsMjyco0GtofWqrWEIBC6HY-63YgKZQoljTk-ttczDEauNxiVrrDAujEC_cPQQFhVoGgQ6t0M1BC7yGDsQbZuirCwolkQmaegrTuKtU8n9MFFNnPNa7Q2QkHdJ1eUZ9_FjAJMT3VuEKOztJWLyPmz_u2Fd20fFcBTNeGCbFqfMOj-UrlYfjzf7o7huZ-ndU81oCtbDEyyjgU-02HeJ6_JUMzfknXBttm4YccpWusI7l-Z8WumQm2pKJJEhspToz7d28ou5okHdjs6DaJK9vlrA_PiqOeehne3MkDwo7AUO_tlCn1a81K_AVZXF5uo2jR9VTCYSA_9pLdTJ6bA
+07:55:01.005 [http-nio-8083-exec-4] INFO  c.e.i.f.c.i.p.c.AuthenticateController - ========Start Authenticate=========
+07:55:01.151 [reactor-tcp-nio-1] INFO  c.e.i.f.c.i.p.s.AuthenticateService - Test
+07:55:01.153 [reactor-tcp-nio-1] INFO  c.e.i.f.c.i.payee.helpers.JWTUtility - Fri Dec 20 08:01:01 GMT 2024
+07:55:01.164 [reactor-tcp-nio-1] INFO  c.e.i.f.c.i.p.s.AuthenticateService - eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiJlY3ZjbGllbnRAZWNvYmFuay5jb20iLCJpYXQiOjE3MzQ2ODEzMDEsImV4cCI6MTczNDY4MTY2MSwianRpIjoiZWN2Y2xpZW50Iiwic2NvcGUiOiJjb20uZWNvYmFuay5pbnRlZ3JhdGlvbi5hd2Euc2wuZWRzYSJ9.KaHQ2Q893jeRe6l2wvLQ89l6y5RdgymFbH-pQ2dTV17tUg48hsC_oWH4QRbqc0SeXxoC6TaLRCfrd31TZpCuU5ekIWeKoUHJTvYzQdFbPNHcrX1X2ZuDQmVr_pa4oukqeOOmwXrQyqkGbmenq-hX8jYmHji5daELgzpmiI99SRHH2_cD78swvK-QnxuugoITeAxSTQnnM_KeYOwLvA7p-IZfp4-ONKdAKldX6hkHvib80MvTwly7JKzT1-sotYkd-AL9v4aYfkvKeSii1-7LuvMQMdpwP4zN4pFMXXxYanXvuklYZpWTTCypKth2-B8kMGmoddFGf_ZpTi60qfLqBQ
+08:21:54.557 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext - Apache Camel 4.7.0 (ecv-payee-service) is shutting down (timeout:45s)
+08:21:54.594 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext - Routes stopped (total:4)
+08:21:54.594 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext -     Stopped route4 (direct://balance_inquiry)
+08:21:54.594 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext -     Stopped route3 (direct://transfer)
+08:21:54.594 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext -     Stopped route2 (direct://retrieve_info)
+08:21:54.594 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext -     Stopped route1 (reactive-streams://retrieve_info)
+08:21:54.612 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext - Apache Camel 4.7.0 (ecv-payee-service) shutdown in 57ms (uptime:37m9s)
