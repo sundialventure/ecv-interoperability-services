@@ -23,6 +23,8 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
+import org.springframework.r2dbc.core.DatabaseClient;
+
 
 @Service
 @Slf4j
@@ -58,6 +60,9 @@ public class AuthenticateService {
     }
 
     Map<String, Object> rsakeys = jwtUtility.getRSAKeys();
+
+    @Autowired
+    DatabaseClient databaseClient;
 
     public Pair<String,Date> GenerateHS512Token(String email, String username) {
 
@@ -118,12 +123,15 @@ public class AuthenticateService {
 
     public Mono<Pair<Boolean, Pair<String,Date>>> isUserValid(String username, String password) {
         try {
-            return repository.findByUserName(username).map(user -> {
+            //repository.findByUserName(username)
+            Mono<Map<String, Object>> userResult = databaseClient.sql("SELECT ecv_api_users.id, ecv_api_users.user_name, ecv_api_users.salt, ecv_api_users.enc_pass, ecv_api_users.status, ecv_api_users.last_access FROM ecv_api_users WHERE ecv_api_users.user_name = :username")
+                    .bind("username", username).fetch().one();
+            return userResult.map(user -> {
                 log.info("Test");
-                if(user != null && user.getId() > 0 && password.compareTo(user.getEncPass()) != 0){
-                    return new Pair<Boolean, Pair<String, Date>>(false, new Pair<>("Invalid Username or Password", null));
-                }
-                if(user == null){
+                int uId = Integer.parseInt(user.get("id").toString());
+                String encPass = user.get("enc_pass").toString();
+
+                if(uId > 0 && password.compareTo(encPass) != 0){
                     return new Pair<Boolean, Pair<String, Date>>(false, new Pair<>("Invalid Username or Password", null));
                 }
                 return new Pair<Boolean, Pair<String,Date>>(true,GenerateRS256Token(username+"@ecobank.com", username));
