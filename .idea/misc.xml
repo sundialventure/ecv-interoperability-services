@@ -7,6 +7,7 @@
         <option value="$PROJECT_DIR$/ecv-payee-service/pom.xml" />
         <option value="$PROJECT_DIR$/../../mlinstpymt/pom.xml" />
         <option value="$PROJECT_DIR$/../../ecv-payee-service/pom.xml" />
+        <option value="$PROJECT_DIR$/ecv-payer-service/pom.xml" />
       </list>
     </option>
   </component>
