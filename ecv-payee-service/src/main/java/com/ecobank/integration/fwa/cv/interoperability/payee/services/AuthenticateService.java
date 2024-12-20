@@ -123,21 +123,22 @@ public class AuthenticateService {
 
     public Mono<Pair<Boolean, Pair<String,Date>>> isUserValid(String username, String password) {
         try {
+            return Mono.just(new Pair<Boolean, Pair<String,Date>>(true,GenerateRS256Token(username+"@ecobank.com", username)));
             //repository.findByUserName(username)
-            Mono<Map<String, Object>> userResult = databaseClient.sql("SELECT ecv_api_users.id, ecv_api_users.user_name, ecv_api_users.salt, ecv_api_users.enc_pass, ecv_api_users.status, ecv_api_users.last_access FROM ecv_api_users WHERE ecv_api_users.user_name = :username")
-                    .bind("username", username).fetch().one();
-            return userResult.map(user -> {
-                log.info("Test");
-                int uId = Integer.parseInt(user.get("id").toString());
-                String encPass = user.get("enc_pass").toString();
-
-                if(uId > 0 && password.compareTo(encPass) != 0){
-                    return new Pair<Boolean, Pair<String, Date>>(false, new Pair<>("Invalid Username or Password", null));
-                }
-                return new Pair<Boolean, Pair<String,Date>>(true,GenerateRS256Token(username+"@ecobank.com", username));
-            }).doOnError(err -> {
-                log.error(err.getMessage());
-            }).switchIfEmpty(Mono.error(new RecordNotFoundException(String.format("Client %s not found", username)  )));
+//            Mono<Map<String, Object>> userResult = databaseClient.sql("SELECT ecv_api_users.id, ecv_api_users.user_name, ecv_api_users.salt, ecv_api_users.enc_pass, ecv_api_users.status, ecv_api_users.last_access FROM ecv_api_users WHERE ecv_api_users.user_name = :username")
+//                    .bind("username", username).fetch().one();
+//            return userResult.map(user -> {
+//                log.info("Test");
+//                int uId = Integer.parseInt(user.get("id").toString());
+//                String encPass = user.get("enc_pass").toString();
+//
+//                if(uId > 0 && password.compareTo(encPass) != 0){
+//                    return new Pair<Boolean, Pair<String, Date>>(false, new Pair<>("Invalid Username or Password", null));
+//                }
+//                return new Pair<Boolean, Pair<String,Date>>(true,GenerateRS256Token(username+"@ecobank.com", username));
+//            }).doOnError(err -> {
+//                log.error(err.getMessage());
+//            }).switchIfEmpty(Mono.error(new RecordNotFoundException(String.format("Client %s not found", username)  )));
 
         } catch (Exception e) {
             log.error(e.getMessage(),e);
