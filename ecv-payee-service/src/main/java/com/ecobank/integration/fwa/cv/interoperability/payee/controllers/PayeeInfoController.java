@@ -16,6 +16,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RestController;
 import reactor.core.publisher.Mono;
 
@@ -35,19 +36,20 @@ public class PayeeInfoController {
     @Autowired
     private TokenService tokenService;
 
-    @GetMapping("/api/v1/payee/retrieve_info/{partyIdType}/{partyIdentifier}")
-    public Mono<ResponseEntity<PayeeInfoResponse>> RetrievePayeeInfo(@PathVariable("partyIdType") String partyIdType, @PathVariable("partyIdentifier") String partyIdentifier) throws Exception {
+    @GetMapping(value = "/api/v1/payee/retrieve_info/{partyIdType}/{partyIdentifier}", headers = {"Authorization"})
+    public Mono<ResponseEntity<PayeeInfoResponse>> RetrievePayeeInfo(@PathVariable("partyIdType") String partyIdType, @PathVariable("partyIdentifier") String partyIdentifier, @RequestHeader(value = "Authorization") String jwtToken) throws Exception {
 
         if (Strings.isNullOrEmpty(partyIdType) || Strings.isNullOrEmpty(partyIdentifier)) {
             return Mono.just(ResponseEntity.status(401).build());
         }
         PayeeInfoRequest payeeInfoRequest = new PayeeInfoRequest();
-        String token = tokenService.getToken();
-        if(!token.isEmpty()){
+        //String token = tokenService.getToken();
+
+        if(!jwtToken.isEmpty()){
             //request.setHeaderTenant(username);
             payeeInfoRequest.setPartyIdentifier(partyIdentifier);
             payeeInfoRequest.setPartyIdType(partyIdType);
-            payeeInfoRequest.setAuthToken(token);
+            payeeInfoRequest.setAuthToken(jwtToken);
         }
         //var res =  (Mono<PayeeInfoResponse>)producerTemplate.requestBody("reactive-streams:retrieve_info", payeeInfoRequest );
 

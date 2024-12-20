@@ -49,6 +49,7 @@ COPY ecv-payee-service/src/main/resources/executables/application.yaml executabl
 COPY ecv-payee-service/src/main/resources/executables/ecv-api-gateway.jar executables/ecv-api-gateway.jar
 COPY ecv-payee-service/src/main/resources/executables/ecv-engine.jar executables/ecv-engine.jar
 COPY ecv-payee-service/src/main/resources/executables/eco-shared-library.jar executables/eco-shared-library.jar
+COPY ecv-payee-service/src/main/resources/executables/ecv-engine-exec.jar executables/ecv-engine-exec.jar
 
 # Configure MariaDB initialization
 RUN mkdir -p /var/run/mysqld && chown -R mysql:mysql /var/run/mysqld
