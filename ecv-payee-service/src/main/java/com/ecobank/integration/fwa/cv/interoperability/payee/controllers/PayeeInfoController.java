@@ -43,13 +43,12 @@ public class PayeeInfoController {
             return Mono.just(ResponseEntity.status(401).build());
         }
         PayeeInfoRequest payeeInfoRequest = new PayeeInfoRequest();
-        //String token = tokenService.getToken();
+        String token = tokenService.getToken();
 
-        if(!jwtToken.isEmpty()){
-            //request.setHeaderTenant(username);
+        if(!token.isEmpty()){
             payeeInfoRequest.setPartyIdentifier(partyIdentifier);
             payeeInfoRequest.setPartyIdType(partyIdType);
-            payeeInfoRequest.setAuthToken(jwtToken);
+            payeeInfoRequest.setAuthToken(token);
         }
         //var res =  (Mono<PayeeInfoResponse>)producerTemplate.requestBody("reactive-streams:retrieve_info", payeeInfoRequest );
 

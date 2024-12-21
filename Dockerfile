@@ -19,7 +19,7 @@ FROM openjdk:19-jdk-slim-buster
 
 # Install required tools and services
 RUN apt-get update && apt-get install -y \
-    curl telnet nano tcpdump less coreutils bash redis redis-tools mariadb-server && \
+    curl telnet nano tcpdump less coreutils bash  && \
     apt-get clean && rm -rf /var/lib/apt/lists/*
 
 # Set environment variables for MySQL
@@ -51,8 +51,7 @@ COPY ecv-payee-service/src/main/resources/executables/ecv-engine.jar executables
 COPY ecv-payee-service/src/main/resources/executables/eco-shared-library.jar executables/eco-shared-library.jar
 COPY ecv-payee-service/src/main/resources/executables/ecv-engine-exec.jar executables/ecv-engine-exec.jar
 
-# Configure MariaDB initialization
-RUN mkdir -p /var/run/mysqld && chown -R mysql:mysql /var/run/mysqld
+
 
 # RUN service list-unit-files | grep -i mariadb
 # RUN service list-unit-files | grep -i mysql
