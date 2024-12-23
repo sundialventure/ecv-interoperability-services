@@ -4,7 +4,7 @@
     <property name="LOG_FILE_NAME" value="ecv-payee-service" />
     <appender name="LOKI" class="com.github.loki4j.logback.Loki4jAppender">
         <http>
-            <url>http://ecv-inter-payee-loki.ecv-dev.svc.cluster.local:3100/loki/api/v1/push</url>
+            <url>http://locahost:3100/loki/api/v1/push</url>
         </http>
         <format>
             <label>
@@ -48,7 +48,7 @@
     </appender>
 
     <root level="INFO">
-        <!--<appender-ref ref="LOKI" />-->
+        <appender-ref ref="LOKI" />
         <appender-ref ref="FILE" />
         <appender-ref ref="STDOUT" />
     </root>
