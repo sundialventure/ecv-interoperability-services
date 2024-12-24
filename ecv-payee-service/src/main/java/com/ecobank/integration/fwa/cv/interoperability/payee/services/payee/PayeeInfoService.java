@@ -71,7 +71,7 @@ public class PayeeInfoService {
     private PayeeInfoResponse buildSuccessResponse(FCUBSCustomerEnquiryResponse response, PayeeInfoRequest request) {
         if(response != null){
             if(Objects.equals(response.getHeaderResponse().getResponseCode(), "000")){
-                return new PayeeInfoResponse(new HeaderResponse(response.getHeaderResponse().getRequestId(), ResponseCodes.SUCCESS, "SUCCESS"), response.getCustomerName(), request.getPartyIdentifier(), true, 200);
+                return new PayeeInfoResponse(new HeaderResponse(response.getHeaderResponse().getRequestId(), ResponseCodes.SUCCESS, "SUCCESS"), response.getCustomerName(), response.getAccountId(), true, 200);
             }else{
                 return new PayeeInfoResponse(new HeaderResponse(response.getHeaderResponse().getRequestId(), response.getHeaderResponse().getResponseCode(), response.getHeaderResponse().getResponseMessage()), response.getCustomerName(), request.getPartyIdentifier(), false, Integer.parseInt(response.getHeaderResponse().getResponseCode()));
             }

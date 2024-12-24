@@ -17,5 +17,6 @@ public class FCUBSCustomerEnquiryResponse {
     private String customerName;
     private String endToEndId;
     private String status;
+    private String accountId;
     //private BigDecimal balance;
 }

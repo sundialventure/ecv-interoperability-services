@@ -6,6 +6,7 @@ data:
   fcub-baseurl: http://localhost:8200/eco/mockup/v1
   fcubs-clientId: ecvclient
   ecpayee-db-user: root
+  loki-server: ecv-inter-payee-loki.ecv-dev.svc.cluster.local
 kind: ConfigMap
 metadata:
   name: ecv-inter-payee-config
@@ -86,6 +87,11 @@ spec:
                 configMapKeyRef:
                   name: ecv-inter-payee-config
                   key: fcub-baseurl
+            - name: LOKI_SERVER
+              valueFrom:
+                configMapKeyRef:
+                  name: ecv-inter-payee-config
+                  key: fcub-loki-server
             - name: FCUBS_CLIENT_SECRET
               valueFrom:
                 secretKeyRef:
