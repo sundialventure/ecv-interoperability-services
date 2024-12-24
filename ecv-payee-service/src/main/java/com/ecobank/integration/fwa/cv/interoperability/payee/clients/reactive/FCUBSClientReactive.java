@@ -9,6 +9,7 @@ import com.ecobank.integration.fwa.cv.interoperability.payee.model.response.fcub
 import com.ecobank.integration.fwa.cv.interoperability.payee.model.response.fcubs.FCUBSTransferResponse;
 import com.ecobank.integration.fwa.cv.interoperability.payee.services.ReactiveHttpService;
 import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.hc.client5.http.async.methods.SimpleHttpResponse;
 import org.javatuples.Pair;
@@ -58,7 +59,8 @@ public class FCUBSClientReactive {
     ReactiveHttpService reactiveHttpService;
 
     public Mono<Pair<FCUBSAccessTokenResponse, FCUBSErrorResponse>> accessToken(FCUBSAccessTokenRequest payload) throws ExecutionException, InterruptedException {
-        String model = new Gson().toJson(payload);
+
+        String model = new GsonBuilder().disableHtmlEscaping().create().toJson(payload);
         logHTTPRequest(model);
         FCUBSAccessTokenResponse fcubsAccessTokenResponse = new FCUBSAccessTokenResponse();
 
