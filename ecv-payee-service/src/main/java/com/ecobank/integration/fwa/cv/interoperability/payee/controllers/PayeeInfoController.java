@@ -50,27 +50,7 @@ public class PayeeInfoController {
             payeeInfoRequest.setPartyIdType(partyIdType);
             payeeInfoRequest.setAuthToken(token);
         }
-        //var res =  (Mono<PayeeInfoResponse>)producerTemplate.requestBody("reactive-streams:retrieve_info", payeeInfoRequest );
 
-        /*return Mono.create(sink -> {
-            producerTemplate.asyncSendBody("reactive-streams:retrieve_info", payeeInfoRequest)
-                    .whenComplete((result, throwable) -> {
-                        if (throwable != null) {
-                            log.error(throwable.getMessage());
-                            sink.error(new Exception("Failed to send message", throwable));
-                        } else {
-                            if(result != null){
-                                var castedResult = (ResponseEntity<PayeeInfoResponse>) result;
-                                if(!Objects.requireNonNull(castedResult.getBody()).isSuccess()){
-                                    log.error("Retrieve Payee Info Failed");
-                                    sink.success(ResponseEntity.status(500).body(castedResult.getBody()));
-                                }
-                                sink.success(ResponseEntity.ok().body(castedResult.getBody()));
-                            }
-
-                        }
-                    });
-        });*/
         var res = this.payeeInfoService.getPayeeInfo(payeeInfoRequest);
         return res.map(response -> {
             if (!response.isSuccess()) {
