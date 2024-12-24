@@ -81,7 +81,7 @@ public class PayeeInfoService {
 
     private PayeeInfoResponse buildErrorResponse(FCUBSErrorResponse response, PayeeInfoRequest request) {
         if(response != null){
-            return new PayeeInfoResponse(new HeaderResponse(response.getHeaderResponse().getRequestId(), ResponseCodes.CLIENT_NOT_FOUND, "FAILURE"), "", request.getPartyIdentifier(), true, response.getHttpStatus());
+            return new PayeeInfoResponse(new HeaderResponse(response.getHeaderResponse().getRequestId(), ResponseCodes.CLIENT_NOT_FOUND, "FAILURE"), "", null, true, response.getHttpStatus());
         }
         return new PayeeInfoResponse();
     }
