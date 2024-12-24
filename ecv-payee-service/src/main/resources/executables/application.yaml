@@ -44,6 +44,7 @@ spring:
             allowedOrigins:
               - "http://localhost:3000"
               - "http://*.ecobank.com"
+              - "http://127.0.0.1:8021"
             allowedMethods:
               - GET
               - POST
@@ -94,6 +95,8 @@ management:
         enabled: true
 
 logging:
+  loki:
+    server: localhost
   level:
     root: info
     sql: info
