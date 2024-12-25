@@ -15,8 +15,11 @@ import java.math.BigDecimal;
 public class FCUBSTransferResponse {
     private FCUBSHeaderResponse headerResponse;
     private BigDecimal amount;
+    private BigDecimal fee;
+
     private String ccy;
     private String type;
     private String status;
+    private String account;
     private String endToEndId;
 }

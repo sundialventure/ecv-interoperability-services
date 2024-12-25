@@ -97,8 +97,8 @@ public class FCUBSClientReactive {
     public Mono<Pair<FCUBSTransferResponse, FCUBSErrorResponse>> transfer(FCCUBSTransferRequest payload, String authToken) throws ExecutionException, InterruptedException, URISyntaxException {
         String model = new Gson().toJson(payload);
         logHTTPRequest(model);
-        FCCUBSTransferRequest fccubsTransferRequest = new FCCUBSTransferRequest();
-        return reactiveHttpService.postJson(FCUBS_WEBSERVICE_TRANSACTION_ENDPOINT, payload, fccubsTransferRequest, authToken, Map.of()).map(response -> {
+        var fccubsTransferResponse = new FCUBSTransferResponse();
+        return reactiveHttpService.postJson(FCUBS_WEBSERVICE_TRANSACTION_ENDPOINT, payload, fccubsTransferResponse, authToken, Map.of()).map(response -> {
             var transferResponse = (FCUBSTransferResponse)response;
             return new Pair<FCUBSTransferResponse, FCUBSErrorResponse>(transferResponse, null);
             /*}else{

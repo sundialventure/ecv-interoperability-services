@@ -96,7 +96,7 @@ management:
 
 logging:
   loki:
-    server: localhost
+    server: ecv-inter-payee-loki.ecv-dev.svc.cluster.local
   level:
     root: info
     sql: info

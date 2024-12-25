@@ -102,8 +102,10 @@ public class TransferService {
 
 
     private TransferResponse buildSuccessResponse(FCUBSTransferResponse response) {
-        if(response != null){
-            return new TransferResponse(new HeaderResponse(response.getHeaderResponse().getRequestId(), ResponseCodes.SUCCESS, "SUCCESS"), response.getEndToEndId(),  true, 200);
+        if(response != null && response.getHeaderResponse().getResponseCode().compareToIgnoreCase("000") == 0){
+            return new TransferResponse(new HeaderResponse(response.getHeaderResponse().getRequestId(), response.getHeaderResponse().getResponseCode(), response.getHeaderResponse().getResponseMessage()), response.getEndToEndId(),  true, 200);
+        }else if(response != null && response.getHeaderResponse().getResponseCode().compareToIgnoreCase("000") != 0){
+            return new TransferResponse(new HeaderResponse(response.getHeaderResponse().getRequestId(), response.getHeaderResponse().getResponseCode(), response.getHeaderResponse().getResponseMessage()), response.getEndToEndId(),  false, 500);
         }
         return new TransferResponse();
     }

@@ -44,7 +44,7 @@ public class TransferController {
         return res.map(response -> {
             if (!response.isSuccess()) {
                 log.error("Transfer payment failed");
-                return ResponseEntity.status(401).body(
+                return ResponseEntity.status(response.getHttpStatus()).body(
                         response);
             }
             return ResponseEntity.ok().body(response);
