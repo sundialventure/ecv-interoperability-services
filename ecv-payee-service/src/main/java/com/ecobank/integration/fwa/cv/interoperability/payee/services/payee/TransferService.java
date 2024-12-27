@@ -75,7 +75,7 @@ public class TransferService {
         BigDecimal amount = new BigDecimal(request.getTransferAmount().getAmount());
 
         FCCUBSTransferRequest fccubsTransferRequest = FCCUBSTransferRequest.transformTransaction(request.getAccountID(), Utilities.genRefNumber(), affiliateCode, amount, affiliateCcy, transType);
-        IOSTransactions trans = new IOSTransactions(0L, transType, request.getTransferAmount().getAmount(), request.getPayeeFsp(), request.getPayerFsp(), request.getNote(), Timestamp.valueOf(LocalDateTime.now()), request.getTransferId(), "");
+        IOSTransactions trans = new IOSTransactions(null, transType, request.getTransferAmount().getAmount(), request.getPayeeFsp(), request.getPayerFsp(), request.getNote(), LocalDateTime.now(), request.getTransferId(), "");
 
 
         return client.transfer(fccubsTransferRequest, tokenService.getToken()).map( response -> {

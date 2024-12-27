@@ -11,7 +11,6 @@ import org.springframework.data.relational.core.mapping.Column;
 import org.springframework.data.relational.core.mapping.Table;
 
 
-import java.sql.Timestamp;
 
 @EqualsAndHashCode
 @Data
@@ -44,7 +43,7 @@ public class IOSTransactions {
 
     @NotBlank
     @Column("trans_date")
-    private Timestamp transDate;
+    private java.time.LocalDateTime transDate;
 
 
     @NotBlank

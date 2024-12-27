@@ -44,12 +44,10 @@ COPY ecv-payee-service/secure/jwt_private.key jwt_private.key
 COPY ecv-payee-service/secure/jwt_public.key jwt_public.key
 
 COPY ecv-payee-service/src/main/resources/executables/*.pem /*.pem
-COPY ecv-payee-service/src/main/resources/executables/application.properties executables/application.properties
+#COPY ecv-payee-service/src/main/resources/executables/application.properties executables/application.properties
 COPY ecv-payee-service/src/main/resources/executables/application-dev.properties executables/application-dev.properties
 COPY ecv-payee-service/src/main/resources/executables/application.yaml executables/application.yaml
 COPY ecv-payee-service/src/main/resources/executables/ecv-api-gateway.jar executables/ecv-api-gateway.jar
-COPY ecv-payee-service/src/main/resources/executables/ecv-engine.jar executables/ecv-engine.jar
-COPY ecv-payee-service/src/main/resources/executables/eco-shared-library.jar executables/eco-shared-library.jar
 COPY ecv-payee-service/src/main/resources/executables/ecv-engine-exec.jar executables/ecv-engine-exec.jar
 
 
