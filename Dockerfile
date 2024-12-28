@@ -19,7 +19,7 @@ FROM openjdk:19-jdk-slim-buster
 
 # Install required tools and services
 RUN apt-get update && apt-get install -y \
-    curl telnet nano tcpdump less coreutils bash  && \
+    curl telnet nano tcpdump procps less coreutils bash  && \
     apt-get clean && rm -rf /var/lib/apt/lists/*
 
 # Set environment variables for MySQL

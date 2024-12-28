@@ -115,6 +115,7 @@ public class FCUBSClientReactive {
 
 
 
+
     private void logHTTPResponse(SimpleHttpResponse response, String URL) {
         log.info("URL {}", URL);
         log.info("API response {}", response.getBodyText());

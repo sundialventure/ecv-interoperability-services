@@ -1,11 +1,135 @@
-09:25:40.097 [http-nio-8083-exec-10] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - FCUBSAccessTokenRequest(clientId=ecvclient, clientSecret=3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc=)
-09:25:40.236 [http-nio-8083-exec-10] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"clientId":"ecvclient","clientSecret":"3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc="}
-09:25:40.280 [httpclient-dispatch-4] ERROR c.e.i.f.c.i.p.c.r.FCUBSClientReactive - Connect to http://localhost:8200 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused
-09:25:40.283 [httpclient-dispatch-6] ERROR c.e.i.f.c.i.p.c.r.FCUBSClientReactive - Connect to http://localhost:8200 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused
-09:25:40.286 [httpclient-dispatch-8] ERROR c.e.i.f.c.i.p.c.r.FCUBSClientReactive - Connect to http://localhost:8200 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused
-09:25:40.287 [httpclient-dispatch-10] ERROR c.e.i.f.c.i.p.c.r.FCUBSClientReactive - Connect to http://localhost:8200 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused
-09:25:40.297 [http-nio-8083-exec-10] ERROR o.a.c.c.C.[.[.[.[dispatcherServlet] - Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: reactor.core.Exceptions$ReactiveException: org.apache.hc.client5.http.HttpHostConnectException: Connect to http://localhost:8200 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused] with root cause
-org.apache.hc.client5.http.HttpHostConnectException: Connect to http://localhost:8200 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused
+07:02:28.428 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext - Apache Camel 4.7.0 (ecv-payee-service) is shutting down (timeout:45s)
+07:02:28.470 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext - Routes stopped (total:4)
+07:02:28.470 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext -     Stopped route4 (direct://balance_inquiry)
+07:02:28.470 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext -     Stopped route3 (direct://transfer)
+07:02:28.470 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext -     Stopped route2 (direct://retrieve_info)
+07:02:28.470 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext -     Stopped route1 (reactive-streams://retrieve_info)
+07:02:28.475 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext - Apache Camel 4.7.0 (ecv-payee-service) shutdown in 47ms (uptime:1d5h)
+07:02:34.515 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+07:02:34.547 [restartedMain] INFO  c.e.i.f.c.i.payee.EcvPayeeService - Starting EcvPayeeService using Java 21.0.5 with PID 30065 (/Users/sundayamosun/Documents/Dev/Ecobank/FWA/ECV/instant_payment/sources/ecv-interoperability-services/ecv-payee-service/target/classes started by sundayamosun in /Users/sundayamosun/Documents/Dev/Ecobank/FWA/ECV/instant_payment/sources/ecv-interoperability-services)
+07:02:34.548 [restartedMain] INFO  c.e.i.f.c.i.payee.EcvPayeeService - The following 1 profile is active: "dev"
+07:02:34.582 [restartedMain] INFO  o.s.b.d.restart.ChangeableUrls - The Class-Path manifest attribute in /Users/sundayamosun/.m2/repository/com/sun/xml/bind/jaxb-core/4.0.5/jaxb-core-4.0.5.jar referenced one or more files that do not exist: file:/Users/sundayamosun/.m2/repository/com/sun/xml/bind/jaxb-core/4.0.5/jakarta.activation-api.jar,file:/Users/sundayamosun/.m2/repository/com/sun/xml/bind/jaxb-core/4.0.5/jakarta.xml.bind-api.jar
+07:02:34.582 [restartedMain] INFO  o.s.b.d.restart.ChangeableUrls - The Class-Path manifest attribute in /Users/sundayamosun/.m2/repository/com/sun/xml/bind/jaxb-impl/4.0.5/jaxb-impl-4.0.5.jar referenced one or more files that do not exist: file:/Users/sundayamosun/.m2/repository/com/sun/xml/bind/jaxb-impl/4.0.5/jaxb-core.jar,file:/Users/sundayamosun/.m2/repository/com/sun/xml/bind/jaxb-impl/4.0.5/angus-activation.jar
+07:02:34.582 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+07:02:34.582 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+07:02:35.530 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+07:02:35.532 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data R2DBC repositories in DEFAULT mode.
+07:02:35.620 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 85 ms. Found 4 R2DBC repository interfaces.
+07:02:35.632 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+07:02:35.633 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+07:02:35.644 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.ecobank.integration.fwa.cv.interoperability.payee.repository.APIUserRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+07:02:35.644 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.ecobank.integration.fwa.cv.interoperability.payee.repository.AccountRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+07:02:35.644 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.ecobank.integration.fwa.cv.interoperability.payee.repository.CustomerRespository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+07:02:35.644 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.ecobank.integration.fwa.cv.interoperability.payee.repository.TransactionRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+07:02:35.644 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 5 ms. Found 0 Redis repository interfaces.
+07:02:36.127 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8083 (http)
+07:02:36.135 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8083"]
+07:02:36.137 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+07:02:36.137 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.31]
+07:02:36.168 [restartedMain] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+07:02:36.168 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1586 ms
+07:02:36.702 [restartedMain] INFO  c.e.i.f.c.i.payee.helpers.JWTUtility - New KeyPair
+07:02:36.703 [restartedMain] INFO  o.s.b.f.a.AutowiredAnnotationBeanPostProcessor - Autowired annotation is not supported on static fields: static com.ecobank.integration.fwa.cv.interoperability.payee.helpers.JWTUtility com.ecobank.integration.fwa.cv.interoperability.payee.services.AuthenticateService.jwtUtility
+07:02:36.874 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+07:02:37.066 [restartedMain] ERROR i.n.r.d.DnsServerAddressStreamProviders - Unable to load io.netty.resolver.dns.macos.MacOSDnsServerAddressStreamProvider, fallback to system defaults. This may result in incorrect DNS resolutions on MacOS. Check whether you have a dependency on 'io.netty:netty-resolver-dns-native-macos'. Use DEBUG level to see the full stack: java.lang.UnsatisfiedLinkError: failed to load the required native library
+07:02:37.137 [restartedMain] WARN  o.s.b.w.s.c.AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'authenticateController': Unsatisfied dependency expressed through field 'tokenService': Error creating bean with name 'tokenService': Unsatisfied dependency expressed through field 'accessTokenService': Error creating bean with name 'FCUBSAuthenticationService': Unsatisfied dependency expressed through field 'tokenService': Error creating bean with name 'tokenService': Requested bean is currently in creation: Is there an unresolvable circular reference?
+07:02:37.260 [restartedMain] INFO  o.a.catalina.core.StandardService - Stopping service [Tomcat]
+07:02:37.282 [restartedMain] INFO  o.s.b.a.l.ConditionEvaluationReportLogger - 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+07:02:37.297 [restartedMain] ERROR o.s.b.d.LoggingFailureAnalysisReporter - 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+The dependencies of some of the beans in the application context form a cycle:
+
+   authenticateController (field private com.ecobank.integration.fwa.cv.interoperability.payee.services.TokenService com.ecobank.integration.fwa.cv.interoperability.payee.controllers.AuthenticateController.tokenService)
+┌─────┐
+|  tokenService (field com.ecobank.integration.fwa.cv.interoperability.payee.services.FCUBSAuthenticationService com.ecobank.integration.fwa.cv.interoperability.payee.services.TokenService.accessTokenService)
+↑     ↓
+|  FCUBSAuthenticationService (field private com.ecobank.integration.fwa.cv.interoperability.payee.services.TokenService com.ecobank.integration.fwa.cv.interoperability.payee.services.FCUBSAuthenticationService.tokenService)
+└─────┘
+
+
+Action:
+
+Relying upon circular references is discouraged and they are prohibited by default. Update your application to remove the dependency cycle between beans. As a last resort, it may be possible to break the cycle automatically by setting spring.main.allow-circular-references to true.
+
+07:08:05.396 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+07:08:05.422 [restartedMain] INFO  c.e.i.f.c.i.payee.EcvPayeeService - Starting EcvPayeeService using Java 21.0.5 with PID 31477 (/Users/sundayamosun/Documents/Dev/Ecobank/FWA/ECV/instant_payment/sources/ecv-interoperability-services/ecv-payee-service/target/classes started by sundayamosun in /Users/sundayamosun/Documents/Dev/Ecobank/FWA/ECV/instant_payment/sources/ecv-interoperability-services)
+07:08:05.422 [restartedMain] INFO  c.e.i.f.c.i.payee.EcvPayeeService - The following 1 profile is active: "dev"
+07:08:05.456 [restartedMain] INFO  o.s.b.d.restart.ChangeableUrls - The Class-Path manifest attribute in /Users/sundayamosun/.m2/repository/com/sun/xml/bind/jaxb-core/4.0.5/jaxb-core-4.0.5.jar referenced one or more files that do not exist: file:/Users/sundayamosun/.m2/repository/com/sun/xml/bind/jaxb-core/4.0.5/jakarta.activation-api.jar,file:/Users/sundayamosun/.m2/repository/com/sun/xml/bind/jaxb-core/4.0.5/jakarta.xml.bind-api.jar
+07:08:05.456 [restartedMain] INFO  o.s.b.d.restart.ChangeableUrls - The Class-Path manifest attribute in /Users/sundayamosun/.m2/repository/com/sun/xml/bind/jaxb-impl/4.0.5/jaxb-impl-4.0.5.jar referenced one or more files that do not exist: file:/Users/sundayamosun/.m2/repository/com/sun/xml/bind/jaxb-impl/4.0.5/jaxb-core.jar,file:/Users/sundayamosun/.m2/repository/com/sun/xml/bind/jaxb-impl/4.0.5/angus-activation.jar
+07:08:05.456 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+07:08:05.456 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+07:08:06.372 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+07:08:06.375 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data R2DBC repositories in DEFAULT mode.
+07:08:06.463 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 86 ms. Found 4 R2DBC repository interfaces.
+07:08:06.474 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+07:08:06.475 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+07:08:06.484 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.ecobank.integration.fwa.cv.interoperability.payee.repository.APIUserRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+07:08:06.484 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.ecobank.integration.fwa.cv.interoperability.payee.repository.AccountRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+07:08:06.484 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.ecobank.integration.fwa.cv.interoperability.payee.repository.CustomerRespository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+07:08:06.484 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.ecobank.integration.fwa.cv.interoperability.payee.repository.TransactionRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+07:08:06.485 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 5 ms. Found 0 Redis repository interfaces.
+07:08:06.976 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8083 (http)
+07:08:06.984 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8083"]
+07:08:06.988 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+07:08:06.989 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.31]
+07:08:07.022 [restartedMain] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+07:08:07.022 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1565 ms
+07:08:07.607 [restartedMain] INFO  c.e.i.f.c.i.payee.helpers.JWTUtility - New KeyPair
+07:08:07.607 [restartedMain] INFO  o.s.b.f.a.AutowiredAnnotationBeanPostProcessor - Autowired annotation is not supported on static fields: static com.ecobank.integration.fwa.cv.interoperability.payee.helpers.JWTUtility com.ecobank.integration.fwa.cv.interoperability.payee.services.AuthenticateService.jwtUtility
+07:08:07.764 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+07:08:08.112 [restartedMain] ERROR i.n.r.d.DnsServerAddressStreamProviders - Unable to load io.netty.resolver.dns.macos.MacOSDnsServerAddressStreamProvider, fallback to system defaults. This may result in incorrect DNS resolutions on MacOS. Check whether you have a dependency on 'io.netty:netty-resolver-dns-native-macos'. Use DEBUG level to see the full stack: java.lang.UnsatisfiedLinkError: failed to load the required native library
+07:08:08.501 [restartedMain] INFO  c.e.i.f.c.i.payee.helpers.JWTUtility - New KeyPair
+07:08:08.537 [restartedMain] INFO  c.e.i.f.c.i.p.c.DBConfiguration - ============== Initializing database ================
+07:08:08.537 [restartedMain] INFO  c.e.i.f.c.i.p.c.DBConfiguration - user: root
+07:08:09.908 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8083"]
+07:08:09.916 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8083 (http) with context path '/'
+07:08:09.999 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8082 (http)
+07:08:09.999 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8082"]
+07:08:10.000 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+07:08:10.000 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.31]
+07:08:10.013 [restartedMain] INFO  o.a.c.c.C.[Tomcat-1].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+07:08:10.013 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 94 ms
+07:08:10.024 [restartedMain] INFO  o.s.b.a.e.web.EndpointLinksResolver - Exposing 16 endpoints beneath base path '/actuator'
+07:08:10.052 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8082"]
+07:08:10.053 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8082 (http) with context path '/'
+07:08:10.148 [scheduling-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - FCUBSAccessTokenRequest(clientId=ecvclient, clientSecret=3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc=)
+07:08:10.153 [scheduling-1] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"clientId":"ecvclient","clientSecret":"3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc="}
+07:08:10.220 [httpclient-dispatch-2] ERROR c.e.i.f.c.i.p.c.r.FCUBSClientReactive - Connect to http://localhost:8200 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused
+07:08:10.221 [httpclient-dispatch-4] ERROR c.e.i.f.c.i.p.c.r.FCUBSClientReactive - Connect to http://localhost:8200 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused
+07:08:10.222 [httpclient-dispatch-6] ERROR c.e.i.f.c.i.p.c.r.FCUBSClientReactive - Connect to http://localhost:8200 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused
+07:08:10.222 [httpclient-dispatch-8] ERROR c.e.i.f.c.i.p.c.r.FCUBSClientReactive - Connect to http://localhost:8200 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused
+07:08:10.224 [scheduling-1] ERROR o.s.s.s.TaskUtils$LoggingErrorHandler - Unexpected error occurred in scheduled task
+reactor.core.Exceptions$ReactiveException: org.apache.hc.client5.http.HttpHostConnectException: Connect to http://localhost:8200 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused
+	at reactor.core.Exceptions.propagate(Exceptions.java:410)
+	at reactor.core.publisher.BlockingSingleSubscriber.blockingGet(BlockingSingleSubscriber.java:102)
+	at reactor.core.publisher.Mono.block(Mono.java:1779)
+	at com.ecobank.integration.fwa.cv.interoperability.payee.services.FCUBSAuthenticationService.keepFCUBAlive(FCUBSAuthenticationService.java:66)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.scheduling.support.ScheduledMethodRunnable.runInternal(ScheduledMethodRunnable.java:130)
+	at org.springframework.scheduling.support.ScheduledMethodRunnable.lambda$run$2(ScheduledMethodRunnable.java:124)
+	at io.micrometer.observation.Observation.observe(Observation.java:499)
+	at org.springframework.scheduling.support.ScheduledMethodRunnable.run(ScheduledMethodRunnable.java:124)
+	at org.springframework.scheduling.support.DelegatingErrorHandlingRunnable.run(DelegatingErrorHandlingRunnable.java:54)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572)
+	at java.base/java.util.concurrent.FutureTask.runAndReset$$$capture(FutureTask.java:358)
+	at java.base/java.util.concurrent.FutureTask.runAndReset(FutureTask.java)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+	Suppressed: java.lang.Exception: #block terminated with an error
+		at reactor.core.publisher.BlockingSingleSubscriber.blockingGet(BlockingSingleSubscriber.java:104)
+		... 16 common frames omitted
+Caused by: org.apache.hc.client5.http.HttpHostConnectException: Connect to http://localhost:8200 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused
 	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
 	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:682)
 	at java.base/sun.nio.ch.SocketChannelImpl.finishConnect(SocketChannelImpl.java:973)
@@ -15,4 +139,801 @@ org.apache.hc.client5.http.HttpHostConnectException: Connect to http://localhost
 	at org.apache.hc.core5.reactor.SingleCoreIOReactor.doExecute(SingleCoreIOReactor.java:127)
 	at org.apache.hc.core5.reactor.AbstractSingleCoreIOReactor.execute(AbstractSingleCoreIOReactor.java:86)
 	at org.apache.hc.core5.reactor.IOReactorWorker.run(IOReactorWorker.java:44)
+	... 1 common frames omitted
+07:08:10.256 [restartedMain] INFO  o.a.c.i.engine.AbstractCamelContext - Apache Camel 4.7.0 (ecv-payee-service) is starting
+07:08:10.262 [restartedMain] INFO  o.a.c.i.engine.AbstractCamelContext - Routes startup (total:4)
+07:08:10.262 [restartedMain] INFO  o.a.c.i.engine.AbstractCamelContext -     Started route1 (reactive-streams://retrieve_info)
+07:08:10.262 [restartedMain] INFO  o.a.c.i.engine.AbstractCamelContext -     Started route2 (direct://retrieve_info)
+07:08:10.262 [restartedMain] INFO  o.a.c.i.engine.AbstractCamelContext -     Started route3 (direct://transfer)
+07:08:10.262 [restartedMain] INFO  o.a.c.i.engine.AbstractCamelContext -     Started route4 (direct://balance_inquiry)
+07:08:10.262 [restartedMain] INFO  o.a.c.i.engine.AbstractCamelContext - Apache Camel 4.7.0 (ecv-payee-service) started in 6ms (build:0ms init:0ms start:6ms)
+07:08:10.264 [restartedMain] INFO  c.e.i.f.c.i.payee.EcvPayeeService - Started EcvPayeeService in 5.4 seconds (process running for 5.981)
+07:08:15.148 [scheduling-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - FCUBSAccessTokenRequest(clientId=ecvclient, clientSecret=3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc=)
+07:08:15.151 [scheduling-1] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"clientId":"ecvclient","clientSecret":"3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc="}
+07:08:15.158 [httpclient-dispatch-10] ERROR c.e.i.f.c.i.p.c.r.FCUBSClientReactive - Connect to http://localhost:8200 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused
+07:08:15.158 [httpclient-dispatch-2] ERROR c.e.i.f.c.i.p.c.r.FCUBSClientReactive - Connect to http://localhost:8200 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused
+07:08:15.159 [httpclient-dispatch-4] ERROR c.e.i.f.c.i.p.c.r.FCUBSClientReactive - Connect to http://localhost:8200 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused
+07:08:15.160 [httpclient-dispatch-6] ERROR c.e.i.f.c.i.p.c.r.FCUBSClientReactive - Connect to http://localhost:8200 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused
+07:08:15.161 [scheduling-1] ERROR o.s.s.s.TaskUtils$LoggingErrorHandler - Unexpected error occurred in scheduled task
+reactor.core.Exceptions$ReactiveException: org.apache.hc.client5.http.HttpHostConnectException: Connect to http://localhost:8200 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused
+	at reactor.core.Exceptions.propagate(Exceptions.java:410)
+	at reactor.core.publisher.BlockingSingleSubscriber.blockingGet(BlockingSingleSubscriber.java:102)
+	at reactor.core.publisher.Mono.block(Mono.java:1779)
+	at com.ecobank.integration.fwa.cv.interoperability.payee.services.FCUBSAuthenticationService.keepFCUBAlive(FCUBSAuthenticationService.java:66)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.scheduling.support.ScheduledMethodRunnable.runInternal(ScheduledMethodRunnable.java:130)
+	at org.springframework.scheduling.support.ScheduledMethodRunnable.lambda$run$2(ScheduledMethodRunnable.java:124)
+	at io.micrometer.observation.Observation.observe(Observation.java:499)
+	at org.springframework.scheduling.support.ScheduledMethodRunnable.run(ScheduledMethodRunnable.java:124)
+	at org.springframework.scheduling.support.DelegatingErrorHandlingRunnable.run(DelegatingErrorHandlingRunnable.java:54)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572)
+	at java.base/java.util.concurrent.FutureTask.runAndReset$$$capture(FutureTask.java:358)
+	at java.base/java.util.concurrent.FutureTask.runAndReset(FutureTask.java)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
 	at java.base/java.lang.Thread.run(Thread.java:1583)
+	Suppressed: java.lang.Exception: #block terminated with an error
+		at reactor.core.publisher.BlockingSingleSubscriber.blockingGet(BlockingSingleSubscriber.java:104)
+		... 16 common frames omitted
+Caused by: org.apache.hc.client5.http.HttpHostConnectException: Connect to http://localhost:8200 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:682)
+	at java.base/sun.nio.ch.SocketChannelImpl.finishConnect(SocketChannelImpl.java:973)
+	at org.apache.hc.core5.reactor.InternalConnectChannel.onIOEvent(InternalConnectChannel.java:70)
+	at org.apache.hc.core5.reactor.InternalChannel.handleIOEvent(InternalChannel.java:51)
+	at org.apache.hc.core5.reactor.SingleCoreIOReactor.processEvents(SingleCoreIOReactor.java:178)
+	at org.apache.hc.core5.reactor.SingleCoreIOReactor.doExecute(SingleCoreIOReactor.java:127)
+	at org.apache.hc.core5.reactor.AbstractSingleCoreIOReactor.execute(AbstractSingleCoreIOReactor.java:86)
+	at org.apache.hc.core5.reactor.IOReactorWorker.run(IOReactorWorker.java:44)
+	... 1 common frames omitted
+07:08:20.147 [scheduling-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - FCUBSAccessTokenRequest(clientId=ecvclient, clientSecret=3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc=)
+07:08:20.149 [scheduling-1] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"clientId":"ecvclient","clientSecret":"3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc="}
+07:08:20.152 [httpclient-dispatch-8] ERROR c.e.i.f.c.i.p.c.r.FCUBSClientReactive - Connect to http://localhost:8200 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused
+07:08:20.153 [httpclient-dispatch-10] ERROR c.e.i.f.c.i.p.c.r.FCUBSClientReactive - Connect to http://localhost:8200 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused
+07:08:20.154 [httpclient-dispatch-2] ERROR c.e.i.f.c.i.p.c.r.FCUBSClientReactive - Connect to http://localhost:8200 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused
+07:08:20.154 [httpclient-dispatch-4] ERROR c.e.i.f.c.i.p.c.r.FCUBSClientReactive - Connect to http://localhost:8200 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused
+07:08:20.155 [scheduling-1] ERROR o.s.s.s.TaskUtils$LoggingErrorHandler - Unexpected error occurred in scheduled task
+reactor.core.Exceptions$ReactiveException: org.apache.hc.client5.http.HttpHostConnectException: Connect to http://localhost:8200 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused
+	at reactor.core.Exceptions.propagate(Exceptions.java:410)
+	at reactor.core.publisher.BlockingSingleSubscriber.blockingGet(BlockingSingleSubscriber.java:102)
+	at reactor.core.publisher.Mono.block(Mono.java:1779)
+	at com.ecobank.integration.fwa.cv.interoperability.payee.services.FCUBSAuthenticationService.keepFCUBAlive(FCUBSAuthenticationService.java:66)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.scheduling.support.ScheduledMethodRunnable.runInternal(ScheduledMethodRunnable.java:130)
+	at org.springframework.scheduling.support.ScheduledMethodRunnable.lambda$run$2(ScheduledMethodRunnable.java:124)
+	at io.micrometer.observation.Observation.observe(Observation.java:499)
+	at org.springframework.scheduling.support.ScheduledMethodRunnable.run(ScheduledMethodRunnable.java:124)
+	at org.springframework.scheduling.support.DelegatingErrorHandlingRunnable.run(DelegatingErrorHandlingRunnable.java:54)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572)
+	at java.base/java.util.concurrent.FutureTask.runAndReset$$$capture(FutureTask.java:358)
+	at java.base/java.util.concurrent.FutureTask.runAndReset(FutureTask.java)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+	Suppressed: java.lang.Exception: #block terminated with an error
+		at reactor.core.publisher.BlockingSingleSubscriber.blockingGet(BlockingSingleSubscriber.java:104)
+		... 16 common frames omitted
+Caused by: org.apache.hc.client5.http.HttpHostConnectException: Connect to http://localhost:8200 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:682)
+	at java.base/sun.nio.ch.SocketChannelImpl.finishConnect(SocketChannelImpl.java:973)
+	at org.apache.hc.core5.reactor.InternalConnectChannel.onIOEvent(InternalConnectChannel.java:70)
+	at org.apache.hc.core5.reactor.InternalChannel.handleIOEvent(InternalChannel.java:51)
+	at org.apache.hc.core5.reactor.SingleCoreIOReactor.processEvents(SingleCoreIOReactor.java:178)
+	at org.apache.hc.core5.reactor.SingleCoreIOReactor.doExecute(SingleCoreIOReactor.java:127)
+	at org.apache.hc.core5.reactor.AbstractSingleCoreIOReactor.execute(AbstractSingleCoreIOReactor.java:86)
+	at org.apache.hc.core5.reactor.IOReactorWorker.run(IOReactorWorker.java:44)
+	... 1 common frames omitted
+07:08:25.148 [scheduling-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - FCUBSAccessTokenRequest(clientId=ecvclient, clientSecret=3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc=)
+07:08:25.149 [scheduling-1] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"clientId":"ecvclient","clientSecret":"3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc="}
+07:08:25.156 [httpclient-dispatch-6] ERROR c.e.i.f.c.i.p.c.r.FCUBSClientReactive - Connect to http://localhost:8200 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused
+07:08:25.157 [httpclient-dispatch-8] ERROR c.e.i.f.c.i.p.c.r.FCUBSClientReactive - Connect to http://localhost:8200 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused
+07:08:25.158 [httpclient-dispatch-10] ERROR c.e.i.f.c.i.p.c.r.FCUBSClientReactive - Connect to http://localhost:8200 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused
+07:08:25.159 [httpclient-dispatch-2] ERROR c.e.i.f.c.i.p.c.r.FCUBSClientReactive - Connect to http://localhost:8200 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused
+07:08:25.159 [scheduling-1] ERROR o.s.s.s.TaskUtils$LoggingErrorHandler - Unexpected error occurred in scheduled task
+reactor.core.Exceptions$ReactiveException: org.apache.hc.client5.http.HttpHostConnectException: Connect to http://localhost:8200 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused
+	at reactor.core.Exceptions.propagate(Exceptions.java:410)
+	at reactor.core.publisher.BlockingSingleSubscriber.blockingGet(BlockingSingleSubscriber.java:102)
+	at reactor.core.publisher.Mono.block(Mono.java:1779)
+	at com.ecobank.integration.fwa.cv.interoperability.payee.services.FCUBSAuthenticationService.keepFCUBAlive(FCUBSAuthenticationService.java:66)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.scheduling.support.ScheduledMethodRunnable.runInternal(ScheduledMethodRunnable.java:130)
+	at org.springframework.scheduling.support.ScheduledMethodRunnable.lambda$run$2(ScheduledMethodRunnable.java:124)
+	at io.micrometer.observation.Observation.observe(Observation.java:499)
+	at org.springframework.scheduling.support.ScheduledMethodRunnable.run(ScheduledMethodRunnable.java:124)
+	at org.springframework.scheduling.support.DelegatingErrorHandlingRunnable.run(DelegatingErrorHandlingRunnable.java:54)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572)
+	at java.base/java.util.concurrent.FutureTask.runAndReset$$$capture(FutureTask.java:358)
+	at java.base/java.util.concurrent.FutureTask.runAndReset(FutureTask.java)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+	Suppressed: java.lang.Exception: #block terminated with an error
+		at reactor.core.publisher.BlockingSingleSubscriber.blockingGet(BlockingSingleSubscriber.java:104)
+		... 16 common frames omitted
+Caused by: org.apache.hc.client5.http.HttpHostConnectException: Connect to http://localhost:8200 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:682)
+	at java.base/sun.nio.ch.SocketChannelImpl.finishConnect(SocketChannelImpl.java:973)
+	at org.apache.hc.core5.reactor.InternalConnectChannel.onIOEvent(InternalConnectChannel.java:70)
+	at org.apache.hc.core5.reactor.InternalChannel.handleIOEvent(InternalChannel.java:51)
+	at org.apache.hc.core5.reactor.SingleCoreIOReactor.processEvents(SingleCoreIOReactor.java:178)
+	at org.apache.hc.core5.reactor.SingleCoreIOReactor.doExecute(SingleCoreIOReactor.java:127)
+	at org.apache.hc.core5.reactor.AbstractSingleCoreIOReactor.execute(AbstractSingleCoreIOReactor.java:86)
+	at org.apache.hc.core5.reactor.IOReactorWorker.run(IOReactorWorker.java:44)
+	... 1 common frames omitted
+07:08:30.142 [scheduling-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - FCUBSAccessTokenRequest(clientId=ecvclient, clientSecret=3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc=)
+07:08:30.143 [scheduling-1] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"clientId":"ecvclient","clientSecret":"3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc="}
+07:08:30.145 [httpclient-dispatch-4] ERROR c.e.i.f.c.i.p.c.r.FCUBSClientReactive - Connect to http://localhost:8200 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused
+07:08:30.146 [httpclient-dispatch-6] ERROR c.e.i.f.c.i.p.c.r.FCUBSClientReactive - Connect to http://localhost:8200 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused
+07:08:30.146 [httpclient-dispatch-8] ERROR c.e.i.f.c.i.p.c.r.FCUBSClientReactive - Connect to http://localhost:8200 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused
+07:08:30.146 [httpclient-dispatch-10] ERROR c.e.i.f.c.i.p.c.r.FCUBSClientReactive - Connect to http://localhost:8200 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused
+07:08:30.147 [scheduling-1] ERROR o.s.s.s.TaskUtils$LoggingErrorHandler - Unexpected error occurred in scheduled task
+reactor.core.Exceptions$ReactiveException: org.apache.hc.client5.http.HttpHostConnectException: Connect to http://localhost:8200 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused
+	at reactor.core.Exceptions.propagate(Exceptions.java:410)
+	at reactor.core.publisher.BlockingSingleSubscriber.blockingGet(BlockingSingleSubscriber.java:102)
+	at reactor.core.publisher.Mono.block(Mono.java:1779)
+	at com.ecobank.integration.fwa.cv.interoperability.payee.services.FCUBSAuthenticationService.keepFCUBAlive(FCUBSAuthenticationService.java:66)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.scheduling.support.ScheduledMethodRunnable.runInternal(ScheduledMethodRunnable.java:130)
+	at org.springframework.scheduling.support.ScheduledMethodRunnable.lambda$run$2(ScheduledMethodRunnable.java:124)
+	at io.micrometer.observation.Observation.observe(Observation.java:499)
+	at org.springframework.scheduling.support.ScheduledMethodRunnable.run(ScheduledMethodRunnable.java:124)
+	at org.springframework.scheduling.support.DelegatingErrorHandlingRunnable.run(DelegatingErrorHandlingRunnable.java:54)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572)
+	at java.base/java.util.concurrent.FutureTask.runAndReset$$$capture(FutureTask.java:358)
+	at java.base/java.util.concurrent.FutureTask.runAndReset(FutureTask.java)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+	Suppressed: java.lang.Exception: #block terminated with an error
+		at reactor.core.publisher.BlockingSingleSubscriber.blockingGet(BlockingSingleSubscriber.java:104)
+		... 16 common frames omitted
+Caused by: org.apache.hc.client5.http.HttpHostConnectException: Connect to http://localhost:8200 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:682)
+	at java.base/sun.nio.ch.SocketChannelImpl.finishConnect(SocketChannelImpl.java:973)
+	at org.apache.hc.core5.reactor.InternalConnectChannel.onIOEvent(InternalConnectChannel.java:70)
+	at org.apache.hc.core5.reactor.InternalChannel.handleIOEvent(InternalChannel.java:51)
+	at org.apache.hc.core5.reactor.SingleCoreIOReactor.processEvents(SingleCoreIOReactor.java:178)
+	at org.apache.hc.core5.reactor.SingleCoreIOReactor.doExecute(SingleCoreIOReactor.java:127)
+	at org.apache.hc.core5.reactor.AbstractSingleCoreIOReactor.execute(AbstractSingleCoreIOReactor.java:86)
+	at org.apache.hc.core5.reactor.IOReactorWorker.run(IOReactorWorker.java:44)
+	... 1 common frames omitted
+07:08:35.148 [scheduling-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - FCUBSAccessTokenRequest(clientId=ecvclient, clientSecret=3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc=)
+07:08:35.155 [scheduling-1] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"clientId":"ecvclient","clientSecret":"3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc="}
+07:08:35.176 [httpclient-dispatch-2] ERROR c.e.i.f.c.i.p.c.r.FCUBSClientReactive - Connect to http://localhost:8200 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused
+07:08:35.177 [httpclient-dispatch-4] ERROR c.e.i.f.c.i.p.c.r.FCUBSClientReactive - Connect to http://localhost:8200 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused
+07:08:35.178 [httpclient-dispatch-6] ERROR c.e.i.f.c.i.p.c.r.FCUBSClientReactive - Connect to http://localhost:8200 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused
+07:08:35.179 [httpclient-dispatch-8] ERROR c.e.i.f.c.i.p.c.r.FCUBSClientReactive - Connect to http://localhost:8200 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused
+07:08:35.181 [scheduling-1] ERROR o.s.s.s.TaskUtils$LoggingErrorHandler - Unexpected error occurred in scheduled task
+reactor.core.Exceptions$ReactiveException: org.apache.hc.client5.http.HttpHostConnectException: Connect to http://localhost:8200 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused
+	at reactor.core.Exceptions.propagate(Exceptions.java:410)
+	at reactor.core.publisher.BlockingSingleSubscriber.blockingGet(BlockingSingleSubscriber.java:102)
+	at reactor.core.publisher.Mono.block(Mono.java:1779)
+	at com.ecobank.integration.fwa.cv.interoperability.payee.services.FCUBSAuthenticationService.keepFCUBAlive(FCUBSAuthenticationService.java:66)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.scheduling.support.ScheduledMethodRunnable.runInternal(ScheduledMethodRunnable.java:130)
+	at org.springframework.scheduling.support.ScheduledMethodRunnable.lambda$run$2(ScheduledMethodRunnable.java:124)
+	at io.micrometer.observation.Observation.observe(Observation.java:499)
+	at org.springframework.scheduling.support.ScheduledMethodRunnable.run(ScheduledMethodRunnable.java:124)
+	at org.springframework.scheduling.support.DelegatingErrorHandlingRunnable.run(DelegatingErrorHandlingRunnable.java:54)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572)
+	at java.base/java.util.concurrent.FutureTask.runAndReset$$$capture(FutureTask.java:358)
+	at java.base/java.util.concurrent.FutureTask.runAndReset(FutureTask.java)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+	Suppressed: java.lang.Exception: #block terminated with an error
+		at reactor.core.publisher.BlockingSingleSubscriber.blockingGet(BlockingSingleSubscriber.java:104)
+		... 16 common frames omitted
+Caused by: org.apache.hc.client5.http.HttpHostConnectException: Connect to http://localhost:8200 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:682)
+	at java.base/sun.nio.ch.SocketChannelImpl.finishConnect(SocketChannelImpl.java:973)
+	at org.apache.hc.core5.reactor.InternalConnectChannel.onIOEvent(InternalConnectChannel.java:70)
+	at org.apache.hc.core5.reactor.InternalChannel.handleIOEvent(InternalChannel.java:51)
+	at org.apache.hc.core5.reactor.SingleCoreIOReactor.processEvents(SingleCoreIOReactor.java:178)
+	at org.apache.hc.core5.reactor.SingleCoreIOReactor.doExecute(SingleCoreIOReactor.java:127)
+	at org.apache.hc.core5.reactor.AbstractSingleCoreIOReactor.execute(AbstractSingleCoreIOReactor.java:86)
+	at org.apache.hc.core5.reactor.IOReactorWorker.run(IOReactorWorker.java:44)
+	... 1 common frames omitted
+07:08:40.146 [scheduling-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - FCUBSAccessTokenRequest(clientId=ecvclient, clientSecret=3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc=)
+07:08:40.150 [scheduling-1] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"clientId":"ecvclient","clientSecret":"3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc="}
+07:08:40.159 [httpclient-dispatch-10] ERROR c.e.i.f.c.i.p.c.r.FCUBSClientReactive - Connect to http://localhost:8200 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused
+07:08:40.160 [httpclient-dispatch-2] ERROR c.e.i.f.c.i.p.c.r.FCUBSClientReactive - Connect to http://localhost:8200 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused
+07:08:40.161 [httpclient-dispatch-4] ERROR c.e.i.f.c.i.p.c.r.FCUBSClientReactive - Connect to http://localhost:8200 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused
+07:08:40.162 [httpclient-dispatch-6] ERROR c.e.i.f.c.i.p.c.r.FCUBSClientReactive - Connect to http://localhost:8200 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused
+07:08:40.163 [scheduling-1] ERROR o.s.s.s.TaskUtils$LoggingErrorHandler - Unexpected error occurred in scheduled task
+reactor.core.Exceptions$ReactiveException: org.apache.hc.client5.http.HttpHostConnectException: Connect to http://localhost:8200 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused
+	at reactor.core.Exceptions.propagate(Exceptions.java:410)
+	at reactor.core.publisher.BlockingSingleSubscriber.blockingGet(BlockingSingleSubscriber.java:102)
+	at reactor.core.publisher.Mono.block(Mono.java:1779)
+	at com.ecobank.integration.fwa.cv.interoperability.payee.services.FCUBSAuthenticationService.keepFCUBAlive(FCUBSAuthenticationService.java:66)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.scheduling.support.ScheduledMethodRunnable.runInternal(ScheduledMethodRunnable.java:130)
+	at org.springframework.scheduling.support.ScheduledMethodRunnable.lambda$run$2(ScheduledMethodRunnable.java:124)
+	at io.micrometer.observation.Observation.observe(Observation.java:499)
+	at org.springframework.scheduling.support.ScheduledMethodRunnable.run(ScheduledMethodRunnable.java:124)
+	at org.springframework.scheduling.support.DelegatingErrorHandlingRunnable.run(DelegatingErrorHandlingRunnable.java:54)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572)
+	at java.base/java.util.concurrent.FutureTask.runAndReset$$$capture(FutureTask.java:358)
+	at java.base/java.util.concurrent.FutureTask.runAndReset(FutureTask.java)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+	Suppressed: java.lang.Exception: #block terminated with an error
+		at reactor.core.publisher.BlockingSingleSubscriber.blockingGet(BlockingSingleSubscriber.java:104)
+		... 16 common frames omitted
+Caused by: org.apache.hc.client5.http.HttpHostConnectException: Connect to http://localhost:8200 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:682)
+	at java.base/sun.nio.ch.SocketChannelImpl.finishConnect(SocketChannelImpl.java:973)
+	at org.apache.hc.core5.reactor.InternalConnectChannel.onIOEvent(InternalConnectChannel.java:70)
+	at org.apache.hc.core5.reactor.InternalChannel.handleIOEvent(InternalChannel.java:51)
+	at org.apache.hc.core5.reactor.SingleCoreIOReactor.processEvents(SingleCoreIOReactor.java:178)
+	at org.apache.hc.core5.reactor.SingleCoreIOReactor.doExecute(SingleCoreIOReactor.java:127)
+	at org.apache.hc.core5.reactor.AbstractSingleCoreIOReactor.execute(AbstractSingleCoreIOReactor.java:86)
+	at org.apache.hc.core5.reactor.IOReactorWorker.run(IOReactorWorker.java:44)
+	... 1 common frames omitted
+07:08:45.156 [scheduling-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - FCUBSAccessTokenRequest(clientId=ecvclient, clientSecret=3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc=)
+07:08:45.158 [scheduling-1] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"clientId":"ecvclient","clientSecret":"3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc="}
+07:08:45.166 [httpclient-dispatch-8] ERROR c.e.i.f.c.i.p.c.r.FCUBSClientReactive - Connect to http://localhost:8200 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused
+07:08:45.166 [httpclient-dispatch-10] ERROR c.e.i.f.c.i.p.c.r.FCUBSClientReactive - Connect to http://localhost:8200 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused
+07:08:45.167 [httpclient-dispatch-2] ERROR c.e.i.f.c.i.p.c.r.FCUBSClientReactive - Connect to http://localhost:8200 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused
+07:08:45.168 [httpclient-dispatch-4] ERROR c.e.i.f.c.i.p.c.r.FCUBSClientReactive - Connect to http://localhost:8200 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused
+07:08:45.168 [scheduling-1] ERROR o.s.s.s.TaskUtils$LoggingErrorHandler - Unexpected error occurred in scheduled task
+reactor.core.Exceptions$ReactiveException: org.apache.hc.client5.http.HttpHostConnectException: Connect to http://localhost:8200 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused
+	at reactor.core.Exceptions.propagate(Exceptions.java:410)
+	at reactor.core.publisher.BlockingSingleSubscriber.blockingGet(BlockingSingleSubscriber.java:102)
+	at reactor.core.publisher.Mono.block(Mono.java:1779)
+	at com.ecobank.integration.fwa.cv.interoperability.payee.services.FCUBSAuthenticationService.keepFCUBAlive(FCUBSAuthenticationService.java:66)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.scheduling.support.ScheduledMethodRunnable.runInternal(ScheduledMethodRunnable.java:130)
+	at org.springframework.scheduling.support.ScheduledMethodRunnable.lambda$run$2(ScheduledMethodRunnable.java:124)
+	at io.micrometer.observation.Observation.observe(Observation.java:499)
+	at org.springframework.scheduling.support.ScheduledMethodRunnable.run(ScheduledMethodRunnable.java:124)
+	at org.springframework.scheduling.support.DelegatingErrorHandlingRunnable.run(DelegatingErrorHandlingRunnable.java:54)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572)
+	at java.base/java.util.concurrent.FutureTask.runAndReset$$$capture(FutureTask.java:358)
+	at java.base/java.util.concurrent.FutureTask.runAndReset(FutureTask.java)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+	Suppressed: java.lang.Exception: #block terminated with an error
+		at reactor.core.publisher.BlockingSingleSubscriber.blockingGet(BlockingSingleSubscriber.java:104)
+		... 16 common frames omitted
+Caused by: org.apache.hc.client5.http.HttpHostConnectException: Connect to http://localhost:8200 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:682)
+	at java.base/sun.nio.ch.SocketChannelImpl.finishConnect(SocketChannelImpl.java:973)
+	at org.apache.hc.core5.reactor.InternalConnectChannel.onIOEvent(InternalConnectChannel.java:70)
+	at org.apache.hc.core5.reactor.InternalChannel.handleIOEvent(InternalChannel.java:51)
+	at org.apache.hc.core5.reactor.SingleCoreIOReactor.processEvents(SingleCoreIOReactor.java:178)
+	at org.apache.hc.core5.reactor.SingleCoreIOReactor.doExecute(SingleCoreIOReactor.java:127)
+	at org.apache.hc.core5.reactor.AbstractSingleCoreIOReactor.execute(AbstractSingleCoreIOReactor.java:86)
+	at org.apache.hc.core5.reactor.IOReactorWorker.run(IOReactorWorker.java:44)
+	... 1 common frames omitted
+07:08:50.152 [scheduling-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - FCUBSAccessTokenRequest(clientId=ecvclient, clientSecret=3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc=)
+07:08:50.155 [scheduling-1] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"clientId":"ecvclient","clientSecret":"3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc="}
+07:08:50.166 [httpclient-dispatch-6] ERROR c.e.i.f.c.i.p.c.r.FCUBSClientReactive - Connect to http://localhost:8200 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused
+07:08:50.167 [httpclient-dispatch-8] ERROR c.e.i.f.c.i.p.c.r.FCUBSClientReactive - Connect to http://localhost:8200 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused
+07:08:50.168 [httpclient-dispatch-10] ERROR c.e.i.f.c.i.p.c.r.FCUBSClientReactive - Connect to http://localhost:8200 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused
+07:08:50.169 [httpclient-dispatch-2] ERROR c.e.i.f.c.i.p.c.r.FCUBSClientReactive - Connect to http://localhost:8200 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused
+07:08:50.171 [scheduling-1] ERROR o.s.s.s.TaskUtils$LoggingErrorHandler - Unexpected error occurred in scheduled task
+reactor.core.Exceptions$ReactiveException: org.apache.hc.client5.http.HttpHostConnectException: Connect to http://localhost:8200 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused
+	at reactor.core.Exceptions.propagate(Exceptions.java:410)
+	at reactor.core.publisher.BlockingSingleSubscriber.blockingGet(BlockingSingleSubscriber.java:102)
+	at reactor.core.publisher.Mono.block(Mono.java:1779)
+	at com.ecobank.integration.fwa.cv.interoperability.payee.services.FCUBSAuthenticationService.keepFCUBAlive(FCUBSAuthenticationService.java:66)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.scheduling.support.ScheduledMethodRunnable.runInternal(ScheduledMethodRunnable.java:130)
+	at org.springframework.scheduling.support.ScheduledMethodRunnable.lambda$run$2(ScheduledMethodRunnable.java:124)
+	at io.micrometer.observation.Observation.observe(Observation.java:499)
+	at org.springframework.scheduling.support.ScheduledMethodRunnable.run(ScheduledMethodRunnable.java:124)
+	at org.springframework.scheduling.support.DelegatingErrorHandlingRunnable.run(DelegatingErrorHandlingRunnable.java:54)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572)
+	at java.base/java.util.concurrent.FutureTask.runAndReset$$$capture(FutureTask.java:358)
+	at java.base/java.util.concurrent.FutureTask.runAndReset(FutureTask.java)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+	Suppressed: java.lang.Exception: #block terminated with an error
+		at reactor.core.publisher.BlockingSingleSubscriber.blockingGet(BlockingSingleSubscriber.java:104)
+		... 16 common frames omitted
+Caused by: org.apache.hc.client5.http.HttpHostConnectException: Connect to http://localhost:8200 [localhost/127.0.0.1, localhost/0:0:0:0:0:0:0:1] failed: Connection refused
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:682)
+	at java.base/sun.nio.ch.SocketChannelImpl.finishConnect(SocketChannelImpl.java:973)
+	at org.apache.hc.core5.reactor.InternalConnectChannel.onIOEvent(InternalConnectChannel.java:70)
+	at org.apache.hc.core5.reactor.InternalChannel.handleIOEvent(InternalChannel.java:51)
+	at org.apache.hc.core5.reactor.SingleCoreIOReactor.processEvents(SingleCoreIOReactor.java:178)
+	at org.apache.hc.core5.reactor.SingleCoreIOReactor.doExecute(SingleCoreIOReactor.java:127)
+	at org.apache.hc.core5.reactor.AbstractSingleCoreIOReactor.execute(AbstractSingleCoreIOReactor.java:86)
+	at org.apache.hc.core5.reactor.IOReactorWorker.run(IOReactorWorker.java:44)
+	... 1 common frames omitted
+07:08:55.146 [scheduling-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - FCUBSAccessTokenRequest(clientId=ecvclient, clientSecret=3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc=)
+07:08:55.148 [scheduling-1] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"clientId":"ecvclient","clientSecret":"3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc="}
+07:08:55.370 [httpclient-dispatch-3] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - URL http://localhost:8200/eco/mockup/v1/authenticate
+07:08:55.370 [httpclient-dispatch-3] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API response {"clientId":"ecvclient","token":"eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczNTM3MzMzNSwiaWF0IjoxNzM1MzY5NzM1LCJzY29wZSI6WyJDTElFTlQiXX0.fEkJWTGDEbw3_zhhGDaeysPL8AjkyQr1CyFLUd5vYJ-gLDYhMEL2YhOz3CA8QV3EE2sMCCB5cdQXBQor45MePFUY0K9jex0U9tDNOrUOjWg42H8IEhZ88muMQlX90Znr6a62hfx4U6eHVjgy_Zy3lPxbcfuMLF8F4W8xe1E4Yi3FaRqQef6QZUmiwTw6liRJ6ysPhs_zbCtbcgclAzW3xWhc9-YBZDEKZeCoJANr2BcyWCM_uxl9VoKYzT-2B3W0-0Mn_x99YQYEGANm9F_FsOCK04xTWE1MyXrPkOQfMIxZUeu8Z7BCh5haO9hhVY5uZ_mXGDltnrYZ6PVqTTjKog","expiry":3600,"responseCode":"000","responseMessage":"SUCCESS"}
+07:08:55.370 [httpclient-dispatch-3] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API status code 200
+07:08:55.371 [httpclient-dispatch-3] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API headers [Vary: Origin, Vary: Access-Control-Request-Method, Vary: Access-Control-Request-Headers, Content-Type: application/json, Content-Length: 601, Cache-Control: no-cache, no-store, max-age=0, must-revalidate, Pragma: no-cache, Expires: 0, X-Content-Type-Options: nosniff, X-Frame-Options: DENY, X-XSS-Protection: 0, Referrer-Policy: no-referrer]
+07:08:55.394 [httpclient-dispatch-3] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - Token Gotten eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczNTM3MzMzNSwiaWF0IjoxNzM1MzY5NzM1LCJzY29wZSI6WyJDTElFTlQiXX0.fEkJWTGDEbw3_zhhGDaeysPL8AjkyQr1CyFLUd5vYJ-gLDYhMEL2YhOz3CA8QV3EE2sMCCB5cdQXBQor45MePFUY0K9jex0U9tDNOrUOjWg42H8IEhZ88muMQlX90Znr6a62hfx4U6eHVjgy_Zy3lPxbcfuMLF8F4W8xe1E4Yi3FaRqQef6QZUmiwTw6liRJ6ysPhs_zbCtbcgclAzW3xWhc9-YBZDEKZeCoJANr2BcyWCM_uxl9VoKYzT-2B3W0-0Mn_x99YQYEGANm9F_FsOCK04xTWE1MyXrPkOQfMIxZUeu8Z7BCh5haO9hhVY5uZ_mXGDltnrYZ6PVqTTjKog
+07:08:55.394 [scheduling-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - token returned 
+07:09:00.142 [scheduling-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - FCUBSAccessTokenRequest(clientId=ecvclient, clientSecret=3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc=)
+07:09:00.145 [scheduling-1] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"clientId":"ecvclient","clientSecret":"3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc="}
+07:09:00.176 [httpclient-dispatch-3] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - URL http://localhost:8200/eco/mockup/v1/authenticate
+07:09:00.176 [httpclient-dispatch-3] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API response {"clientId":"ecvclient","token":"eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczNTM3MzM0MCwiaWF0IjoxNzM1MzY5NzQwLCJzY29wZSI6WyJDTElFTlQiXX0.i6lkeMu4qCjAHyEtgoW1w727eYGtILEEBxLrH45hFb5saDO4Y_nah_yknkFUpHBldiNWadDvo7ysTIVvn79ftzu4Mcvhsu00IvTAxk8cCpRH0AiavQB2pGHlkeMqzPg8VPFHSLmATPzAq5-dSWQOJPzFGdDT4UEBd9O_8iPrgE5_CjUO5pTG8FuPSyllgasDe_6xcotXUEw0qayyEJ16zYaCh4yjxkmkwwjHiGcncrctAo2UrZnSD5QjGXOLGI4CQesTAZEBYfWoGIPAyEVHv9K5VzxKuOP1YMavFM-1-TkuQ4n5uAjKR7p_uPDtVrLX0PKYvqt1Wt8XvGsQdnwuOw","expiry":3600,"responseCode":"000","responseMessage":"SUCCESS"}
+07:09:00.176 [httpclient-dispatch-3] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API status code 200
+07:09:00.176 [httpclient-dispatch-3] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API headers [Vary: Origin, Vary: Access-Control-Request-Method, Vary: Access-Control-Request-Headers, Content-Type: application/json, Content-Length: 601, Cache-Control: no-cache, no-store, max-age=0, must-revalidate, Pragma: no-cache, Expires: 0, X-Content-Type-Options: nosniff, X-Frame-Options: DENY, X-XSS-Protection: 0, Referrer-Policy: no-referrer]
+07:09:00.177 [httpclient-dispatch-3] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - Token Gotten eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczNTM3MzM0MCwiaWF0IjoxNzM1MzY5NzQwLCJzY29wZSI6WyJDTElFTlQiXX0.i6lkeMu4qCjAHyEtgoW1w727eYGtILEEBxLrH45hFb5saDO4Y_nah_yknkFUpHBldiNWadDvo7ysTIVvn79ftzu4Mcvhsu00IvTAxk8cCpRH0AiavQB2pGHlkeMqzPg8VPFHSLmATPzAq5-dSWQOJPzFGdDT4UEBd9O_8iPrgE5_CjUO5pTG8FuPSyllgasDe_6xcotXUEw0qayyEJ16zYaCh4yjxkmkwwjHiGcncrctAo2UrZnSD5QjGXOLGI4CQesTAZEBYfWoGIPAyEVHv9K5VzxKuOP1YMavFM-1-TkuQ4n5uAjKR7p_uPDtVrLX0PKYvqt1Wt8XvGsQdnwuOw
+07:09:00.177 [scheduling-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - token returned 
+07:09:05.145 [scheduling-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - FCUBSAccessTokenRequest(clientId=ecvclient, clientSecret=3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc=)
+07:09:05.145 [scheduling-1] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"clientId":"ecvclient","clientSecret":"3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc="}
+07:09:05.164 [httpclient-dispatch-3] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - URL http://localhost:8200/eco/mockup/v1/authenticate
+07:09:05.164 [httpclient-dispatch-3] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API response {"clientId":"ecvclient","token":"eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczNTM3MzM0NSwiaWF0IjoxNzM1MzY5NzQ1LCJzY29wZSI6WyJDTElFTlQiXX0.pWtWxifrgmUJBjLwMKzhz3Y2KxdLDZ5fODRUenmrTPUh0evhwbQ59UCUvt3UofmPD0XZFpKGvoQz2Hmc1c0jao75RuKqkLANrLP-WR9CSBD4Cu9-j6TujUl0nIfvS63uukz9Sc_b0uvL0Jy5QhjUtk_PErOCfuu273r_wFmkGM7cCYFMrrIPSEiAAY6siDoPh990Akg4eGyNFypxVgJ6VvZ1QIis7GN7jbjOs9CVlWbeftcc8eHz9kwZc2QfcSpQOmE75fXS7MbzkVnCbGfjF-NVGPLyKng7yMb0y7WR_EamuVnPtb-bvrF7oXJomFzbcZq2ghDvdZR0wIYGQHEHgg","expiry":3600,"responseCode":"000","responseMessage":"SUCCESS"}
+07:09:05.164 [httpclient-dispatch-3] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API status code 200
+07:09:05.164 [httpclient-dispatch-3] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API headers [Vary: Origin, Vary: Access-Control-Request-Method, Vary: Access-Control-Request-Headers, Content-Type: application/json, Content-Length: 601, Cache-Control: no-cache, no-store, max-age=0, must-revalidate, Pragma: no-cache, Expires: 0, X-Content-Type-Options: nosniff, X-Frame-Options: DENY, X-XSS-Protection: 0, Referrer-Policy: no-referrer]
+07:09:05.165 [httpclient-dispatch-3] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - Token Gotten eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczNTM3MzM0NSwiaWF0IjoxNzM1MzY5NzQ1LCJzY29wZSI6WyJDTElFTlQiXX0.pWtWxifrgmUJBjLwMKzhz3Y2KxdLDZ5fODRUenmrTPUh0evhwbQ59UCUvt3UofmPD0XZFpKGvoQz2Hmc1c0jao75RuKqkLANrLP-WR9CSBD4Cu9-j6TujUl0nIfvS63uukz9Sc_b0uvL0Jy5QhjUtk_PErOCfuu273r_wFmkGM7cCYFMrrIPSEiAAY6siDoPh990Akg4eGyNFypxVgJ6VvZ1QIis7GN7jbjOs9CVlWbeftcc8eHz9kwZc2QfcSpQOmE75fXS7MbzkVnCbGfjF-NVGPLyKng7yMb0y7WR_EamuVnPtb-bvrF7oXJomFzbcZq2ghDvdZR0wIYGQHEHgg
+07:09:05.165 [scheduling-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - token returned 
+07:09:10.148 [scheduling-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - FCUBSAccessTokenRequest(clientId=ecvclient, clientSecret=3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc=)
+07:09:10.149 [scheduling-1] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"clientId":"ecvclient","clientSecret":"3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc="}
+07:09:10.186 [httpclient-dispatch-3] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - URL http://localhost:8200/eco/mockup/v1/authenticate
+07:09:10.186 [httpclient-dispatch-3] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API response {"clientId":"ecvclient","token":"eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczNTM3MzM1MCwiaWF0IjoxNzM1MzY5NzUwLCJzY29wZSI6WyJDTElFTlQiXX0.LvdFsEkIrESjEE4Exo4VWPcnBcd8Ph21q86096M1wsJGqEsF0cTFYlpU-wf5bNfCM3ctlZplSvzHjkw7NdU7c7OJRGgWWUeFwypsmtFE3HnR1INbzPUPpaWj-ihtHYe_qs5m9b4UoBD1eAeJj4rMy785WmW7I8kfUrgFCin6XKl5jzPy4YeGY04_BDfpLEWt_yFQdtL-XUTHRlGRUnNLBL8ph3CCviQ-WREtWBFsaJlHPGBZeytGXZaRouGbC4qbRpR1sH4bT2MseJgZnd-7YVRFgSo2pPafzaa2sLZ28IvryRZQ6BBA_gwDDwj7j6YfAemHJY4Dky4wc6BbBGdjew","expiry":3600,"responseCode":"000","responseMessage":"SUCCESS"}
+07:09:10.186 [httpclient-dispatch-3] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API status code 200
+07:09:10.186 [httpclient-dispatch-3] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API headers [Vary: Origin, Vary: Access-Control-Request-Method, Vary: Access-Control-Request-Headers, Content-Type: application/json, Content-Length: 601, Cache-Control: no-cache, no-store, max-age=0, must-revalidate, Pragma: no-cache, Expires: 0, X-Content-Type-Options: nosniff, X-Frame-Options: DENY, X-XSS-Protection: 0, Referrer-Policy: no-referrer]
+07:09:10.187 [httpclient-dispatch-3] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - Token Gotten eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczNTM3MzM1MCwiaWF0IjoxNzM1MzY5NzUwLCJzY29wZSI6WyJDTElFTlQiXX0.LvdFsEkIrESjEE4Exo4VWPcnBcd8Ph21q86096M1wsJGqEsF0cTFYlpU-wf5bNfCM3ctlZplSvzHjkw7NdU7c7OJRGgWWUeFwypsmtFE3HnR1INbzPUPpaWj-ihtHYe_qs5m9b4UoBD1eAeJj4rMy785WmW7I8kfUrgFCin6XKl5jzPy4YeGY04_BDfpLEWt_yFQdtL-XUTHRlGRUnNLBL8ph3CCviQ-WREtWBFsaJlHPGBZeytGXZaRouGbC4qbRpR1sH4bT2MseJgZnd-7YVRFgSo2pPafzaa2sLZ28IvryRZQ6BBA_gwDDwj7j6YfAemHJY4Dky4wc6BbBGdjew
+07:09:10.187 [scheduling-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - token returned 
+07:09:13.884 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext - Apache Camel 4.7.0 (ecv-payee-service) is shutting down (timeout:45s)
+07:09:13.891 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext - Routes stopped (total:4)
+07:09:13.892 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext -     Stopped route4 (direct://balance_inquiry)
+07:09:13.892 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext -     Stopped route3 (direct://transfer)
+07:09:13.892 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext -     Stopped route2 (direct://retrieve_info)
+07:09:13.892 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext -     Stopped route1 (reactive-streams://retrieve_info)
+07:09:13.895 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext - Apache Camel 4.7.0 (ecv-payee-service) shutdown in 11ms (uptime:1m3s)
+07:09:16.690 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+07:09:16.741 [restartedMain] INFO  c.e.i.f.c.i.payee.EcvPayeeService - Starting EcvPayeeService using Java 21.0.5 with PID 31789 (/Users/sundayamosun/Documents/Dev/Ecobank/FWA/ECV/instant_payment/sources/ecv-interoperability-services/ecv-payee-service/target/classes started by sundayamosun in /Users/sundayamosun/Documents/Dev/Ecobank/FWA/ECV/instant_payment/sources/ecv-interoperability-services)
+07:09:16.742 [restartedMain] INFO  c.e.i.f.c.i.payee.EcvPayeeService - The following 1 profile is active: "dev"
+07:09:16.773 [restartedMain] INFO  o.s.b.d.restart.ChangeableUrls - The Class-Path manifest attribute in /Users/sundayamosun/.m2/repository/com/sun/xml/bind/jaxb-core/4.0.5/jaxb-core-4.0.5.jar referenced one or more files that do not exist: file:/Users/sundayamosun/.m2/repository/com/sun/xml/bind/jaxb-core/4.0.5/jakarta.activation-api.jar,file:/Users/sundayamosun/.m2/repository/com/sun/xml/bind/jaxb-core/4.0.5/jakarta.xml.bind-api.jar
+07:09:16.773 [restartedMain] INFO  o.s.b.d.restart.ChangeableUrls - The Class-Path manifest attribute in /Users/sundayamosun/.m2/repository/com/sun/xml/bind/jaxb-impl/4.0.5/jaxb-impl-4.0.5.jar referenced one or more files that do not exist: file:/Users/sundayamosun/.m2/repository/com/sun/xml/bind/jaxb-impl/4.0.5/jaxb-core.jar,file:/Users/sundayamosun/.m2/repository/com/sun/xml/bind/jaxb-impl/4.0.5/angus-activation.jar
+07:09:16.773 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+07:09:16.774 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+07:09:17.724 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+07:09:17.726 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data R2DBC repositories in DEFAULT mode.
+07:09:17.814 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 86 ms. Found 4 R2DBC repository interfaces.
+07:09:17.825 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+07:09:17.826 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+07:09:17.835 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.ecobank.integration.fwa.cv.interoperability.payee.repository.APIUserRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+07:09:17.836 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.ecobank.integration.fwa.cv.interoperability.payee.repository.AccountRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+07:09:17.836 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.ecobank.integration.fwa.cv.interoperability.payee.repository.CustomerRespository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+07:09:17.836 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.ecobank.integration.fwa.cv.interoperability.payee.repository.TransactionRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+07:09:17.836 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 5 ms. Found 0 Redis repository interfaces.
+07:09:18.307 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8083 (http)
+07:09:18.315 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8083"]
+07:09:18.318 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+07:09:18.318 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.31]
+07:09:18.349 [restartedMain] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+07:09:18.349 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1575 ms
+07:09:18.954 [restartedMain] INFO  c.e.i.f.c.i.payee.helpers.JWTUtility - New KeyPair
+07:09:18.955 [restartedMain] INFO  o.s.b.f.a.AutowiredAnnotationBeanPostProcessor - Autowired annotation is not supported on static fields: static com.ecobank.integration.fwa.cv.interoperability.payee.helpers.JWTUtility com.ecobank.integration.fwa.cv.interoperability.payee.services.AuthenticateService.jwtUtility
+07:09:19.102 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+07:09:19.304 [restartedMain] ERROR i.n.r.d.DnsServerAddressStreamProviders - Unable to load io.netty.resolver.dns.macos.MacOSDnsServerAddressStreamProvider, fallback to system defaults. This may result in incorrect DNS resolutions on MacOS. Check whether you have a dependency on 'io.netty:netty-resolver-dns-native-macos'. Use DEBUG level to see the full stack: java.lang.UnsatisfiedLinkError: failed to load the required native library
+07:09:19.767 [restartedMain] INFO  c.e.i.f.c.i.payee.helpers.JWTUtility - New KeyPair
+07:09:19.796 [restartedMain] INFO  c.e.i.f.c.i.p.c.DBConfiguration - ============== Initializing database ================
+07:09:19.796 [restartedMain] INFO  c.e.i.f.c.i.p.c.DBConfiguration - user: root
+07:09:20.939 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8083"]
+07:09:20.947 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8083 (http) with context path '/'
+07:09:21.027 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8082 (http)
+07:09:21.027 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8082"]
+07:09:21.027 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+07:09:21.027 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.31]
+07:09:21.037 [restartedMain] INFO  o.a.c.c.C.[Tomcat-1].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+07:09:21.038 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 88 ms
+07:09:21.047 [restartedMain] INFO  o.s.b.a.e.web.EndpointLinksResolver - Exposing 16 endpoints beneath base path '/actuator'
+07:09:21.073 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8082"]
+07:09:21.074 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8082 (http) with context path '/'
+07:09:21.173 [scheduling-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - FCUBSAccessTokenRequest(clientId=ecvclient, clientSecret=3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc=)
+07:09:21.177 [scheduling-1] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"clientId":"ecvclient","clientSecret":"3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc="}
+07:09:21.272 [restartedMain] INFO  o.a.c.i.engine.AbstractCamelContext - Apache Camel 4.7.0 (ecv-payee-service) is starting
+07:09:21.280 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - URL http://localhost:8200/eco/mockup/v1/authenticate
+07:09:21.280 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API response {"clientId":"ecvclient","token":"eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczNTM3MzM2MSwiaWF0IjoxNzM1MzY5NzYxLCJzY29wZSI6WyJDTElFTlQiXX0.R2sSjL4zOW-NqkQRIXb_tFNLDhpCEVhHfhdmKEljN75EqEmiCeU3dpPyBYkPaIqO9pnpDboaCe_StUFlxS_OG1jFfVhPb97JPCEf950-X3qlCZ0G7z_W3p96ORXxybKXk5xjqfQ6T7Pexou6KWMb_Nj_bkf21YOnVyrT9POsAkxRIPsTh_LGMEViEBqij3ccRb4wvBBGfRgmldNZX3OS9Z6vaGdzgMm7EiL7v5EFJ4Iu8SRA0oapAi5qxDHyBmbCfzxtYmhlgWFn1ezgV8WNLi97E64wDSJX20Qdgc4erXtFv0p0InkRNl_lTxHqFRHGuq36tTi_wVvRsFXIZ6W3qw","expiry":3600,"responseCode":"000","responseMessage":"SUCCESS"}
+07:09:21.280 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API status code 200
+07:09:21.280 [restartedMain] INFO  o.a.c.i.engine.AbstractCamelContext - Routes startup (total:4)
+07:09:21.280 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API headers [Vary: Origin, Vary: Access-Control-Request-Method, Vary: Access-Control-Request-Headers, Content-Type: application/json, Content-Length: 601, Cache-Control: no-cache, no-store, max-age=0, must-revalidate, Pragma: no-cache, Expires: 0, X-Content-Type-Options: nosniff, X-Frame-Options: DENY, X-XSS-Protection: 0, Referrer-Policy: no-referrer]
+07:09:21.280 [restartedMain] INFO  o.a.c.i.engine.AbstractCamelContext -     Started route1 (reactive-streams://retrieve_info)
+07:09:21.280 [restartedMain] INFO  o.a.c.i.engine.AbstractCamelContext -     Started route2 (direct://retrieve_info)
+07:09:21.280 [restartedMain] INFO  o.a.c.i.engine.AbstractCamelContext -     Started route3 (direct://transfer)
+07:09:21.280 [restartedMain] INFO  o.a.c.i.engine.AbstractCamelContext -     Started route4 (direct://balance_inquiry)
+07:09:21.280 [restartedMain] INFO  o.a.c.i.engine.AbstractCamelContext - Apache Camel 4.7.0 (ecv-payee-service) started in 8ms (build:0ms init:0ms start:8ms)
+07:09:21.283 [restartedMain] INFO  c.e.i.f.c.i.payee.EcvPayeeService - Started EcvPayeeService in 5.162 seconds (process running for 5.929)
+07:09:21.306 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - Token Gotten eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczNTM3MzM2MSwiaWF0IjoxNzM1MzY5NzYxLCJzY29wZSI6WyJDTElFTlQiXX0.R2sSjL4zOW-NqkQRIXb_tFNLDhpCEVhHfhdmKEljN75EqEmiCeU3dpPyBYkPaIqO9pnpDboaCe_StUFlxS_OG1jFfVhPb97JPCEf950-X3qlCZ0G7z_W3p96ORXxybKXk5xjqfQ6T7Pexou6KWMb_Nj_bkf21YOnVyrT9POsAkxRIPsTh_LGMEViEBqij3ccRb4wvBBGfRgmldNZX3OS9Z6vaGdzgMm7EiL7v5EFJ4Iu8SRA0oapAi5qxDHyBmbCfzxtYmhlgWFn1ezgV8WNLi97E64wDSJX20Qdgc4erXtFv0p0InkRNl_lTxHqFRHGuq36tTi_wVvRsFXIZ6W3qw
+07:09:21.306 [scheduling-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - token returned 
+07:09:26.170 [scheduling-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - FCUBSAccessTokenRequest(clientId=ecvclient, clientSecret=3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc=)
+07:09:26.172 [scheduling-1] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"clientId":"ecvclient","clientSecret":"3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc="}
+07:09:26.184 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - URL http://localhost:8200/eco/mockup/v1/authenticate
+07:09:26.184 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API response {"clientId":"ecvclient","token":"eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczNTM3MzM2NiwiaWF0IjoxNzM1MzY5NzY2LCJzY29wZSI6WyJDTElFTlQiXX0.OolUHOcfyGdEn7e0xwV_c__R5Flz5sybQBXKYfnkIfGBxAIum39I9AR5F20dy48duJrjMWR5es6KMxj-ySaFOKRovbKZe0kNZayGGJyYOikDBvj5unEdtQaU8Gb7llyfVKfsJLVAXMey6_KQ6IwKXdpepYsHTaUkgigxQLLzRy-utkCmA_qZIi88Qp_DLlRIS9uczJK2wF0ZTLxUz942raebHSTV89Jzf0WjYu7sA24FhoXzWnGAKtkcxZsym1twWg5-oU4zHT1DTRPwjjRs_N_-1NDUUwdo46N2IoRdROz72pSp0AgAb3lHtiSFZfQw48ejrfL-FEM6add7t0fzow","expiry":3600,"responseCode":"000","responseMessage":"SUCCESS"}
+07:09:26.184 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API status code 200
+07:09:26.184 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API headers [Vary: Origin, Vary: Access-Control-Request-Method, Vary: Access-Control-Request-Headers, Content-Type: application/json, Content-Length: 601, Cache-Control: no-cache, no-store, max-age=0, must-revalidate, Pragma: no-cache, Expires: 0, X-Content-Type-Options: nosniff, X-Frame-Options: DENY, X-XSS-Protection: 0, Referrer-Policy: no-referrer]
+07:09:26.185 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - Token Gotten eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczNTM3MzM2NiwiaWF0IjoxNzM1MzY5NzY2LCJzY29wZSI6WyJDTElFTlQiXX0.OolUHOcfyGdEn7e0xwV_c__R5Flz5sybQBXKYfnkIfGBxAIum39I9AR5F20dy48duJrjMWR5es6KMxj-ySaFOKRovbKZe0kNZayGGJyYOikDBvj5unEdtQaU8Gb7llyfVKfsJLVAXMey6_KQ6IwKXdpepYsHTaUkgigxQLLzRy-utkCmA_qZIi88Qp_DLlRIS9uczJK2wF0ZTLxUz942raebHSTV89Jzf0WjYu7sA24FhoXzWnGAKtkcxZsym1twWg5-oU4zHT1DTRPwjjRs_N_-1NDUUwdo46N2IoRdROz72pSp0AgAb3lHtiSFZfQw48ejrfL-FEM6add7t0fzow
+07:09:26.185 [scheduling-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - token returned 
+07:09:31.170 [scheduling-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - FCUBSAccessTokenRequest(clientId=ecvclient, clientSecret=3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc=)
+07:09:31.174 [scheduling-1] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"clientId":"ecvclient","clientSecret":"3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc="}
+07:09:31.205 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - URL http://localhost:8200/eco/mockup/v1/authenticate
+07:09:31.205 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API response {"clientId":"ecvclient","token":"eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczNTM3MzM3MSwiaWF0IjoxNzM1MzY5NzcxLCJzY29wZSI6WyJDTElFTlQiXX0.q7W5tlvl-xczmCrlc2ArghiP-XEAsJyDYH8NuPBoMxSrA5hdXU5I8IIFqsounxz5NXwa_N1zu5wJpO2MZq9akWmg0j6TZ4BXDfcsVAFtpGnDnV3Hko5AqJkPi_aBKVNrGKczb7kJc-IlMj3XQgMmUop0J9Jaqak9mn3b0xovalzqDzNZV5r4zV1rX9mFl0PEGu1GJBt4-SG6Joj-ieYgl0lyBzEX9w5sxAhKm1Z64xWfweoL3akcf2Tooj0V0_P2JWjs2Eb1SD0tszW0NZ5BMk-cMQXOiaqZsK4IZGszUeaFLinvA7nDUPoPxVmND8W9SFIaFLZWcXmEf_k5kSb7nQ","expiry":3600,"responseCode":"000","responseMessage":"SUCCESS"}
+07:09:31.205 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API status code 200
+07:09:31.206 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API headers [Vary: Origin, Vary: Access-Control-Request-Method, Vary: Access-Control-Request-Headers, Content-Type: application/json, Content-Length: 601, Cache-Control: no-cache, no-store, max-age=0, must-revalidate, Pragma: no-cache, Expires: 0, X-Content-Type-Options: nosniff, X-Frame-Options: DENY, X-XSS-Protection: 0, Referrer-Policy: no-referrer]
+07:09:31.206 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - Token Gotten eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczNTM3MzM3MSwiaWF0IjoxNzM1MzY5NzcxLCJzY29wZSI6WyJDTElFTlQiXX0.q7W5tlvl-xczmCrlc2ArghiP-XEAsJyDYH8NuPBoMxSrA5hdXU5I8IIFqsounxz5NXwa_N1zu5wJpO2MZq9akWmg0j6TZ4BXDfcsVAFtpGnDnV3Hko5AqJkPi_aBKVNrGKczb7kJc-IlMj3XQgMmUop0J9Jaqak9mn3b0xovalzqDzNZV5r4zV1rX9mFl0PEGu1GJBt4-SG6Joj-ieYgl0lyBzEX9w5sxAhKm1Z64xWfweoL3akcf2Tooj0V0_P2JWjs2Eb1SD0tszW0NZ5BMk-cMQXOiaqZsK4IZGszUeaFLinvA7nDUPoPxVmND8W9SFIaFLZWcXmEf_k5kSb7nQ
+07:09:31.206 [scheduling-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - token returned 
+07:09:36.162 [scheduling-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - FCUBSAccessTokenRequest(clientId=ecvclient, clientSecret=3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc=)
+07:09:36.162 [scheduling-1] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"clientId":"ecvclient","clientSecret":"3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc="}
+07:09:49.855 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - URL http://localhost:8200/eco/mockup/v1/authenticate
+07:09:49.857 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API response {"clientId":"ecvclient","token":"eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczNTM3MzM4OSwiaWF0IjoxNzM1MzY5Nzg5LCJzY29wZSI6WyJDTElFTlQiXX0.vHJQ_slimMG4Ql6eSU9CICeY-NK2acwFbzupjW3XD66ZbpvX8jEwC42FrMhX0fBaxGfzJcuQJl5SzV4O08OhLbGikamidBSe_Fz4WgPGWTNZSmOu7S68oJqKYvIiHRFfT6OWEL1AY2ImNSkc054P6_IWutOgdK3a3d6lKzSd-XZG13y1_-8YgQ-7N5RRExlDYMGa4kOoepDV8VRK7Ftc_SfAZNd5050W620vGrO7EtAFVxyMDKppbahDake3PFYrqx0PCaTle1HJrMUox2P5LlKrBWzyLmMECLehZfDqr8uz7UgGevN2mywLOiC2vCM9LEwCn7Tyg42vEYRiZ-Tivg","expiry":3600,"responseCode":"000","responseMessage":"SUCCESS"}
+07:09:49.857 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API status code 200
+07:09:49.857 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API headers [Vary: Origin, Vary: Access-Control-Request-Method, Vary: Access-Control-Request-Headers, Content-Type: application/json, Content-Length: 601, Cache-Control: no-cache, no-store, max-age=0, must-revalidate, Pragma: no-cache, Expires: 0, X-Content-Type-Options: nosniff, X-Frame-Options: DENY, X-XSS-Protection: 0, Referrer-Policy: no-referrer]
+07:10:05.747 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - Token Gotten eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczNTM3MzM4OSwiaWF0IjoxNzM1MzY5Nzg5LCJzY29wZSI6WyJDTElFTlQiXX0.vHJQ_slimMG4Ql6eSU9CICeY-NK2acwFbzupjW3XD66ZbpvX8jEwC42FrMhX0fBaxGfzJcuQJl5SzV4O08OhLbGikamidBSe_Fz4WgPGWTNZSmOu7S68oJqKYvIiHRFfT6OWEL1AY2ImNSkc054P6_IWutOgdK3a3d6lKzSd-XZG13y1_-8YgQ-7N5RRExlDYMGa4kOoepDV8VRK7Ftc_SfAZNd5050W620vGrO7EtAFVxyMDKppbahDake3PFYrqx0PCaTle1HJrMUox2P5LlKrBWzyLmMECLehZfDqr8uz7UgGevN2mywLOiC2vCM9LEwCn7Tyg42vEYRiZ-Tivg
+07:10:10.925 [scheduling-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - token returned 
+07:10:10.934 [scheduling-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - FCUBSAccessTokenRequest(clientId=ecvclient, clientSecret=3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc=)
+07:10:10.936 [scheduling-1] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"clientId":"ecvclient","clientSecret":"3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc="}
+07:10:10.978 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - URL http://localhost:8200/eco/mockup/v1/authenticate
+07:10:10.979 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API response {"clientId":"ecvclient","token":"eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczNTM3MzQxMCwiaWF0IjoxNzM1MzY5ODEwLCJzY29wZSI6WyJDTElFTlQiXX0.UZo_KTg-ntuecHmqjqjtFdlnSnc394OKqMiWA-2RPC0uA_FNLw8mL8dWbGoqMXnUTWx-ELU5ODUNuSbYjBNKxNLZx_tFWXM3qQWzdAwR5MBOx8gw404tgGVeIt90eEoP4yC6c_-Sh8C3iNaCOsKfD3_3KHFZrof4PMsh_JeuT5easJOHvK_i6sV-EMXvpTnDHCArrT0qMN9iIKJlRNMSO04bWfUlBmp585nfDNhI0eWAVirBStYMGcwMrDSXMScWtvaPBX-BsggfFe9ItRYGyI8X4ZtCYDMHn_PWysPuYZkwXHK0n4p9uiSl4qANmekcYypc6LUfRgxngdppOKP_Tg","expiry":3600,"responseCode":"000","responseMessage":"SUCCESS"}
+07:10:10.979 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API status code 200
+07:10:10.979 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API headers [Vary: Origin, Vary: Access-Control-Request-Method, Vary: Access-Control-Request-Headers, Content-Type: application/json, Content-Length: 601, Cache-Control: no-cache, no-store, max-age=0, must-revalidate, Pragma: no-cache, Expires: 0, X-Content-Type-Options: nosniff, X-Frame-Options: DENY, X-XSS-Protection: 0, Referrer-Policy: no-referrer]
+07:10:10.980 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - Token Gotten eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczNTM3MzQxMCwiaWF0IjoxNzM1MzY5ODEwLCJzY29wZSI6WyJDTElFTlQiXX0.UZo_KTg-ntuecHmqjqjtFdlnSnc394OKqMiWA-2RPC0uA_FNLw8mL8dWbGoqMXnUTWx-ELU5ODUNuSbYjBNKxNLZx_tFWXM3qQWzdAwR5MBOx8gw404tgGVeIt90eEoP4yC6c_-Sh8C3iNaCOsKfD3_3KHFZrof4PMsh_JeuT5easJOHvK_i6sV-EMXvpTnDHCArrT0qMN9iIKJlRNMSO04bWfUlBmp585nfDNhI0eWAVirBStYMGcwMrDSXMScWtvaPBX-BsggfFe9ItRYGyI8X4ZtCYDMHn_PWysPuYZkwXHK0n4p9uiSl4qANmekcYypc6LUfRgxngdppOKP_Tg
+07:10:10.980 [scheduling-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - token returned 
+07:10:10.981 [scheduling-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - FCUBSAccessTokenRequest(clientId=ecvclient, clientSecret=3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc=)
+07:10:10.981 [scheduling-1] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"clientId":"ecvclient","clientSecret":"3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc="}
+07:10:10.993 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - URL http://localhost:8200/eco/mockup/v1/authenticate
+07:10:10.993 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API response {"clientId":"ecvclient","token":"eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczNTM3MzQxMCwiaWF0IjoxNzM1MzY5ODEwLCJzY29wZSI6WyJDTElFTlQiXX0.UZo_KTg-ntuecHmqjqjtFdlnSnc394OKqMiWA-2RPC0uA_FNLw8mL8dWbGoqMXnUTWx-ELU5ODUNuSbYjBNKxNLZx_tFWXM3qQWzdAwR5MBOx8gw404tgGVeIt90eEoP4yC6c_-Sh8C3iNaCOsKfD3_3KHFZrof4PMsh_JeuT5easJOHvK_i6sV-EMXvpTnDHCArrT0qMN9iIKJlRNMSO04bWfUlBmp585nfDNhI0eWAVirBStYMGcwMrDSXMScWtvaPBX-BsggfFe9ItRYGyI8X4ZtCYDMHn_PWysPuYZkwXHK0n4p9uiSl4qANmekcYypc6LUfRgxngdppOKP_Tg","expiry":3600,"responseCode":"000","responseMessage":"SUCCESS"}
+07:10:10.993 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API status code 200
+07:10:10.993 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API headers [Vary: Origin, Vary: Access-Control-Request-Method, Vary: Access-Control-Request-Headers, Content-Type: application/json, Content-Length: 601, Cache-Control: no-cache, no-store, max-age=0, must-revalidate, Pragma: no-cache, Expires: 0, X-Content-Type-Options: nosniff, X-Frame-Options: DENY, X-XSS-Protection: 0, Referrer-Policy: no-referrer]
+07:10:10.993 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - Token Gotten eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczNTM3MzQxMCwiaWF0IjoxNzM1MzY5ODEwLCJzY29wZSI6WyJDTElFTlQiXX0.UZo_KTg-ntuecHmqjqjtFdlnSnc394OKqMiWA-2RPC0uA_FNLw8mL8dWbGoqMXnUTWx-ELU5ODUNuSbYjBNKxNLZx_tFWXM3qQWzdAwR5MBOx8gw404tgGVeIt90eEoP4yC6c_-Sh8C3iNaCOsKfD3_3KHFZrof4PMsh_JeuT5easJOHvK_i6sV-EMXvpTnDHCArrT0qMN9iIKJlRNMSO04bWfUlBmp585nfDNhI0eWAVirBStYMGcwMrDSXMScWtvaPBX-BsggfFe9ItRYGyI8X4ZtCYDMHn_PWysPuYZkwXHK0n4p9uiSl4qANmekcYypc6LUfRgxngdppOKP_Tg
+07:10:10.993 [scheduling-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - token returned 
+07:10:10.994 [scheduling-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - FCUBSAccessTokenRequest(clientId=ecvclient, clientSecret=3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc=)
+07:10:10.994 [scheduling-1] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"clientId":"ecvclient","clientSecret":"3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc="}
+07:10:11.000 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - URL http://localhost:8200/eco/mockup/v1/authenticate
+07:10:11.000 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API response {"clientId":"ecvclient","token":"eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczNTM3MzQxMCwiaWF0IjoxNzM1MzY5ODEwLCJzY29wZSI6WyJDTElFTlQiXX0.UZo_KTg-ntuecHmqjqjtFdlnSnc394OKqMiWA-2RPC0uA_FNLw8mL8dWbGoqMXnUTWx-ELU5ODUNuSbYjBNKxNLZx_tFWXM3qQWzdAwR5MBOx8gw404tgGVeIt90eEoP4yC6c_-Sh8C3iNaCOsKfD3_3KHFZrof4PMsh_JeuT5easJOHvK_i6sV-EMXvpTnDHCArrT0qMN9iIKJlRNMSO04bWfUlBmp585nfDNhI0eWAVirBStYMGcwMrDSXMScWtvaPBX-BsggfFe9ItRYGyI8X4ZtCYDMHn_PWysPuYZkwXHK0n4p9uiSl4qANmekcYypc6LUfRgxngdppOKP_Tg","expiry":3600,"responseCode":"000","responseMessage":"SUCCESS"}
+07:10:11.000 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API status code 200
+07:10:11.001 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API headers [Vary: Origin, Vary: Access-Control-Request-Method, Vary: Access-Control-Request-Headers, Content-Type: application/json, Content-Length: 601, Cache-Control: no-cache, no-store, max-age=0, must-revalidate, Pragma: no-cache, Expires: 0, X-Content-Type-Options: nosniff, X-Frame-Options: DENY, X-XSS-Protection: 0, Referrer-Policy: no-referrer]
+07:10:11.001 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - Token Gotten eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczNTM3MzQxMCwiaWF0IjoxNzM1MzY5ODEwLCJzY29wZSI6WyJDTElFTlQiXX0.UZo_KTg-ntuecHmqjqjtFdlnSnc394OKqMiWA-2RPC0uA_FNLw8mL8dWbGoqMXnUTWx-ELU5ODUNuSbYjBNKxNLZx_tFWXM3qQWzdAwR5MBOx8gw404tgGVeIt90eEoP4yC6c_-Sh8C3iNaCOsKfD3_3KHFZrof4PMsh_JeuT5easJOHvK_i6sV-EMXvpTnDHCArrT0qMN9iIKJlRNMSO04bWfUlBmp585nfDNhI0eWAVirBStYMGcwMrDSXMScWtvaPBX-BsggfFe9ItRYGyI8X4ZtCYDMHn_PWysPuYZkwXHK0n4p9uiSl4qANmekcYypc6LUfRgxngdppOKP_Tg
+07:10:11.001 [scheduling-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - token returned 
+07:10:11.001 [scheduling-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - FCUBSAccessTokenRequest(clientId=ecvclient, clientSecret=3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc=)
+07:10:11.001 [scheduling-1] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"clientId":"ecvclient","clientSecret":"3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc="}
+07:10:11.008 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - URL http://localhost:8200/eco/mockup/v1/authenticate
+07:10:11.009 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API response {"clientId":"ecvclient","token":"eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczNTM3MzQxMSwiaWF0IjoxNzM1MzY5ODExLCJzY29wZSI6WyJDTElFTlQiXX0.vuzo37F83LQ0-RgwwDHCr2zoIx7qsFuYWuWyzpCBaDYsjne5DO1QUX523ygAZHh__bf24bC5Q1IICy-jes5V7R49-b0xhirn32toT1Ulyy0UiynEUmDFMznzFnhCPwW2KQrehubxsaspmrZAr6qOjsXeI7V8cbWcDNEkiMpz83PwJrkeI-rDdkvP6PwoXWnkMou_QgDHWkv-qiQpSL3-wMC2xmiIwPgwnB1562SGzs6fJ0XfTabk4mHLP16gYMozQHD8C3osEL87z27cwsnYAMZlopnp7YamnTkF4EExPTzyk9-ECVjlYqYBq9snT3ATVjEHOs5zn6GbYkHhQgSveA","expiry":3600,"responseCode":"000","responseMessage":"SUCCESS"}
+07:10:11.009 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API status code 200
+07:10:11.009 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API headers [Vary: Origin, Vary: Access-Control-Request-Method, Vary: Access-Control-Request-Headers, Content-Type: application/json, Content-Length: 601, Cache-Control: no-cache, no-store, max-age=0, must-revalidate, Pragma: no-cache, Expires: 0, X-Content-Type-Options: nosniff, X-Frame-Options: DENY, X-XSS-Protection: 0, Referrer-Policy: no-referrer]
+07:10:11.009 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - Token Gotten eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczNTM3MzQxMSwiaWF0IjoxNzM1MzY5ODExLCJzY29wZSI6WyJDTElFTlQiXX0.vuzo37F83LQ0-RgwwDHCr2zoIx7qsFuYWuWyzpCBaDYsjne5DO1QUX523ygAZHh__bf24bC5Q1IICy-jes5V7R49-b0xhirn32toT1Ulyy0UiynEUmDFMznzFnhCPwW2KQrehubxsaspmrZAr6qOjsXeI7V8cbWcDNEkiMpz83PwJrkeI-rDdkvP6PwoXWnkMou_QgDHWkv-qiQpSL3-wMC2xmiIwPgwnB1562SGzs6fJ0XfTabk4mHLP16gYMozQHD8C3osEL87z27cwsnYAMZlopnp7YamnTkF4EExPTzyk9-ECVjlYqYBq9snT3ATVjEHOs5zn6GbYkHhQgSveA
+07:10:11.009 [scheduling-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - token returned 
+07:10:11.089 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext - Apache Camel 4.7.0 (ecv-payee-service) is shutting down (timeout:45s)
+07:10:11.099 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext - Routes stopped (total:4)
+07:10:11.099 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext -     Stopped route4 (direct://balance_inquiry)
+07:10:11.099 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext -     Stopped route3 (direct://transfer)
+07:10:11.099 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext -     Stopped route2 (direct://retrieve_info)
+07:10:11.099 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext -     Stopped route1 (reactive-streams://retrieve_info)
+07:10:11.102 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext - Apache Camel 4.7.0 (ecv-payee-service) shutdown in 12ms (uptime:49s)
+07:10:37.036 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+07:10:37.066 [restartedMain] INFO  c.e.i.f.c.i.payee.EcvPayeeService - Starting EcvPayeeService using Java 21.0.5 with PID 32133 (/Users/sundayamosun/Documents/Dev/Ecobank/FWA/ECV/instant_payment/sources/ecv-interoperability-services/ecv-payee-service/target/classes started by sundayamosun in /Users/sundayamosun/Documents/Dev/Ecobank/FWA/ECV/instant_payment/sources/ecv-interoperability-services)
+07:10:37.067 [restartedMain] INFO  c.e.i.f.c.i.payee.EcvPayeeService - The following 1 profile is active: "dev"
+07:10:37.097 [restartedMain] INFO  o.s.b.d.restart.ChangeableUrls - The Class-Path manifest attribute in /Users/sundayamosun/.m2/repository/com/sun/xml/bind/jaxb-core/4.0.5/jaxb-core-4.0.5.jar referenced one or more files that do not exist: file:/Users/sundayamosun/.m2/repository/com/sun/xml/bind/jaxb-core/4.0.5/jakarta.activation-api.jar,file:/Users/sundayamosun/.m2/repository/com/sun/xml/bind/jaxb-core/4.0.5/jakarta.xml.bind-api.jar
+07:10:37.098 [restartedMain] INFO  o.s.b.d.restart.ChangeableUrls - The Class-Path manifest attribute in /Users/sundayamosun/.m2/repository/com/sun/xml/bind/jaxb-impl/4.0.5/jaxb-impl-4.0.5.jar referenced one or more files that do not exist: file:/Users/sundayamosun/.m2/repository/com/sun/xml/bind/jaxb-impl/4.0.5/jaxb-core.jar,file:/Users/sundayamosun/.m2/repository/com/sun/xml/bind/jaxb-impl/4.0.5/angus-activation.jar
+07:10:37.098 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+07:10:37.098 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+07:10:37.993 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+07:10:37.995 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data R2DBC repositories in DEFAULT mode.
+07:10:38.082 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 85 ms. Found 4 R2DBC repository interfaces.
+07:10:38.093 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+07:10:38.093 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+07:10:38.103 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.ecobank.integration.fwa.cv.interoperability.payee.repository.APIUserRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+07:10:38.103 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.ecobank.integration.fwa.cv.interoperability.payee.repository.AccountRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+07:10:38.103 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.ecobank.integration.fwa.cv.interoperability.payee.repository.CustomerRespository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+07:10:38.103 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.ecobank.integration.fwa.cv.interoperability.payee.repository.TransactionRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+07:10:38.103 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 4 ms. Found 0 Redis repository interfaces.
+07:10:38.531 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8083 (http)
+07:10:38.539 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8083"]
+07:10:38.541 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+07:10:38.542 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.31]
+07:10:38.571 [restartedMain] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+07:10:38.571 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1473 ms
+07:10:38.970 [restartedMain] INFO  c.e.i.f.c.i.payee.helpers.JWTUtility - New KeyPair
+07:10:38.970 [restartedMain] INFO  o.s.b.f.a.AutowiredAnnotationBeanPostProcessor - Autowired annotation is not supported on static fields: static com.ecobank.integration.fwa.cv.interoperability.payee.helpers.JWTUtility com.ecobank.integration.fwa.cv.interoperability.payee.services.AuthenticateService.jwtUtility
+07:10:39.106 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+07:10:39.282 [restartedMain] ERROR i.n.r.d.DnsServerAddressStreamProviders - Unable to load io.netty.resolver.dns.macos.MacOSDnsServerAddressStreamProvider, fallback to system defaults. This may result in incorrect DNS resolutions on MacOS. Check whether you have a dependency on 'io.netty:netty-resolver-dns-native-macos'. Use DEBUG level to see the full stack: java.lang.UnsatisfiedLinkError: failed to load the required native library
+07:10:39.531 [restartedMain] INFO  c.e.i.f.c.i.payee.helpers.JWTUtility - New KeyPair
+07:10:39.558 [restartedMain] INFO  c.e.i.f.c.i.p.c.DBConfiguration - ============== Initializing database ================
+07:10:39.558 [restartedMain] INFO  c.e.i.f.c.i.p.c.DBConfiguration - user: root
+07:10:40.679 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8083"]
+07:10:40.685 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8083 (http) with context path '/'
+07:10:40.741 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8082 (http)
+07:10:40.742 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8082"]
+07:10:40.742 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+07:10:40.742 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.31]
+07:10:40.752 [restartedMain] INFO  o.a.c.c.C.[Tomcat-1].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+07:10:40.752 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 65 ms
+07:10:40.762 [restartedMain] INFO  o.s.b.a.e.web.EndpointLinksResolver - Exposing 16 endpoints beneath base path '/actuator'
+07:10:40.787 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8082"]
+07:10:40.789 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8082 (http) with context path '/'
+07:10:40.868 [scheduling-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - FCUBSAccessTokenRequest(clientId=ecvclient, clientSecret=3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc=)
+07:10:40.870 [scheduling-1] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"clientId":"ecvclient","clientSecret":"3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc="}
+07:10:47.115 [restartedMain] INFO  o.a.c.i.engine.AbstractCamelContext - Apache Camel 4.7.0 (ecv-payee-service) is starting
+07:10:47.127 [restartedMain] INFO  o.a.c.i.engine.AbstractCamelContext - Routes startup (total:4)
+07:10:47.128 [restartedMain] INFO  o.a.c.i.engine.AbstractCamelContext -     Started route1 (reactive-streams://retrieve_info)
+07:10:47.128 [restartedMain] INFO  o.a.c.i.engine.AbstractCamelContext -     Started route2 (direct://retrieve_info)
+07:10:47.128 [restartedMain] INFO  o.a.c.i.engine.AbstractCamelContext -     Started route3 (direct://transfer)
+07:10:47.128 [restartedMain] INFO  o.a.c.i.engine.AbstractCamelContext -     Started route4 (direct://balance_inquiry)
+07:10:47.128 [restartedMain] INFO  o.a.c.i.engine.AbstractCamelContext - Apache Camel 4.7.0 (ecv-payee-service) started in 9ms (build:0ms init:0ms start:9ms)
+07:10:47.133 [restartedMain] INFO  c.e.i.f.c.i.payee.EcvPayeeService - Started EcvPayeeService in 10.617 seconds (process running for 11.171)
+07:10:47.235 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - URL http://localhost:8200/eco/mockup/v1/authenticate
+07:10:47.235 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API response {"clientId":"ecvclient","token":"eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczNTM3MzQ0NywiaWF0IjoxNzM1MzY5ODQ3LCJzY29wZSI6WyJDTElFTlQiXX0.TqNYubD-8hzyTb-W1RgFcvXnurq80z6X7FZAYA0vbtK9SqWsbANkrZjiDkg-TgedWocTP3hMNpSNi4VfT8SUYW6MDon41nOZhfQqx8JcSbEVxHS0N2mM6JUCJZ3jtJSWXXFxVAZYZXPukhsPgqWlt2dcEZqgj3ns6gJDr-0tHIUkGSHczVPKauqzmqqU8QrfnPa2vrS1jKh3KqK50uQeMycN8Jo_NghYm3jy-n1dt17pOgErkq9aqQxhTm4vIaFMpFMaxhIPZ_g6ed_jz29qagIQ9ayUp3EWFYuJA5p6ZfA1mNEI-lY18MuGce6X-97-lPtbCyHVRrk30EBQWgFQBw","expiry":3600,"responseCode":"000","responseMessage":"SUCCESS"}
+07:10:47.236 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API status code 200
+07:10:47.236 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API headers [Vary: Origin, Vary: Access-Control-Request-Method, Vary: Access-Control-Request-Headers, Content-Type: application/json, Content-Length: 601, Cache-Control: no-cache, no-store, max-age=0, must-revalidate, Pragma: no-cache, Expires: 0, X-Content-Type-Options: nosniff, X-Frame-Options: DENY, X-XSS-Protection: 0, Referrer-Policy: no-referrer]
+07:10:47.274 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - Token Gotten eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczNTM3MzQ0NywiaWF0IjoxNzM1MzY5ODQ3LCJzY29wZSI6WyJDTElFTlQiXX0.TqNYubD-8hzyTb-W1RgFcvXnurq80z6X7FZAYA0vbtK9SqWsbANkrZjiDkg-TgedWocTP3hMNpSNi4VfT8SUYW6MDon41nOZhfQqx8JcSbEVxHS0N2mM6JUCJZ3jtJSWXXFxVAZYZXPukhsPgqWlt2dcEZqgj3ns6gJDr-0tHIUkGSHczVPKauqzmqqU8QrfnPa2vrS1jKh3KqK50uQeMycN8Jo_NghYm3jy-n1dt17pOgErkq9aqQxhTm4vIaFMpFMaxhIPZ_g6ed_jz29qagIQ9ayUp3EWFYuJA5p6ZfA1mNEI-lY18MuGce6X-97-lPtbCyHVRrk30EBQWgFQBw
+07:10:47.275 [scheduling-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - token returned eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczNTM3MzQ0NywiaWF0IjoxNzM1MzY5ODQ3LCJzY29wZSI6WyJDTElFTlQiXX0.TqNYubD-8hzyTb-W1RgFcvXnurq80z6X7FZAYA0vbtK9SqWsbANkrZjiDkg-TgedWocTP3hMNpSNi4VfT8SUYW6MDon41nOZhfQqx8JcSbEVxHS0N2mM6JUCJZ3jtJSWXXFxVAZYZXPukhsPgqWlt2dcEZqgj3ns6gJDr-0tHIUkGSHczVPKauqzmqqU8QrfnPa2vrS1jKh3KqK50uQeMycN8Jo_NghYm3jy-n1dt17pOgErkq9aqQxhTm4vIaFMpFMaxhIPZ_g6ed_jz29qagIQ9ayUp3EWFYuJA5p6ZfA1mNEI-lY18MuGce6X-97-lPtbCyHVRrk30EBQWgFQBw
+07:10:54.544 [scheduling-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - FCUBSAccessTokenRequest(clientId=ecvclient, clientSecret=3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc=)
+07:10:54.545 [scheduling-1] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"clientId":"ecvclient","clientSecret":"3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc="}
+07:11:01.108 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - URL http://localhost:8200/eco/mockup/v1/authenticate
+07:11:01.108 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API response {"clientId":"ecvclient","token":"eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczNTM3MzQ2MSwiaWF0IjoxNzM1MzY5ODYxLCJzY29wZSI6WyJDTElFTlQiXX0.gCdXGIJD-RusL5oC-owEZecpTMc7zHUonkbmsEyb2VfLvycb9OQPRC44Hqu7d4lYqJAyEqp52wUBGh0Fk-M6QB-SpnBxkeeajHan4214FirlFSF97jdNZU2GO5JlhooXyM0Mj6m9k-6QLh1Zf8RiT5MeWvlBiDZdvW2049t9TYgcmHxw3G_iWMMmg6hJsHb3dPew1LBXoof50PK0LYCwDTyOUv6RdZ-fb4Ew500aAq4AlhdH5ocwuhUIOCeh4RU-sNU67RKHK1_HYaBdsWqM7vLXEIwadvqVCMgoIKnEIM6fcOApxGr4z3HKfvGJdhnrX4IdRby3Hsbo2R2AnVNTgQ","expiry":3600,"responseCode":"000","responseMessage":"SUCCESS"}
+07:11:01.108 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API status code 200
+07:11:01.108 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API headers [Vary: Origin, Vary: Access-Control-Request-Method, Vary: Access-Control-Request-Headers, Content-Type: application/json, Content-Length: 601, Cache-Control: no-cache, no-store, max-age=0, must-revalidate, Pragma: no-cache, Expires: 0, X-Content-Type-Options: nosniff, X-Frame-Options: DENY, X-XSS-Protection: 0, Referrer-Policy: no-referrer]
+07:11:01.109 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - Token Gotten eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczNTM3MzQ2MSwiaWF0IjoxNzM1MzY5ODYxLCJzY29wZSI6WyJDTElFTlQiXX0.gCdXGIJD-RusL5oC-owEZecpTMc7zHUonkbmsEyb2VfLvycb9OQPRC44Hqu7d4lYqJAyEqp52wUBGh0Fk-M6QB-SpnBxkeeajHan4214FirlFSF97jdNZU2GO5JlhooXyM0Mj6m9k-6QLh1Zf8RiT5MeWvlBiDZdvW2049t9TYgcmHxw3G_iWMMmg6hJsHb3dPew1LBXoof50PK0LYCwDTyOUv6RdZ-fb4Ew500aAq4AlhdH5ocwuhUIOCeh4RU-sNU67RKHK1_HYaBdsWqM7vLXEIwadvqVCMgoIKnEIM6fcOApxGr4z3HKfvGJdhnrX4IdRby3Hsbo2R2AnVNTgQ
+07:11:01.110 [scheduling-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - token returned eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczNTM3MzQ2MSwiaWF0IjoxNzM1MzY5ODYxLCJzY29wZSI6WyJDTElFTlQiXX0.gCdXGIJD-RusL5oC-owEZecpTMc7zHUonkbmsEyb2VfLvycb9OQPRC44Hqu7d4lYqJAyEqp52wUBGh0Fk-M6QB-SpnBxkeeajHan4214FirlFSF97jdNZU2GO5JlhooXyM0Mj6m9k-6QLh1Zf8RiT5MeWvlBiDZdvW2049t9TYgcmHxw3G_iWMMmg6hJsHb3dPew1LBXoof50PK0LYCwDTyOUv6RdZ-fb4Ew500aAq4AlhdH5ocwuhUIOCeh4RU-sNU67RKHK1_HYaBdsWqM7vLXEIwadvqVCMgoIKnEIM6fcOApxGr4z3HKfvGJdhnrX4IdRby3Hsbo2R2AnVNTgQ
+07:11:01.110 [scheduling-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - FCUBSAccessTokenRequest(clientId=ecvclient, clientSecret=3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc=)
+07:11:01.110 [scheduling-1] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"clientId":"ecvclient","clientSecret":"3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc="}
+07:11:01.118 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - URL http://localhost:8200/eco/mockup/v1/authenticate
+07:11:01.118 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API response {"clientId":"ecvclient","token":"eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczNTM3MzQ2MSwiaWF0IjoxNzM1MzY5ODYxLCJzY29wZSI6WyJDTElFTlQiXX0.gCdXGIJD-RusL5oC-owEZecpTMc7zHUonkbmsEyb2VfLvycb9OQPRC44Hqu7d4lYqJAyEqp52wUBGh0Fk-M6QB-SpnBxkeeajHan4214FirlFSF97jdNZU2GO5JlhooXyM0Mj6m9k-6QLh1Zf8RiT5MeWvlBiDZdvW2049t9TYgcmHxw3G_iWMMmg6hJsHb3dPew1LBXoof50PK0LYCwDTyOUv6RdZ-fb4Ew500aAq4AlhdH5ocwuhUIOCeh4RU-sNU67RKHK1_HYaBdsWqM7vLXEIwadvqVCMgoIKnEIM6fcOApxGr4z3HKfvGJdhnrX4IdRby3Hsbo2R2AnVNTgQ","expiry":3600,"responseCode":"000","responseMessage":"SUCCESS"}
+07:11:01.118 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API status code 200
+07:11:01.118 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API headers [Vary: Origin, Vary: Access-Control-Request-Method, Vary: Access-Control-Request-Headers, Content-Type: application/json, Content-Length: 601, Cache-Control: no-cache, no-store, max-age=0, must-revalidate, Pragma: no-cache, Expires: 0, X-Content-Type-Options: nosniff, X-Frame-Options: DENY, X-XSS-Protection: 0, Referrer-Policy: no-referrer]
+07:11:01.119 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - Token Gotten eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczNTM3MzQ2MSwiaWF0IjoxNzM1MzY5ODYxLCJzY29wZSI6WyJDTElFTlQiXX0.gCdXGIJD-RusL5oC-owEZecpTMc7zHUonkbmsEyb2VfLvycb9OQPRC44Hqu7d4lYqJAyEqp52wUBGh0Fk-M6QB-SpnBxkeeajHan4214FirlFSF97jdNZU2GO5JlhooXyM0Mj6m9k-6QLh1Zf8RiT5MeWvlBiDZdvW2049t9TYgcmHxw3G_iWMMmg6hJsHb3dPew1LBXoof50PK0LYCwDTyOUv6RdZ-fb4Ew500aAq4AlhdH5ocwuhUIOCeh4RU-sNU67RKHK1_HYaBdsWqM7vLXEIwadvqVCMgoIKnEIM6fcOApxGr4z3HKfvGJdhnrX4IdRby3Hsbo2R2AnVNTgQ
+07:11:01.119 [scheduling-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - token returned eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczNTM3MzQ2MSwiaWF0IjoxNzM1MzY5ODYxLCJzY29wZSI6WyJDTElFTlQiXX0.gCdXGIJD-RusL5oC-owEZecpTMc7zHUonkbmsEyb2VfLvycb9OQPRC44Hqu7d4lYqJAyEqp52wUBGh0Fk-M6QB-SpnBxkeeajHan4214FirlFSF97jdNZU2GO5JlhooXyM0Mj6m9k-6QLh1Zf8RiT5MeWvlBiDZdvW2049t9TYgcmHxw3G_iWMMmg6hJsHb3dPew1LBXoof50PK0LYCwDTyOUv6RdZ-fb4Ew500aAq4AlhdH5ocwuhUIOCeh4RU-sNU67RKHK1_HYaBdsWqM7vLXEIwadvqVCMgoIKnEIM6fcOApxGr4z3HKfvGJdhnrX4IdRby3Hsbo2R2AnVNTgQ
+07:11:01.119 [scheduling-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - FCUBSAccessTokenRequest(clientId=ecvclient, clientSecret=3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc=)
+07:11:01.119 [scheduling-1] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"clientId":"ecvclient","clientSecret":"3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc="}
+07:11:01.126 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - URL http://localhost:8200/eco/mockup/v1/authenticate
+07:11:01.126 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API response {"clientId":"ecvclient","token":"eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczNTM3MzQ2MSwiaWF0IjoxNzM1MzY5ODYxLCJzY29wZSI6WyJDTElFTlQiXX0.gCdXGIJD-RusL5oC-owEZecpTMc7zHUonkbmsEyb2VfLvycb9OQPRC44Hqu7d4lYqJAyEqp52wUBGh0Fk-M6QB-SpnBxkeeajHan4214FirlFSF97jdNZU2GO5JlhooXyM0Mj6m9k-6QLh1Zf8RiT5MeWvlBiDZdvW2049t9TYgcmHxw3G_iWMMmg6hJsHb3dPew1LBXoof50PK0LYCwDTyOUv6RdZ-fb4Ew500aAq4AlhdH5ocwuhUIOCeh4RU-sNU67RKHK1_HYaBdsWqM7vLXEIwadvqVCMgoIKnEIM6fcOApxGr4z3HKfvGJdhnrX4IdRby3Hsbo2R2AnVNTgQ","expiry":3600,"responseCode":"000","responseMessage":"SUCCESS"}
+07:11:01.126 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API status code 200
+07:11:01.126 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API headers [Vary: Origin, Vary: Access-Control-Request-Method, Vary: Access-Control-Request-Headers, Content-Type: application/json, Content-Length: 601, Cache-Control: no-cache, no-store, max-age=0, must-revalidate, Pragma: no-cache, Expires: 0, X-Content-Type-Options: nosniff, X-Frame-Options: DENY, X-XSS-Protection: 0, Referrer-Policy: no-referrer]
+07:11:01.126 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - Token Gotten eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczNTM3MzQ2MSwiaWF0IjoxNzM1MzY5ODYxLCJzY29wZSI6WyJDTElFTlQiXX0.gCdXGIJD-RusL5oC-owEZecpTMc7zHUonkbmsEyb2VfLvycb9OQPRC44Hqu7d4lYqJAyEqp52wUBGh0Fk-M6QB-SpnBxkeeajHan4214FirlFSF97jdNZU2GO5JlhooXyM0Mj6m9k-6QLh1Zf8RiT5MeWvlBiDZdvW2049t9TYgcmHxw3G_iWMMmg6hJsHb3dPew1LBXoof50PK0LYCwDTyOUv6RdZ-fb4Ew500aAq4AlhdH5ocwuhUIOCeh4RU-sNU67RKHK1_HYaBdsWqM7vLXEIwadvqVCMgoIKnEIM6fcOApxGr4z3HKfvGJdhnrX4IdRby3Hsbo2R2AnVNTgQ
+07:11:01.126 [scheduling-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - token returned eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczNTM3MzQ2MSwiaWF0IjoxNzM1MzY5ODYxLCJzY29wZSI6WyJDTElFTlQiXX0.gCdXGIJD-RusL5oC-owEZecpTMc7zHUonkbmsEyb2VfLvycb9OQPRC44Hqu7d4lYqJAyEqp52wUBGh0Fk-M6QB-SpnBxkeeajHan4214FirlFSF97jdNZU2GO5JlhooXyM0Mj6m9k-6QLh1Zf8RiT5MeWvlBiDZdvW2049t9TYgcmHxw3G_iWMMmg6hJsHb3dPew1LBXoof50PK0LYCwDTyOUv6RdZ-fb4Ew500aAq4AlhdH5ocwuhUIOCeh4RU-sNU67RKHK1_HYaBdsWqM7vLXEIwadvqVCMgoIKnEIM6fcOApxGr4z3HKfvGJdhnrX4IdRby3Hsbo2R2AnVNTgQ
+07:11:01.127 [scheduling-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - FCUBSAccessTokenRequest(clientId=ecvclient, clientSecret=3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc=)
+07:11:01.127 [scheduling-1] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"clientId":"ecvclient","clientSecret":"3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc="}
+07:11:01.133 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - URL http://localhost:8200/eco/mockup/v1/authenticate
+07:11:01.133 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API response {"clientId":"ecvclient","token":"eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczNTM3MzQ2MSwiaWF0IjoxNzM1MzY5ODYxLCJzY29wZSI6WyJDTElFTlQiXX0.gCdXGIJD-RusL5oC-owEZecpTMc7zHUonkbmsEyb2VfLvycb9OQPRC44Hqu7d4lYqJAyEqp52wUBGh0Fk-M6QB-SpnBxkeeajHan4214FirlFSF97jdNZU2GO5JlhooXyM0Mj6m9k-6QLh1Zf8RiT5MeWvlBiDZdvW2049t9TYgcmHxw3G_iWMMmg6hJsHb3dPew1LBXoof50PK0LYCwDTyOUv6RdZ-fb4Ew500aAq4AlhdH5ocwuhUIOCeh4RU-sNU67RKHK1_HYaBdsWqM7vLXEIwadvqVCMgoIKnEIM6fcOApxGr4z3HKfvGJdhnrX4IdRby3Hsbo2R2AnVNTgQ","expiry":3600,"responseCode":"000","responseMessage":"SUCCESS"}
+07:11:01.133 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API status code 200
+07:11:01.133 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API headers [Vary: Origin, Vary: Access-Control-Request-Method, Vary: Access-Control-Request-Headers, Content-Type: application/json, Content-Length: 601, Cache-Control: no-cache, no-store, max-age=0, must-revalidate, Pragma: no-cache, Expires: 0, X-Content-Type-Options: nosniff, X-Frame-Options: DENY, X-XSS-Protection: 0, Referrer-Policy: no-referrer]
+07:11:01.133 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - Token Gotten eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczNTM3MzQ2MSwiaWF0IjoxNzM1MzY5ODYxLCJzY29wZSI6WyJDTElFTlQiXX0.gCdXGIJD-RusL5oC-owEZecpTMc7zHUonkbmsEyb2VfLvycb9OQPRC44Hqu7d4lYqJAyEqp52wUBGh0Fk-M6QB-SpnBxkeeajHan4214FirlFSF97jdNZU2GO5JlhooXyM0Mj6m9k-6QLh1Zf8RiT5MeWvlBiDZdvW2049t9TYgcmHxw3G_iWMMmg6hJsHb3dPew1LBXoof50PK0LYCwDTyOUv6RdZ-fb4Ew500aAq4AlhdH5ocwuhUIOCeh4RU-sNU67RKHK1_HYaBdsWqM7vLXEIwadvqVCMgoIKnEIM6fcOApxGr4z3HKfvGJdhnrX4IdRby3Hsbo2R2AnVNTgQ
+07:11:01.133 [scheduling-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - token returned eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczNTM3MzQ2MSwiaWF0IjoxNzM1MzY5ODYxLCJzY29wZSI6WyJDTElFTlQiXX0.gCdXGIJD-RusL5oC-owEZecpTMc7zHUonkbmsEyb2VfLvycb9OQPRC44Hqu7d4lYqJAyEqp52wUBGh0Fk-M6QB-SpnBxkeeajHan4214FirlFSF97jdNZU2GO5JlhooXyM0Mj6m9k-6QLh1Zf8RiT5MeWvlBiDZdvW2049t9TYgcmHxw3G_iWMMmg6hJsHb3dPew1LBXoof50PK0LYCwDTyOUv6RdZ-fb4Ew500aAq4AlhdH5ocwuhUIOCeh4RU-sNU67RKHK1_HYaBdsWqM7vLXEIwadvqVCMgoIKnEIM6fcOApxGr4z3HKfvGJdhnrX4IdRby3Hsbo2R2AnVNTgQ
+07:11:05.868 [scheduling-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - FCUBSAccessTokenRequest(clientId=ecvclient, clientSecret=3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc=)
+07:11:05.869 [scheduling-1] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"clientId":"ecvclient","clientSecret":"3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc="}
+07:11:05.884 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - URL http://localhost:8200/eco/mockup/v1/authenticate
+07:11:05.884 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API response {"clientId":"ecvclient","token":"eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczNTM3MzQ2NSwiaWF0IjoxNzM1MzY5ODY1LCJzY29wZSI6WyJDTElFTlQiXX0.IA33VfY-t7QgKpeO8bGTbdpFsTnZZyaw_D_kYIlwFcli6Lig664mnw3QPugjZZaR3JwKSQIuE8jxKPkuIFwH3XY_owZcqG_ZmNKsoGn7AF-ZA5aJbhMllWnblg30RB5ToEBwHtxvKAkwP-Vm_wnA0bi1jQR-VQIzRw2wYnpWqC1Z1PljEDj-mLnpRWf2ZXbSwM0hkC-g9O8B1XoiaGPEUn3ISGRbSa0L5Nc37NfdG41GR-DBIMErt1cIv6DfcV6-_baxm2oCfIHOX6oTmB9HVns5710iopX-d-nmhsCfAPQhIY2jwbxzNcupwnwke7eD3S2IRauKy1PsZ-WHmWdk5Q","expiry":3600,"responseCode":"000","responseMessage":"SUCCESS"}
+07:11:05.884 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API status code 200
+07:11:05.884 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API headers [Vary: Origin, Vary: Access-Control-Request-Method, Vary: Access-Control-Request-Headers, Content-Type: application/json, Content-Length: 601, Cache-Control: no-cache, no-store, max-age=0, must-revalidate, Pragma: no-cache, Expires: 0, X-Content-Type-Options: nosniff, X-Frame-Options: DENY, X-XSS-Protection: 0, Referrer-Policy: no-referrer]
+07:11:05.885 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - Token Gotten eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczNTM3MzQ2NSwiaWF0IjoxNzM1MzY5ODY1LCJzY29wZSI6WyJDTElFTlQiXX0.IA33VfY-t7QgKpeO8bGTbdpFsTnZZyaw_D_kYIlwFcli6Lig664mnw3QPugjZZaR3JwKSQIuE8jxKPkuIFwH3XY_owZcqG_ZmNKsoGn7AF-ZA5aJbhMllWnblg30RB5ToEBwHtxvKAkwP-Vm_wnA0bi1jQR-VQIzRw2wYnpWqC1Z1PljEDj-mLnpRWf2ZXbSwM0hkC-g9O8B1XoiaGPEUn3ISGRbSa0L5Nc37NfdG41GR-DBIMErt1cIv6DfcV6-_baxm2oCfIHOX6oTmB9HVns5710iopX-d-nmhsCfAPQhIY2jwbxzNcupwnwke7eD3S2IRauKy1PsZ-WHmWdk5Q
+07:11:05.885 [scheduling-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - token returned eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczNTM3MzQ2NSwiaWF0IjoxNzM1MzY5ODY1LCJzY29wZSI6WyJDTElFTlQiXX0.IA33VfY-t7QgKpeO8bGTbdpFsTnZZyaw_D_kYIlwFcli6Lig664mnw3QPugjZZaR3JwKSQIuE8jxKPkuIFwH3XY_owZcqG_ZmNKsoGn7AF-ZA5aJbhMllWnblg30RB5ToEBwHtxvKAkwP-Vm_wnA0bi1jQR-VQIzRw2wYnpWqC1Z1PljEDj-mLnpRWf2ZXbSwM0hkC-g9O8B1XoiaGPEUn3ISGRbSa0L5Nc37NfdG41GR-DBIMErt1cIv6DfcV6-_baxm2oCfIHOX6oTmB9HVns5710iopX-d-nmhsCfAPQhIY2jwbxzNcupwnwke7eD3S2IRauKy1PsZ-WHmWdk5Q
+07:11:10.868 [scheduling-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - FCUBSAccessTokenRequest(clientId=ecvclient, clientSecret=3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc=)
+07:11:10.870 [scheduling-1] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"clientId":"ecvclient","clientSecret":"3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc="}
+07:11:10.882 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - URL http://localhost:8200/eco/mockup/v1/authenticate
+07:11:10.883 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API response {"clientId":"ecvclient","token":"eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczNTM3MzQ3MCwiaWF0IjoxNzM1MzY5ODcwLCJzY29wZSI6WyJDTElFTlQiXX0.pQSKPOFDZvEu8m2Mt1rNdL2mmSbHjS8o_fp_SYkzH-_Ho61Ya1-nJe6lmUYNqfnCXkIXW4SeBt0GDwZ97NNpTeSuknrY8c1KCs5ummMBuQZjleYiX7TVaS05_buEF2OLSWqnOp6HmFuwx1ifi4c4_vJm1j9MEORj58uqHmfOTx5m0H6Vu6pzHgi7_hX8q8nOYD-FPsPpewPzcHEvxXdjgKa3KqzA74HpDoLAtA0rtYaeEyfJzJS9RGsDBJ9BH1M2sQuWzeLBrqedwy2eDy8MpxTw5nU_ZGd2LYd20YudoPhWcdfRNrPNKKJCUdhJYaYCWi6ImYheGNkuAvjHfwDWnw","expiry":3600,"responseCode":"000","responseMessage":"SUCCESS"}
+07:11:10.883 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API status code 200
+07:11:10.883 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API headers [Vary: Origin, Vary: Access-Control-Request-Method, Vary: Access-Control-Request-Headers, Content-Type: application/json, Content-Length: 601, Cache-Control: no-cache, no-store, max-age=0, must-revalidate, Pragma: no-cache, Expires: 0, X-Content-Type-Options: nosniff, X-Frame-Options: DENY, X-XSS-Protection: 0, Referrer-Policy: no-referrer]
+07:11:10.883 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - Token Gotten eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczNTM3MzQ3MCwiaWF0IjoxNzM1MzY5ODcwLCJzY29wZSI6WyJDTElFTlQiXX0.pQSKPOFDZvEu8m2Mt1rNdL2mmSbHjS8o_fp_SYkzH-_Ho61Ya1-nJe6lmUYNqfnCXkIXW4SeBt0GDwZ97NNpTeSuknrY8c1KCs5ummMBuQZjleYiX7TVaS05_buEF2OLSWqnOp6HmFuwx1ifi4c4_vJm1j9MEORj58uqHmfOTx5m0H6Vu6pzHgi7_hX8q8nOYD-FPsPpewPzcHEvxXdjgKa3KqzA74HpDoLAtA0rtYaeEyfJzJS9RGsDBJ9BH1M2sQuWzeLBrqedwy2eDy8MpxTw5nU_ZGd2LYd20YudoPhWcdfRNrPNKKJCUdhJYaYCWi6ImYheGNkuAvjHfwDWnw
+07:11:10.883 [scheduling-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - token returned eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczNTM3MzQ3MCwiaWF0IjoxNzM1MzY5ODcwLCJzY29wZSI6WyJDTElFTlQiXX0.pQSKPOFDZvEu8m2Mt1rNdL2mmSbHjS8o_fp_SYkzH-_Ho61Ya1-nJe6lmUYNqfnCXkIXW4SeBt0GDwZ97NNpTeSuknrY8c1KCs5ummMBuQZjleYiX7TVaS05_buEF2OLSWqnOp6HmFuwx1ifi4c4_vJm1j9MEORj58uqHmfOTx5m0H6Vu6pzHgi7_hX8q8nOYD-FPsPpewPzcHEvxXdjgKa3KqzA74HpDoLAtA0rtYaeEyfJzJS9RGsDBJ9BH1M2sQuWzeLBrqedwy2eDy8MpxTw5nU_ZGd2LYd20YudoPhWcdfRNrPNKKJCUdhJYaYCWi6ImYheGNkuAvjHfwDWnw
+07:11:15.871 [scheduling-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - FCUBSAccessTokenRequest(clientId=ecvclient, clientSecret=3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc=)
+07:11:15.873 [scheduling-1] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"clientId":"ecvclient","clientSecret":"3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc="}
+07:11:15.899 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - URL http://localhost:8200/eco/mockup/v1/authenticate
+07:11:15.899 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API response {"clientId":"ecvclient","token":"eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczNTM3MzQ3NSwiaWF0IjoxNzM1MzY5ODc1LCJzY29wZSI6WyJDTElFTlQiXX0.V_EaesAe5ITdbQHCzOhkg28z-_bvLphxtoXcB4xLLqEXzaTS-qNIe8ljY6ReZj0ho4cxIQx3Dzv6Xn-MOtOvnRrAqwDKp4XqYEJXjpYN7lz1WnPmLAISVq6NuAVKluBMOZjHjlRuLvjsmPSCGV6S1_CNeD0EN7RIFQyeoNPzwu2TxHDh8lpLuXgcCHZ-vbTFPsBSeiVuhesjWtNwko_DwYFF3oIufcO6ez7uvm-kUn6pn0RKzqCEl3sQVBMsV6mjXCYX80lmCO5yZbuwhWpx-mjXXhC0HqnlBkbqjny_jq-_fJWXmZARV65xHcrvzbT7_5lTyhP7M8r3oQ2uPhq88A","expiry":3600,"responseCode":"000","responseMessage":"SUCCESS"}
+07:11:15.899 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API status code 200
+07:11:15.899 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API headers [Vary: Origin, Vary: Access-Control-Request-Method, Vary: Access-Control-Request-Headers, Content-Type: application/json, Content-Length: 601, Cache-Control: no-cache, no-store, max-age=0, must-revalidate, Pragma: no-cache, Expires: 0, X-Content-Type-Options: nosniff, X-Frame-Options: DENY, X-XSS-Protection: 0, Referrer-Policy: no-referrer]
+07:11:15.900 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - Token Gotten eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczNTM3MzQ3NSwiaWF0IjoxNzM1MzY5ODc1LCJzY29wZSI6WyJDTElFTlQiXX0.V_EaesAe5ITdbQHCzOhkg28z-_bvLphxtoXcB4xLLqEXzaTS-qNIe8ljY6ReZj0ho4cxIQx3Dzv6Xn-MOtOvnRrAqwDKp4XqYEJXjpYN7lz1WnPmLAISVq6NuAVKluBMOZjHjlRuLvjsmPSCGV6S1_CNeD0EN7RIFQyeoNPzwu2TxHDh8lpLuXgcCHZ-vbTFPsBSeiVuhesjWtNwko_DwYFF3oIufcO6ez7uvm-kUn6pn0RKzqCEl3sQVBMsV6mjXCYX80lmCO5yZbuwhWpx-mjXXhC0HqnlBkbqjny_jq-_fJWXmZARV65xHcrvzbT7_5lTyhP7M8r3oQ2uPhq88A
+07:11:15.900 [scheduling-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - token returned eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczNTM3MzQ3NSwiaWF0IjoxNzM1MzY5ODc1LCJzY29wZSI6WyJDTElFTlQiXX0.V_EaesAe5ITdbQHCzOhkg28z-_bvLphxtoXcB4xLLqEXzaTS-qNIe8ljY6ReZj0ho4cxIQx3Dzv6Xn-MOtOvnRrAqwDKp4XqYEJXjpYN7lz1WnPmLAISVq6NuAVKluBMOZjHjlRuLvjsmPSCGV6S1_CNeD0EN7RIFQyeoNPzwu2TxHDh8lpLuXgcCHZ-vbTFPsBSeiVuhesjWtNwko_DwYFF3oIufcO6ez7uvm-kUn6pn0RKzqCEl3sQVBMsV6mjXCYX80lmCO5yZbuwhWpx-mjXXhC0HqnlBkbqjny_jq-_fJWXmZARV65xHcrvzbT7_5lTyhP7M8r3oQ2uPhq88A
+07:11:20.869 [scheduling-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - FCUBSAccessTokenRequest(clientId=ecvclient, clientSecret=3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc=)
+07:11:20.870 [scheduling-1] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"clientId":"ecvclient","clientSecret":"3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc="}
+07:11:20.889 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - URL http://localhost:8200/eco/mockup/v1/authenticate
+07:11:20.889 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API response {"clientId":"ecvclient","token":"eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczNTM3MzQ4MCwiaWF0IjoxNzM1MzY5ODgwLCJzY29wZSI6WyJDTElFTlQiXX0.mXbBdw1wIlAhVYi8xAy7O2l_P6VANjMnbx722X26WR3_aM2cBflYq77PiZWjgwXre1CAGsVSozXHK1a0EjqhNRYA3QsXunzaH-hJVl_mo-WwcHYW5BmRybXPlcdIWQp75g9UyvsWdKlZeCBHjejUt7OotB9LtFRke330BNhPybu5D1atfHDTo02VraTr6oSqxcNSQnfVtW_IQtPyuXBYglprtk4J3TfDdlILHEDyrdxqMQqZhKooESCmdEhBQ87WT1p9hw2pvpB-1eR_jmT6c6i4kcSk0-GIfz7sM_oEjR2CxPtrAnj8_2F_q6G1SMdDL0hSS0qOJmbfahlYwnf4rw","expiry":3600,"responseCode":"000","responseMessage":"SUCCESS"}
+07:11:20.890 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API status code 200
+07:11:20.890 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API headers [Vary: Origin, Vary: Access-Control-Request-Method, Vary: Access-Control-Request-Headers, Content-Type: application/json, Content-Length: 601, Cache-Control: no-cache, no-store, max-age=0, must-revalidate, Pragma: no-cache, Expires: 0, X-Content-Type-Options: nosniff, X-Frame-Options: DENY, X-XSS-Protection: 0, Referrer-Policy: no-referrer]
+07:11:20.890 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - Token Gotten eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczNTM3MzQ4MCwiaWF0IjoxNzM1MzY5ODgwLCJzY29wZSI6WyJDTElFTlQiXX0.mXbBdw1wIlAhVYi8xAy7O2l_P6VANjMnbx722X26WR3_aM2cBflYq77PiZWjgwXre1CAGsVSozXHK1a0EjqhNRYA3QsXunzaH-hJVl_mo-WwcHYW5BmRybXPlcdIWQp75g9UyvsWdKlZeCBHjejUt7OotB9LtFRke330BNhPybu5D1atfHDTo02VraTr6oSqxcNSQnfVtW_IQtPyuXBYglprtk4J3TfDdlILHEDyrdxqMQqZhKooESCmdEhBQ87WT1p9hw2pvpB-1eR_jmT6c6i4kcSk0-GIfz7sM_oEjR2CxPtrAnj8_2F_q6G1SMdDL0hSS0qOJmbfahlYwnf4rw
+07:11:20.890 [scheduling-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - token returned eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczNTM3MzQ4MCwiaWF0IjoxNzM1MzY5ODgwLCJzY29wZSI6WyJDTElFTlQiXX0.mXbBdw1wIlAhVYi8xAy7O2l_P6VANjMnbx722X26WR3_aM2cBflYq77PiZWjgwXre1CAGsVSozXHK1a0EjqhNRYA3QsXunzaH-hJVl_mo-WwcHYW5BmRybXPlcdIWQp75g9UyvsWdKlZeCBHjejUt7OotB9LtFRke330BNhPybu5D1atfHDTo02VraTr6oSqxcNSQnfVtW_IQtPyuXBYglprtk4J3TfDdlILHEDyrdxqMQqZhKooESCmdEhBQ87WT1p9hw2pvpB-1eR_jmT6c6i4kcSk0-GIfz7sM_oEjR2CxPtrAnj8_2F_q6G1SMdDL0hSS0qOJmbfahlYwnf4rw
+07:11:23.496 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext - Apache Camel 4.7.0 (ecv-payee-service) is shutting down (timeout:45s)
+07:11:23.506 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext - Routes stopped (total:4)
+07:11:23.506 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext -     Stopped route4 (direct://balance_inquiry)
+07:11:23.506 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext -     Stopped route3 (direct://transfer)
+07:11:23.506 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext -     Stopped route2 (direct://retrieve_info)
+07:11:23.506 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext -     Stopped route1 (reactive-streams://retrieve_info)
+07:11:23.508 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext - Apache Camel 4.7.0 (ecv-payee-service) shutdown in 12ms (uptime:36s)
+07:11:35.265 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+07:11:35.290 [restartedMain] INFO  c.e.i.f.c.i.payee.EcvPayeeService - Starting EcvPayeeService using Java 21.0.5 with PID 32394 (/Users/sundayamosun/Documents/Dev/Ecobank/FWA/ECV/instant_payment/sources/ecv-interoperability-services/ecv-payee-service/target/classes started by sundayamosun in /Users/sundayamosun/Documents/Dev/Ecobank/FWA/ECV/instant_payment/sources/ecv-interoperability-services)
+07:11:35.291 [restartedMain] INFO  c.e.i.f.c.i.payee.EcvPayeeService - The following 1 profile is active: "dev"
+07:11:35.323 [restartedMain] INFO  o.s.b.d.restart.ChangeableUrls - The Class-Path manifest attribute in /Users/sundayamosun/.m2/repository/com/sun/xml/bind/jaxb-core/4.0.5/jaxb-core-4.0.5.jar referenced one or more files that do not exist: file:/Users/sundayamosun/.m2/repository/com/sun/xml/bind/jaxb-core/4.0.5/jakarta.activation-api.jar,file:/Users/sundayamosun/.m2/repository/com/sun/xml/bind/jaxb-core/4.0.5/jakarta.xml.bind-api.jar
+07:11:35.323 [restartedMain] INFO  o.s.b.d.restart.ChangeableUrls - The Class-Path manifest attribute in /Users/sundayamosun/.m2/repository/com/sun/xml/bind/jaxb-impl/4.0.5/jaxb-impl-4.0.5.jar referenced one or more files that do not exist: file:/Users/sundayamosun/.m2/repository/com/sun/xml/bind/jaxb-impl/4.0.5/jaxb-core.jar,file:/Users/sundayamosun/.m2/repository/com/sun/xml/bind/jaxb-impl/4.0.5/angus-activation.jar
+07:11:35.323 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+07:11:35.323 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+07:11:36.248 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+07:11:36.250 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data R2DBC repositories in DEFAULT mode.
+07:11:36.337 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 85 ms. Found 4 R2DBC repository interfaces.
+07:11:36.347 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+07:11:36.347 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+07:11:36.356 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.ecobank.integration.fwa.cv.interoperability.payee.repository.APIUserRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+07:11:36.356 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.ecobank.integration.fwa.cv.interoperability.payee.repository.AccountRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+07:11:36.356 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.ecobank.integration.fwa.cv.interoperability.payee.repository.CustomerRespository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+07:11:36.356 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.ecobank.integration.fwa.cv.interoperability.payee.repository.TransactionRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+07:11:36.357 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 4 ms. Found 0 Redis repository interfaces.
+07:11:36.861 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8083 (http)
+07:11:36.870 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8083"]
+07:11:36.873 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+07:11:36.873 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.31]
+07:11:36.905 [restartedMain] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+07:11:36.906 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1582 ms
+07:11:37.345 [restartedMain] INFO  c.e.i.f.c.i.payee.helpers.JWTUtility - New KeyPair
+07:11:37.345 [restartedMain] INFO  o.s.b.f.a.AutowiredAnnotationBeanPostProcessor - Autowired annotation is not supported on static fields: static com.ecobank.integration.fwa.cv.interoperability.payee.helpers.JWTUtility com.ecobank.integration.fwa.cv.interoperability.payee.services.AuthenticateService.jwtUtility
+07:11:37.499 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+07:11:37.698 [restartedMain] ERROR i.n.r.d.DnsServerAddressStreamProviders - Unable to load io.netty.resolver.dns.macos.MacOSDnsServerAddressStreamProvider, fallback to system defaults. This may result in incorrect DNS resolutions on MacOS. Check whether you have a dependency on 'io.netty:netty-resolver-dns-native-macos'. Use DEBUG level to see the full stack: java.lang.UnsatisfiedLinkError: failed to load the required native library
+07:11:38.219 [restartedMain] INFO  c.e.i.f.c.i.payee.helpers.JWTUtility - New KeyPair
+07:11:38.250 [restartedMain] INFO  c.e.i.f.c.i.p.c.DBConfiguration - ============== Initializing database ================
+07:11:38.250 [restartedMain] INFO  c.e.i.f.c.i.p.c.DBConfiguration - user: root
+07:11:39.409 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8083"]
+07:11:39.419 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8083 (http) with context path '/'
+07:11:39.478 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8082 (http)
+07:11:39.478 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8082"]
+07:11:39.479 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+07:11:39.479 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.31]
+07:11:39.491 [restartedMain] INFO  o.a.c.c.C.[Tomcat-1].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+07:11:39.491 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 70 ms
+07:11:39.501 [restartedMain] INFO  o.s.b.a.e.web.EndpointLinksResolver - Exposing 16 endpoints beneath base path '/actuator'
+07:11:39.527 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8082"]
+07:11:39.529 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8082 (http) with context path '/'
+07:11:39.619 [scheduling-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - FCUBSAccessTokenRequest(clientId=ecvclient, clientSecret=3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc=)
+07:11:39.622 [scheduling-1] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"clientId":"ecvclient","clientSecret":"3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc="}
+07:11:39.726 [restartedMain] INFO  o.a.c.i.engine.AbstractCamelContext - Apache Camel 4.7.0 (ecv-payee-service) is starting
+07:11:39.732 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - URL http://localhost:8200/eco/mockup/v1/authenticate
+07:11:39.732 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API response {"clientId":"ecvclient","token":"eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczNTM3MzQ5OSwiaWF0IjoxNzM1MzY5ODk5LCJzY29wZSI6WyJDTElFTlQiXX0.oxPiPfsTIPSwmQ5DFhlLASEcS5H2qjLfSVkQ929O-yt4s9hH3-jpYdyL6u9YJzPpUXK68p74UysMf7KZ7M0KxpXLE9-7Z_wzIy9UKOjO6xpWCGWrSuAMY6TFqg1lAho1emXLxKxQD2klFw6Ok25H6T7fguLqpk9acaTbdejyCKMKLSzXeZJo474nY4W9iq6SHaS6Bg65sJuCRwURER1WujT12mFVEn4yX7BUMA6EYoOPvsPLdTRIXybpN8iL3_WhhgFmfbR14baUnHKRTbRUKleaXGiCEWBIvo5anW1SL700A-BXfTcsc1sZTN1LqcbwZDE5VIzcmZqHEi0OahkWcg","expiry":3600,"responseCode":"000","responseMessage":"SUCCESS"}
+07:11:39.732 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API status code 200
+07:11:39.732 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API headers [Vary: Origin, Vary: Access-Control-Request-Method, Vary: Access-Control-Request-Headers, Content-Type: application/json, Content-Length: 601, Cache-Control: no-cache, no-store, max-age=0, must-revalidate, Pragma: no-cache, Expires: 0, X-Content-Type-Options: nosniff, X-Frame-Options: DENY, X-XSS-Protection: 0, Referrer-Policy: no-referrer]
+07:11:39.733 [restartedMain] INFO  o.a.c.i.engine.AbstractCamelContext - Routes startup (total:4)
+07:11:39.733 [restartedMain] INFO  o.a.c.i.engine.AbstractCamelContext -     Started route1 (reactive-streams://retrieve_info)
+07:11:39.733 [restartedMain] INFO  o.a.c.i.engine.AbstractCamelContext -     Started route2 (direct://retrieve_info)
+07:11:39.733 [restartedMain] INFO  o.a.c.i.engine.AbstractCamelContext -     Started route3 (direct://transfer)
+07:11:39.733 [restartedMain] INFO  o.a.c.i.engine.AbstractCamelContext -     Started route4 (direct://balance_inquiry)
+07:11:39.733 [restartedMain] INFO  o.a.c.i.engine.AbstractCamelContext - Apache Camel 4.7.0 (ecv-payee-service) started in 6ms (build:0ms init:0ms start:6ms)
+07:11:39.737 [restartedMain] INFO  c.e.i.f.c.i.payee.EcvPayeeService - Started EcvPayeeService in 5.015 seconds (process running for 5.557)
+07:11:39.759 [scheduling-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - token returned eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczNTM3MzQ5OSwiaWF0IjoxNzM1MzY5ODk5LCJzY29wZSI6WyJDTElFTlQiXX0.oxPiPfsTIPSwmQ5DFhlLASEcS5H2qjLfSVkQ929O-yt4s9hH3-jpYdyL6u9YJzPpUXK68p74UysMf7KZ7M0KxpXLE9-7Z_wzIy9UKOjO6xpWCGWrSuAMY6TFqg1lAho1emXLxKxQD2klFw6Ok25H6T7fguLqpk9acaTbdejyCKMKLSzXeZJo474nY4W9iq6SHaS6Bg65sJuCRwURER1WujT12mFVEn4yX7BUMA6EYoOPvsPLdTRIXybpN8iL3_WhhgFmfbR14baUnHKRTbRUKleaXGiCEWBIvo5anW1SL700A-BXfTcsc1sZTN1LqcbwZDE5VIzcmZqHEi0OahkWcg
+07:11:44.616 [scheduling-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - FCUBSAccessTokenRequest(clientId=ecvclient, clientSecret=3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc=)
+07:11:44.618 [scheduling-1] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"clientId":"ecvclient","clientSecret":"3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc="}
+07:11:44.632 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - URL http://localhost:8200/eco/mockup/v1/authenticate
+07:11:44.632 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API response {"clientId":"ecvclient","token":"eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczNTM3MzUwNCwiaWF0IjoxNzM1MzY5OTA0LCJzY29wZSI6WyJDTElFTlQiXX0.NgcM5ZFsbwxVOMaa-kGQFEnyb22lnV8I1STgF8TFvRQzg2sOmQJ6mXr9fjmGf12BsYqDLKUQVeM5kOkKFHrAdgfArsqZCKAJw7yVhsvIktoX9WeIqrjdUKZQqxOkfZYjW_i04XSRBNv133QbvtDD0ITeYTnJavaSKOUBWGG5zjJR481VF5ghCmq45VUOIqyD3kYB1EPKydpGipxW4ZGWWSqSVZYNLkoIK0XaNayMhA16_ibBH7ArEP7L7BEefjWJ8n4vPoK5NqHd0efZJcOxPeiaVEURR8G8l365SxjTV5JdU5P6IckkLurmQQcy6hmikM2oXctjQjv_4N9vT5evaQ","expiry":3600,"responseCode":"000","responseMessage":"SUCCESS"}
+07:11:44.633 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API status code 200
+07:11:44.633 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API headers [Vary: Origin, Vary: Access-Control-Request-Method, Vary: Access-Control-Request-Headers, Content-Type: application/json, Content-Length: 601, Cache-Control: no-cache, no-store, max-age=0, must-revalidate, Pragma: no-cache, Expires: 0, X-Content-Type-Options: nosniff, X-Frame-Options: DENY, X-XSS-Protection: 0, Referrer-Policy: no-referrer]
+07:11:44.633 [scheduling-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - token returned eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczNTM3MzUwNCwiaWF0IjoxNzM1MzY5OTA0LCJzY29wZSI6WyJDTElFTlQiXX0.NgcM5ZFsbwxVOMaa-kGQFEnyb22lnV8I1STgF8TFvRQzg2sOmQJ6mXr9fjmGf12BsYqDLKUQVeM5kOkKFHrAdgfArsqZCKAJw7yVhsvIktoX9WeIqrjdUKZQqxOkfZYjW_i04XSRBNv133QbvtDD0ITeYTnJavaSKOUBWGG5zjJR481VF5ghCmq45VUOIqyD3kYB1EPKydpGipxW4ZGWWSqSVZYNLkoIK0XaNayMhA16_ibBH7ArEP7L7BEefjWJ8n4vPoK5NqHd0efZJcOxPeiaVEURR8G8l365SxjTV5JdU5P6IckkLurmQQcy6hmikM2oXctjQjv_4N9vT5evaQ
+07:11:49.618 [scheduling-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - FCUBSAccessTokenRequest(clientId=ecvclient, clientSecret=3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc=)
+07:11:49.620 [scheduling-1] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"clientId":"ecvclient","clientSecret":"3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc="}
+07:11:49.649 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - URL http://localhost:8200/eco/mockup/v1/authenticate
+07:11:49.650 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API response {"clientId":"ecvclient","token":"eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczNTM3MzUwOSwiaWF0IjoxNzM1MzY5OTA5LCJzY29wZSI6WyJDTElFTlQiXX0.I1JBKGY_8g9Fh-CgvUH6eSNQbu9MFxtYeEdjHA4cmMxBzpK9hN7EP3-q6-mOhJn3421LX60jyQOYxIU1O6BdLRHfyV4YzXIIaxv0LcrULZPF4omvw95_wA3xMfgHdAxwhuS5gnQe0BN1cDcyaMIBX1qp2aFO_ErzGJRd_c8FfwWvegpY8dRfPrTefFbOi27H9OFuIDJOBOMOXLhkyBHPQUhjWAgc7KDiQAvq5vUYC233ZTC7qCdfPyEgBFMc_2NP2_ZWxSiRgqDNM7jSqTpAfM-hJUOtxOBeFCDp1GPsRGCt3Ydc-LUKkG5LgLqyJDz0A7ie8zCb14xRLw5dMeMiVQ","expiry":3600,"responseCode":"000","responseMessage":"SUCCESS"}
+07:11:49.650 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API status code 200
+07:11:49.650 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API headers [Vary: Origin, Vary: Access-Control-Request-Method, Vary: Access-Control-Request-Headers, Content-Type: application/json, Content-Length: 601, Cache-Control: no-cache, no-store, max-age=0, must-revalidate, Pragma: no-cache, Expires: 0, X-Content-Type-Options: nosniff, X-Frame-Options: DENY, X-XSS-Protection: 0, Referrer-Policy: no-referrer]
+07:11:49.650 [scheduling-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - token returned eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczNTM3MzUwOSwiaWF0IjoxNzM1MzY5OTA5LCJzY29wZSI6WyJDTElFTlQiXX0.I1JBKGY_8g9Fh-CgvUH6eSNQbu9MFxtYeEdjHA4cmMxBzpK9hN7EP3-q6-mOhJn3421LX60jyQOYxIU1O6BdLRHfyV4YzXIIaxv0LcrULZPF4omvw95_wA3xMfgHdAxwhuS5gnQe0BN1cDcyaMIBX1qp2aFO_ErzGJRd_c8FfwWvegpY8dRfPrTefFbOi27H9OFuIDJOBOMOXLhkyBHPQUhjWAgc7KDiQAvq5vUYC233ZTC7qCdfPyEgBFMc_2NP2_ZWxSiRgqDNM7jSqTpAfM-hJUOtxOBeFCDp1GPsRGCt3Ydc-LUKkG5LgLqyJDz0A7ie8zCb14xRLw5dMeMiVQ
+07:11:54.615 [scheduling-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - FCUBSAccessTokenRequest(clientId=ecvclient, clientSecret=3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc=)
+07:11:54.618 [scheduling-1] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"clientId":"ecvclient","clientSecret":"3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc="}
+07:11:54.628 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - URL http://localhost:8200/eco/mockup/v1/authenticate
+07:11:54.628 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API response {"clientId":"ecvclient","token":"eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczNTM3MzUxNCwiaWF0IjoxNzM1MzY5OTE0LCJzY29wZSI6WyJDTElFTlQiXX0.g-9NKZkvTPaMMaHPiy2x79Jsj1CeR2Qv2cdEK6_6LcnZpplvyG9q-PJ_ZG02qpaxavfYtBPyuKT2u299Ozf3JvdlPRUw1OiX4hUs56CG870vFoam2W8Z0HCNhF_9h-eFSQufNdZDHKLBmcxsCz8fb8sQPZ0KIVEDaxulunBdWqHomwByQ51i2Y3BQXXdNb_wHZnebGcyzc6lMZl0-kk7qpOSxLNfCsBVJZJmOfLKfFIlQVxZYiPM-G5p-fWKqACu-cch5Oo6DwD1aBJK3uT69tCJmnhxVzdlgrLT-0LZXkTSNZlakA0MVsHbPB6MzY1E6A2nvhE0mZWdr500j4AOOg","expiry":3600,"responseCode":"000","responseMessage":"SUCCESS"}
+07:11:54.628 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API status code 200
+07:11:54.628 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API headers [Vary: Origin, Vary: Access-Control-Request-Method, Vary: Access-Control-Request-Headers, Content-Type: application/json, Content-Length: 601, Cache-Control: no-cache, no-store, max-age=0, must-revalidate, Pragma: no-cache, Expires: 0, X-Content-Type-Options: nosniff, X-Frame-Options: DENY, X-XSS-Protection: 0, Referrer-Policy: no-referrer]
+07:11:54.629 [scheduling-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - token returned eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczNTM3MzUxNCwiaWF0IjoxNzM1MzY5OTE0LCJzY29wZSI6WyJDTElFTlQiXX0.g-9NKZkvTPaMMaHPiy2x79Jsj1CeR2Qv2cdEK6_6LcnZpplvyG9q-PJ_ZG02qpaxavfYtBPyuKT2u299Ozf3JvdlPRUw1OiX4hUs56CG870vFoam2W8Z0HCNhF_9h-eFSQufNdZDHKLBmcxsCz8fb8sQPZ0KIVEDaxulunBdWqHomwByQ51i2Y3BQXXdNb_wHZnebGcyzc6lMZl0-kk7qpOSxLNfCsBVJZJmOfLKfFIlQVxZYiPM-G5p-fWKqACu-cch5Oo6DwD1aBJK3uT69tCJmnhxVzdlgrLT-0LZXkTSNZlakA0MVsHbPB6MzY1E6A2nvhE0mZWdr500j4AOOg
+07:11:59.615 [scheduling-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - FCUBSAccessTokenRequest(clientId=ecvclient, clientSecret=3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc=)
+07:11:59.617 [scheduling-1] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"clientId":"ecvclient","clientSecret":"3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc="}
+07:11:59.639 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - URL http://localhost:8200/eco/mockup/v1/authenticate
+07:11:59.639 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API response {"clientId":"ecvclient","token":"eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczNTM3MzUxOSwiaWF0IjoxNzM1MzY5OTE5LCJzY29wZSI6WyJDTElFTlQiXX0.VaaU1it5xJ7e98CrnDES1lvAb5ClLyKYPsL3UJcbaIsczwz08tiENhJXokCnbz5ez_KWKzVz2iWk0DBRh6fVT2d2bBNL0ERWUMsSh1JPBKCK84kGAtt40X5WPX5o5Vwoe3AkI5D7HO6-fc7eJ1F9zlss5r7Ck5EI61Tum8fGuRVVehT-AjiXkB3lJGtutRpNrfDImZlCuQSXycUdmSJslpgFBtzYfJsWqAsNwxsYy1WMbkSWvq7v8W-gJxOMrt3mDeNvZ9q13GvL5dTmcN8D-yiaATEVODYr_QV1sWEKZudOrHaG2z7frnd95CHh4yDE2CkI013_slivTRpMyx9oRw","expiry":3600,"responseCode":"000","responseMessage":"SUCCESS"}
+07:11:59.639 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API status code 200
+07:11:59.639 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API headers [Vary: Origin, Vary: Access-Control-Request-Method, Vary: Access-Control-Request-Headers, Content-Type: application/json, Content-Length: 601, Cache-Control: no-cache, no-store, max-age=0, must-revalidate, Pragma: no-cache, Expires: 0, X-Content-Type-Options: nosniff, X-Frame-Options: DENY, X-XSS-Protection: 0, Referrer-Policy: no-referrer]
+07:11:59.639 [scheduling-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - token returned eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczNTM3MzUxOSwiaWF0IjoxNzM1MzY5OTE5LCJzY29wZSI6WyJDTElFTlQiXX0.VaaU1it5xJ7e98CrnDES1lvAb5ClLyKYPsL3UJcbaIsczwz08tiENhJXokCnbz5ez_KWKzVz2iWk0DBRh6fVT2d2bBNL0ERWUMsSh1JPBKCK84kGAtt40X5WPX5o5Vwoe3AkI5D7HO6-fc7eJ1F9zlss5r7Ck5EI61Tum8fGuRVVehT-AjiXkB3lJGtutRpNrfDImZlCuQSXycUdmSJslpgFBtzYfJsWqAsNwxsYy1WMbkSWvq7v8W-gJxOMrt3mDeNvZ9q13GvL5dTmcN8D-yiaATEVODYr_QV1sWEKZudOrHaG2z7frnd95CHh4yDE2CkI013_slivTRpMyx9oRw
+07:12:04.617 [scheduling-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - FCUBSAccessTokenRequest(clientId=ecvclient, clientSecret=3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc=)
+07:12:04.619 [scheduling-1] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"clientId":"ecvclient","clientSecret":"3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc="}
+07:12:04.629 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - URL http://localhost:8200/eco/mockup/v1/authenticate
+07:12:04.629 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API response {"clientId":"ecvclient","token":"eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczNTM3MzUyNCwiaWF0IjoxNzM1MzY5OTI0LCJzY29wZSI6WyJDTElFTlQiXX0.vq4B4UuTVo6-FBMM4T-J_9BpAeGD5XEHlwFWqQgBi0YPWc7qck8lceM7F3bNqx9UYWQxhDstk0Az7AsV7CpKqNDUoVHvrtUG4CdBYd_V7WeLJZXYMhr7kFUNz4-tmNpOpDbgzMzZlci3221CZhpt9rT8O3_FxYTqKUceTNlRpYKk9-jPsDll9ZmcAm8HUoRrpWkTUYqD210a04Hvd8aA_f8otSd6YkAlio3pkQPhj--NGZkY7VsX3euGO1703N48NnVZ_KHNPjP37hN-4zPbCMNs0_g1jkAaCF0bUHOXwfxawGkBl13wHZhlvqNrTZuD8jxzNakokU_3GSEYAjdFvg","expiry":3600,"responseCode":"000","responseMessage":"SUCCESS"}
+07:12:04.629 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API status code 200
+07:12:04.629 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API headers [Vary: Origin, Vary: Access-Control-Request-Method, Vary: Access-Control-Request-Headers, Content-Type: application/json, Content-Length: 601, Cache-Control: no-cache, no-store, max-age=0, must-revalidate, Pragma: no-cache, Expires: 0, X-Content-Type-Options: nosniff, X-Frame-Options: DENY, X-XSS-Protection: 0, Referrer-Policy: no-referrer]
+07:12:04.629 [scheduling-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - token returned eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczNTM3MzUyNCwiaWF0IjoxNzM1MzY5OTI0LCJzY29wZSI6WyJDTElFTlQiXX0.vq4B4UuTVo6-FBMM4T-J_9BpAeGD5XEHlwFWqQgBi0YPWc7qck8lceM7F3bNqx9UYWQxhDstk0Az7AsV7CpKqNDUoVHvrtUG4CdBYd_V7WeLJZXYMhr7kFUNz4-tmNpOpDbgzMzZlci3221CZhpt9rT8O3_FxYTqKUceTNlRpYKk9-jPsDll9ZmcAm8HUoRrpWkTUYqD210a04Hvd8aA_f8otSd6YkAlio3pkQPhj--NGZkY7VsX3euGO1703N48NnVZ_KHNPjP37hN-4zPbCMNs0_g1jkAaCF0bUHOXwfxawGkBl13wHZhlvqNrTZuD8jxzNakokU_3GSEYAjdFvg
+07:12:09.618 [scheduling-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - FCUBSAccessTokenRequest(clientId=ecvclient, clientSecret=3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc=)
+07:12:09.624 [scheduling-1] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"clientId":"ecvclient","clientSecret":"3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc="}
+07:12:09.657 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - URL http://localhost:8200/eco/mockup/v1/authenticate
+07:12:09.657 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API response {"clientId":"ecvclient","token":"eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczNTM3MzUyOSwiaWF0IjoxNzM1MzY5OTI5LCJzY29wZSI6WyJDTElFTlQiXX0.Tqc0HQ90Pq7HRYDRelLjcbClhFL0z0iob7F-uh8UhE6B2p8wNRp08Nm7GsMBkHLPEJNNOuhBnLLpcEy6-Wog6MyyhYdV5GX-AxIKqe1_me6dplhf3TdPE-NH_RNYly1Vr5368CEkEZGEMXSlHP2-8LGGHQ252BBaRJ8m7bfFTIdyhQ1ghGZn5M2oCfXC-u20c0ap1BEnk0FK1yUdn9_dynZDE1mkjHnB8Sw7ggmhhI4FgkTZtQczSXZ91rXT638hmoAoNWnIj5ZKN-E5pBe_CYw6IKtW0sWHJsf_c6jM--TUqrIiKBpSANlc9b1umnrfQZ2oxmu4OI8DtVj_Gz2_8Q","expiry":3600,"responseCode":"000","responseMessage":"SUCCESS"}
+07:12:09.657 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API status code 200
+07:12:09.657 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API headers [Vary: Origin, Vary: Access-Control-Request-Method, Vary: Access-Control-Request-Headers, Content-Type: application/json, Content-Length: 601, Cache-Control: no-cache, no-store, max-age=0, must-revalidate, Pragma: no-cache, Expires: 0, X-Content-Type-Options: nosniff, X-Frame-Options: DENY, X-XSS-Protection: 0, Referrer-Policy: no-referrer]
+07:12:09.658 [scheduling-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - token returned eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczNTM3MzUyOSwiaWF0IjoxNzM1MzY5OTI5LCJzY29wZSI6WyJDTElFTlQiXX0.Tqc0HQ90Pq7HRYDRelLjcbClhFL0z0iob7F-uh8UhE6B2p8wNRp08Nm7GsMBkHLPEJNNOuhBnLLpcEy6-Wog6MyyhYdV5GX-AxIKqe1_me6dplhf3TdPE-NH_RNYly1Vr5368CEkEZGEMXSlHP2-8LGGHQ252BBaRJ8m7bfFTIdyhQ1ghGZn5M2oCfXC-u20c0ap1BEnk0FK1yUdn9_dynZDE1mkjHnB8Sw7ggmhhI4FgkTZtQczSXZ91rXT638hmoAoNWnIj5ZKN-E5pBe_CYw6IKtW0sWHJsf_c6jM--TUqrIiKBpSANlc9b1umnrfQZ2oxmu4OI8DtVj_Gz2_8Q
+07:12:14.213 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext - Apache Camel 4.7.0 (ecv-payee-service) is shutting down (timeout:45s)
+07:12:14.224 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext - Routes stopped (total:4)
+07:12:14.224 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext -     Stopped route4 (direct://balance_inquiry)
+07:12:14.224 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext -     Stopped route3 (direct://transfer)
+07:12:14.224 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext -     Stopped route2 (direct://retrieve_info)
+07:12:14.224 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext -     Stopped route1 (reactive-streams://retrieve_info)
+07:12:14.231 [SpringApplicationShutdownHook] INFO  o.a.c.i.engine.AbstractCamelContext - Apache Camel 4.7.0 (ecv-payee-service) shutdown in 17ms (uptime:34s)
+07:12:41.837 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.1.Final
+07:12:41.867 [restartedMain] INFO  c.e.i.f.c.i.payee.EcvPayeeService - Starting EcvPayeeService using Java 21.0.5 with PID 32679 (/Users/sundayamosun/Documents/Dev/Ecobank/FWA/ECV/instant_payment/sources/ecv-interoperability-services/ecv-payee-service/target/classes started by sundayamosun in /Users/sundayamosun/Documents/Dev/Ecobank/FWA/ECV/instant_payment/sources/ecv-interoperability-services)
+07:12:41.868 [restartedMain] INFO  c.e.i.f.c.i.payee.EcvPayeeService - The following 1 profile is active: "dev"
+07:12:41.900 [restartedMain] INFO  o.s.b.d.restart.ChangeableUrls - The Class-Path manifest attribute in /Users/sundayamosun/.m2/repository/com/sun/xml/bind/jaxb-core/4.0.5/jaxb-core-4.0.5.jar referenced one or more files that do not exist: file:/Users/sundayamosun/.m2/repository/com/sun/xml/bind/jaxb-core/4.0.5/jakarta.activation-api.jar,file:/Users/sundayamosun/.m2/repository/com/sun/xml/bind/jaxb-core/4.0.5/jakarta.xml.bind-api.jar
+07:12:41.900 [restartedMain] INFO  o.s.b.d.restart.ChangeableUrls - The Class-Path manifest attribute in /Users/sundayamosun/.m2/repository/com/sun/xml/bind/jaxb-impl/4.0.5/jaxb-impl-4.0.5.jar referenced one or more files that do not exist: file:/Users/sundayamosun/.m2/repository/com/sun/xml/bind/jaxb-impl/4.0.5/jaxb-core.jar,file:/Users/sundayamosun/.m2/repository/com/sun/xml/bind/jaxb-impl/4.0.5/angus-activation.jar
+07:12:41.900 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+07:12:41.900 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+07:12:42.809 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+07:12:42.811 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data R2DBC repositories in DEFAULT mode.
+07:12:42.900 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 87 ms. Found 4 R2DBC repository interfaces.
+07:12:42.911 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+07:12:42.912 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+07:12:42.922 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.ecobank.integration.fwa.cv.interoperability.payee.repository.APIUserRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+07:12:42.923 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.ecobank.integration.fwa.cv.interoperability.payee.repository.AccountRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+07:12:42.923 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.ecobank.integration.fwa.cv.interoperability.payee.repository.CustomerRespository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+07:12:42.923 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationExtensionSupport - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.ecobank.integration.fwa.cv.interoperability.payee.repository.TransactionRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+07:12:42.923 [restartedMain] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 5 ms. Found 0 Redis repository interfaces.
+07:12:43.396 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8083 (http)
+07:12:43.404 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8083"]
+07:12:43.409 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+07:12:43.409 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.31]
+07:12:43.440 [restartedMain] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+07:12:43.441 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1540 ms
+07:12:43.984 [restartedMain] INFO  c.e.i.f.c.i.payee.helpers.JWTUtility - New KeyPair
+07:12:43.984 [restartedMain] INFO  o.s.b.f.a.AutowiredAnnotationBeanPostProcessor - Autowired annotation is not supported on static fields: static com.ecobank.integration.fwa.cv.interoperability.payee.helpers.JWTUtility com.ecobank.integration.fwa.cv.interoperability.payee.services.AuthenticateService.jwtUtility
+07:12:44.133 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+07:12:44.330 [restartedMain] ERROR i.n.r.d.DnsServerAddressStreamProviders - Unable to load io.netty.resolver.dns.macos.MacOSDnsServerAddressStreamProvider, fallback to system defaults. This may result in incorrect DNS resolutions on MacOS. Check whether you have a dependency on 'io.netty:netty-resolver-dns-native-macos'. Use DEBUG level to see the full stack: java.lang.UnsatisfiedLinkError: failed to load the required native library
+07:12:44.687 [restartedMain] INFO  c.e.i.f.c.i.payee.helpers.JWTUtility - New KeyPair
+07:12:44.718 [restartedMain] INFO  c.e.i.f.c.i.p.c.DBConfiguration - ============== Initializing database ================
+07:12:44.718 [restartedMain] INFO  c.e.i.f.c.i.p.c.DBConfiguration - user: root
+07:12:45.776 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8083"]
+07:12:45.782 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8083 (http) with context path '/'
+07:12:45.851 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8082 (http)
+07:12:45.852 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8082"]
+07:12:45.852 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+07:12:45.852 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.31]
+07:12:45.864 [restartedMain] INFO  o.a.c.c.C.[Tomcat-1].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+07:12:45.864 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 79 ms
+07:12:45.874 [restartedMain] INFO  o.s.b.a.e.web.EndpointLinksResolver - Exposing 16 endpoints beneath base path '/actuator'
+07:12:45.899 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8082"]
+07:12:45.900 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8082 (http) with context path '/'
+07:12:45.977 [scheduling-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - FCUBSAccessTokenRequest(clientId=ecvclient, clientSecret=3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc=)
+07:12:45.979 [scheduling-1] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"clientId":"ecvclient","clientSecret":"3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc="}
+07:12:46.069 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - URL http://localhost:8200/eco/mockup/v1/authenticate
+07:12:46.069 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API response {"clientId":"ecvclient","token":"eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczNTM3MzU2NiwiaWF0IjoxNzM1MzY5OTY2LCJzY29wZSI6WyJDTElFTlQiXX0.ik_VDQ00QLbCPRgc0eXjjLdhkURVlghSmi7J5JfSDfCji_mq9rjXDgWROEPwwxGeKgVh0jEUY1Fcf13YtkIteGd7FAEa7UI-inVsDmiLyhK-ONJ_ym-jP0CB4ckILne8PVEFU42j0Kp8ygMjqrsgflWy88OB96-ItyPV3NEohk_y5U2-lT6IK_87v-sp1R0axEuzkpQDAAy6hu-T56SGR-vaFx_P0MJgDZNJ65fk4VjSdrEypOH0oUqQDL8Cc5hSkYamGidD-RO88F7jx-o8oHA7PkuS16f3xlEgxbxBBm6gR0JxWXemw1HW-lkBFnxEymlLKTiXfJaQNNHqTuwXdQ","expiry":3600,"responseCode":"000","responseMessage":"SUCCESS"}
+07:12:46.069 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API status code 200
+07:12:46.069 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API headers [Vary: Origin, Vary: Access-Control-Request-Method, Vary: Access-Control-Request-Headers, Content-Type: application/json, Content-Length: 601, Cache-Control: no-cache, no-store, max-age=0, must-revalidate, Pragma: no-cache, Expires: 0, X-Content-Type-Options: nosniff, X-Frame-Options: DENY, X-XSS-Protection: 0, Referrer-Policy: no-referrer]
+07:12:46.074 [restartedMain] INFO  o.a.c.i.engine.AbstractCamelContext - Apache Camel 4.7.0 (ecv-payee-service) is starting
+07:12:46.080 [restartedMain] INFO  o.a.c.i.engine.AbstractCamelContext - Routes startup (total:4)
+07:12:46.080 [restartedMain] INFO  o.a.c.i.engine.AbstractCamelContext -     Started route1 (reactive-streams://retrieve_info)
+07:12:46.080 [restartedMain] INFO  o.a.c.i.engine.AbstractCamelContext -     Started route2 (direct://retrieve_info)
+07:12:46.080 [restartedMain] INFO  o.a.c.i.engine.AbstractCamelContext -     Started route3 (direct://transfer)
+07:12:46.080 [restartedMain] INFO  o.a.c.i.engine.AbstractCamelContext -     Started route4 (direct://balance_inquiry)
+07:12:46.080 [restartedMain] INFO  o.a.c.i.engine.AbstractCamelContext - Apache Camel 4.7.0 (ecv-payee-service) started in 6ms (build:0ms init:0ms start:6ms)
+07:12:46.083 [restartedMain] INFO  c.e.i.f.c.i.payee.EcvPayeeService - Started EcvPayeeService in 4.799 seconds (process running for 5.428)
+07:12:46.091 [scheduling-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - token returned eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczNTM3MzU2NiwiaWF0IjoxNzM1MzY5OTY2LCJzY29wZSI6WyJDTElFTlQiXX0.ik_VDQ00QLbCPRgc0eXjjLdhkURVlghSmi7J5JfSDfCji_mq9rjXDgWROEPwwxGeKgVh0jEUY1Fcf13YtkIteGd7FAEa7UI-inVsDmiLyhK-ONJ_ym-jP0CB4ckILne8PVEFU42j0Kp8ygMjqrsgflWy88OB96-ItyPV3NEohk_y5U2-lT6IK_87v-sp1R0axEuzkpQDAAy6hu-T56SGR-vaFx_P0MJgDZNJ65fk4VjSdrEypOH0oUqQDL8Cc5hSkYamGidD-RO88F7jx-o8oHA7PkuS16f3xlEgxbxBBm6gR0JxWXemw1HW-lkBFnxEymlLKTiXfJaQNNHqTuwXdQ
+07:13:45.979 [scheduling-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - FCUBSAccessTokenRequest(clientId=ecvclient, clientSecret=3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc=)
+07:13:45.981 [scheduling-1] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"clientId":"ecvclient","clientSecret":"3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc="}
+07:13:46.008 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - URL http://localhost:8200/eco/mockup/v1/authenticate
+07:13:46.008 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API response {"clientId":"ecvclient","token":"eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczNTM3MzYyNiwiaWF0IjoxNzM1MzcwMDI2LCJzY29wZSI6WyJDTElFTlQiXX0.jEE8yBDjUoGtVoEVt14mvuSrIkyXiXrTtCISHc-0ZmHhFWU0M4X4qsByseMvMR4qnyPVGVm41NSNZuByAxtlMg0T8sXX78Lw_DY8bu426G2hNB-x0evsUBJzkghRm0jaXns08ywSHgJ18CeUECA3N1UODsJSgCziMiZD84Izo4nRkwFYpDlHqKeb1P6iRS8K0qDyBhMEVTpmduSRwhNKNlPQTVZcltYHcQw8X_-U99KCb8BjrBY0JN1HqoIEM4A5t00eq6eNN_V2Jb3njTECiI3ighYbbJ4FXPrbXp-5Q-4XbO7mDW1AsAng--8jX1giWLso4sGLftWhpZ9I2uj74g","expiry":3600,"responseCode":"000","responseMessage":"SUCCESS"}
+07:13:46.008 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API status code 200
+07:13:46.008 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API headers [Vary: Origin, Vary: Access-Control-Request-Method, Vary: Access-Control-Request-Headers, Content-Type: application/json, Content-Length: 601, Cache-Control: no-cache, no-store, max-age=0, must-revalidate, Pragma: no-cache, Expires: 0, X-Content-Type-Options: nosniff, X-Frame-Options: DENY, X-XSS-Protection: 0, Referrer-Policy: no-referrer]
+07:13:46.009 [scheduling-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - token returned eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczNTM3MzYyNiwiaWF0IjoxNzM1MzcwMDI2LCJzY29wZSI6WyJDTElFTlQiXX0.jEE8yBDjUoGtVoEVt14mvuSrIkyXiXrTtCISHc-0ZmHhFWU0M4X4qsByseMvMR4qnyPVGVm41NSNZuByAxtlMg0T8sXX78Lw_DY8bu426G2hNB-x0evsUBJzkghRm0jaXns08ywSHgJ18CeUECA3N1UODsJSgCziMiZD84Izo4nRkwFYpDlHqKeb1P6iRS8K0qDyBhMEVTpmduSRwhNKNlPQTVZcltYHcQw8X_-U99KCb8BjrBY0JN1HqoIEM4A5t00eq6eNN_V2Jb3njTECiI3ighYbbJ4FXPrbXp-5Q-4XbO7mDW1AsAng--8jX1giWLso4sGLftWhpZ9I2uj74g
+07:14:45.980 [scheduling-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - FCUBSAccessTokenRequest(clientId=ecvclient, clientSecret=3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc=)
+07:14:45.992 [scheduling-1] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"clientId":"ecvclient","clientSecret":"3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc="}
+07:14:46.037 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - URL http://localhost:8200/eco/mockup/v1/authenticate
+07:14:46.037 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API response {"clientId":"ecvclient","token":"eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczNTM3MzY4NiwiaWF0IjoxNzM1MzcwMDg2LCJzY29wZSI6WyJDTElFTlQiXX0.P20c48NOCu36VPxkZ5s6Y81ldMvw17KUH3Mfr3x9ciokjG8cNuVLjH1DgS7-WicaUNn1z_-demWFZbe3tJYZliTOVO7fEOjy8CQV8rMulfIbMAnuUWr1SbmqUscTPQWlqU8L3HaPoOGY8jBUD8tFegLJyhYvo-hUKHNrcdrIIkz04sn0F6RhMCQwpANwOnR_1lW5x2tCbsSwsGIm-eWw5RC2zekLj7sMWKDSiWSMUmbHUsk9WEjRF3KR2qnetd8n4KH93JYHiSH73wx560aYs-LPA8_wKIM9JPfbO96vqPa5ViA2M9RV_uYcu1eAjKY5hYhsKkPrfqOr5Vz2tP_HZQ","expiry":3600,"responseCode":"000","responseMessage":"SUCCESS"}
+07:14:46.038 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API status code 200
+07:14:46.038 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API headers [Vary: Origin, Vary: Access-Control-Request-Method, Vary: Access-Control-Request-Headers, Content-Type: application/json, Content-Length: 601, Cache-Control: no-cache, no-store, max-age=0, must-revalidate, Pragma: no-cache, Expires: 0, X-Content-Type-Options: nosniff, X-Frame-Options: DENY, X-XSS-Protection: 0, Referrer-Policy: no-referrer]
+07:14:46.039 [scheduling-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - token returned eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczNTM3MzY4NiwiaWF0IjoxNzM1MzcwMDg2LCJzY29wZSI6WyJDTElFTlQiXX0.P20c48NOCu36VPxkZ5s6Y81ldMvw17KUH3Mfr3x9ciokjG8cNuVLjH1DgS7-WicaUNn1z_-demWFZbe3tJYZliTOVO7fEOjy8CQV8rMulfIbMAnuUWr1SbmqUscTPQWlqU8L3HaPoOGY8jBUD8tFegLJyhYvo-hUKHNrcdrIIkz04sn0F6RhMCQwpANwOnR_1lW5x2tCbsSwsGIm-eWw5RC2zekLj7sMWKDSiWSMUmbHUsk9WEjRF3KR2qnetd8n4KH93JYHiSH73wx560aYs-LPA8_wKIM9JPfbO96vqPa5ViA2M9RV_uYcu1eAjKY5hYhsKkPrfqOr5Vz2tP_HZQ
+07:15:45.979 [scheduling-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - FCUBSAccessTokenRequest(clientId=ecvclient, clientSecret=3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc=)
+07:15:45.983 [scheduling-1] INFO  c.e.i.f.c.i.p.c.r.FCUBSClientReactive - API Request {"clientId":"ecvclient","clientSecret":"3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc="}
+07:15:46.014 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - URL http://localhost:8200/eco/mockup/v1/authenticate
+07:15:46.014 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API response {"clientId":"ecvclient","token":"eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczNTM3Mzc0NiwiaWF0IjoxNzM1MzcwMTQ2LCJzY29wZSI6WyJDTElFTlQiXX0.qRCIYRnZyYthVJvJ_dEiIvYQo3hhOejSRixaCM8eAzxcuhqrL5EhOKRd3qj_MyRJIK8sw_4w1emWJMxS-HX7YmNjos_Cma5x-CkppcDMXgynE298Lpmue_h38hVow2-wCetvwrkuZ5bWO1a-p-UUSPTTlDxJ2ETLGhi3r3i_YTaSegqOlYNZV9jaGPY5_rgBjqfbx86He5pau4UGq-lVRqMtdAW8BqTb7sbabm5npmgxuM8P9Cf-N8YMdLmnJCloxhzyjrxanwsDJih0_3BLCeaY_ZTNDUuImVpawquPeGyaCe5AaZUl9ohwsDE-BSJ9_ZhKjTBecltdWrEsSLLkIg","expiry":3600,"responseCode":"000","responseMessage":"SUCCESS"}
+07:15:46.014 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API status code 200
+07:15:46.014 [httpclient-dispatch-1] INFO  c.e.i.f.c.i.p.s.ReactiveHttpService - API headers [Vary: Origin, Vary: Access-Control-Request-Method, Vary: Access-Control-Request-Headers, Content-Type: application/json, Content-Length: 601, Cache-Control: no-cache, no-store, max-age=0, must-revalidate, Pragma: no-cache, Expires: 0, X-Content-Type-Options: nosniff, X-Frame-Options: DENY, X-XSS-Protection: 0, Referrer-Policy: no-referrer]
+07:15:46.015 [scheduling-1] INFO  c.e.i.f.c.i.p.s.FCUBSAuthenticationService - token returned eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgyMDAiLCJzdWIiOiJlY28ucGl1ZW1vYSIsImV4cCI6MTczNTM3Mzc0NiwiaWF0IjoxNzM1MzcwMTQ2LCJzY29wZSI6WyJDTElFTlQiXX0.qRCIYRnZyYthVJvJ_dEiIvYQo3hhOejSRixaCM8eAzxcuhqrL5EhOKRd3qj_MyRJIK8sw_4w1emWJMxS-HX7YmNjos_Cma5x-CkppcDMXgynE298Lpmue_h38hVow2-wCetvwrkuZ5bWO1a-p-UUSPTTlDxJ2ETLGhi3r3i_YTaSegqOlYNZV9jaGPY5_rgBjqfbx86He5pau4UGq-lVRqMtdAW8BqTb7sbabm5npmgxuM8P9Cf-N8YMdLmnJCloxhzyjrxanwsDJih0_3BLCeaY_ZTNDUuImVpawquPeGyaCe5AaZUl9ohwsDE-BSJ9_ZhKjTBecltdWrEsSLLkIg

@@ -123,14 +123,9 @@ public class AuthenticateService {
 
     public Mono<Pair<Boolean, Pair<String,Date>>> isUserValid(String username, String password) {
         try {
-            //return Mono.just(new Pair<Boolean, Pair<String,Date>>(true,GenerateRS256Token(username+"@ecobank.com", username)));
-            //repository.findByUserName(username) .bind(1, username)
-            //Mono<Map<String, Object>> userResult = databaseClient.sql("SELECT id, user_name, salt, enc_pass, status, last_access FROM ecv_api_users WHERE user_name = 'ecvclient'")
-            //        .fetch().one();
+
             return repository.findByUserName(username).map(user -> {
                 log.info("Test");
-
-
                 if(user.getId() > 0 && password.compareTo(user.getEncPass()) != 0){
                     return new Pair<Boolean, Pair<String, Date>>(false, new Pair<>("Invalid Username or Password", null));
                 }
