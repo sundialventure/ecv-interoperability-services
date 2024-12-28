@@ -58,9 +58,9 @@ public class FCUBSAuthenticationService {
     public void keepFCUBAlive() throws ExecutionException, InterruptedException {
         var tokenObject = this.accessToken(new FCUBSAccessTokenRequest(username, password)).map(tokenResponse -> {
             if(tokenResponse.getValue0() != null){
-                String newToken = tokenResponse.getValue0().getToken(); // API call to get token
+                // API call to get token
                 //log.info("Token Gotten {}", newToken);
-                return newToken;
+                return tokenResponse.getValue0().getToken();
             }
             return "";
         }).onErrorResume(Mono::error);
