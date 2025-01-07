@@ -27,9 +27,5 @@ public class FCUBSCustomerEnquiryRequest {
         return this;
     }
 
-    public PayeeInfoRequest deTransformCustomerEnquiry(FCUBSCustomerEnquiryRequest request) {
-        PayeeInfoRequest payeeInfoRequest = new PayeeInfoRequest();
-        payeeInfoRequest.setPartyIdentifier(request.getAccount());
-        return payeeInfoRequest;
-    }
+
 }

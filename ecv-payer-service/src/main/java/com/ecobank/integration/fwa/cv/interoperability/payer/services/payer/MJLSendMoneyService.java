@@ -52,8 +52,7 @@ public class MJLSendMoneyService {
     @Value("${affiliate.tran.type}")
     private String transType;
 
-    @Value("${mjl.trans.narration}")
-    private String narration;
+
 
     @Value("${affiliate.code")
     private String affiliate;
@@ -276,8 +275,8 @@ public class MJLSendMoneyService {
         Entity from = new Gson().fromJson(strFromEntity, Entity.class);
         Entity to = new Gson().fromJson(strToEntity, Entity.class);
 
-        MJLSendMoneyRequest mjlSendMoneyRequest = new MJLSendMoneyRequest(homeTransactionId, from, to, request.getType(), request.getCcy(), String.valueOf(amount.doubleValue()), transType, narration); //FCCUBSTransferRequest.transformTransaction(request.getAccountID(), refNo, affiliateCode, amount, affiliateCcy, transType);
-        IOSTransactions trans = new IOSTransactions(null, transType, String.valueOf(amount.doubleValue()), from.getFspId(), to.getFspId(), narration, LocalDateTime.now(), homeTransactionId, "", "", "", "", "");
+        MJLSendMoneyRequest mjlSendMoneyRequest = new MJLSendMoneyRequest(homeTransactionId, from, to, request.getType(), request.getCcy(), String.valueOf(amount.doubleValue()), transType, request.getNarration()); //FCCUBSTransferRequest.transformTransaction(request.getAccountID(), refNo, affiliateCode, amount, affiliateCcy, transType);
+        IOSTransactions trans = new IOSTransactions(null, transType, String.valueOf(amount.doubleValue()), from.getFspId(), to.getFspId(), request.getNarration(), LocalDateTime.now(), homeTransactionId, "", "", "", "", "");
         IOSTransMapping transMapping = new IOSTransMapping(null, homeTransactionId, "incoming", null, refNo, 1, LocalDateTime.now());
 
 
