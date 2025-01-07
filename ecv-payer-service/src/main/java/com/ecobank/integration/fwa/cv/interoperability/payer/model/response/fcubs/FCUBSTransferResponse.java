@@ -18,5 +18,5 @@ public class FCUBSTransferResponse {
     private String ccy;
     private String type;
     private String status;
-    private String endToEndId;
+    private String transId;
 }

@@ -1,4 +1,4 @@
-package com.ecobank.integration.fwa.cv.interoperability.payer.model.response.fcubs;
+package com.ecobank.integration.fwa.cv.interoperability.payer.model.response.mjl;
 
 import com.ecobank.integration.fwa.cv.interoperability.payer.model.dto.CommonResponse;
 import com.ecobank.integration.fwa.cv.interoperability.payer.model.response.fcubs.common.HeaderResponse;
@@ -8,14 +8,15 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
 
-@EqualsAndHashCode
+@EqualsAndHashCode(callSuper = false)
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
 public class MJLErrorResponse extends CommonResponse {
-    private HeaderResponse headerResponse;
-    private Integer httpStatus;
-
+    private String statusCode;
+    private String message;
+    private String localMessage;
+    private String detailedDescription;
 
     @JsonIgnore
     private String requestPayload;

@@ -8,7 +8,6 @@ package com.ecobank.integration.fwa.cv.interoperability.payer.controllers;
 import com.ecobank.integration.fwa.cv.interoperability.payer.exception.RecordNotFoundException;
 import com.ecobank.integration.fwa.cv.interoperability.payer.helpers.ResponseCodes;
 import com.ecobank.integration.fwa.cv.interoperability.payer.services.AuthenticateService;
-import com.ecobank.integration.fwa.cv.interoperability.payer.services.TokenService;
 import com.google.common.base.Strings;
 import lombok.extern.slf4j.Slf4j;
 

@@ -26,18 +26,10 @@ public class MJLSendMoneyTransferIdResponse {
     private String direction;
     private Map<String, String> extensionList;
 
-    private SendMoneyResponse.Entity from;
-    private SendMoneyResponse.Entity to;
+    private Entity from;
+    private Entity to;
 
-    @Data
-    @AllArgsConstructor
-    @NoArgsConstructor(force = true)
-    static class Entity {
-        private String idType;
-        private String idValue;
-        private String type;
-        private String fspId;
-        private String displayName;
-        private Map<String, String> extensionList;
-    }
+    private int responseCode;
+    private String responseMessage;
+
 }

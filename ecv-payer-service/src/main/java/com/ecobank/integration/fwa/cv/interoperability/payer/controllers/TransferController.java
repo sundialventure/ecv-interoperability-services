@@ -4,11 +4,9 @@ package com.ecobank.integration.fwa.cv.interoperability.payer.controllers;
 import com.ecobank.integration.fwa.cv.interoperability.payer.helpers.CommonHelper;
 import com.ecobank.integration.fwa.cv.interoperability.payer.helpers.ResponseCodes;
 import com.ecobank.integration.fwa.cv.interoperability.payer.model.dto.FieldData;
-import com.ecobank.integration.fwa.cv.interoperability.payer.model.dto.HeaderResponseInfo;
 import com.ecobank.integration.fwa.cv.interoperability.payer.model.request.fcubs.FCCUBSTransferRequest;
 import com.ecobank.integration.fwa.cv.interoperability.payer.model.response.fcubs.FCUBSTransferResponse;
 import com.ecobank.integration.fwa.cv.interoperability.payer.model.response.fcubs.common.FCUBSHeaderResponse;
-import com.ecobank.integration.fwa.cv.interoperability.payer.services.TokenService;
 import com.ecobank.integration.fwa.cv.interoperability.payer.services.payer.MJLSendMoneyService;
 import com.google.common.base.Strings;
 import com.google.gson.Gson;
@@ -47,13 +45,15 @@ public class TransferController {
 
         log.info("lets validate the hmac");
 
-        Optional<FieldData> toEntity = Optional.empty();
-        Optional<FieldData> fromEntity = Optional.empty();
+        Optional<FieldData> toEntity;
+        Optional<FieldData> fromEntity;
+        Optional<FieldData> transId;
 
         toEntity = request.getFormDataValues().stream().filter(field -> Objects.equals(field.getFieldName().toUpperCase(), "to")).findFirst();
         fromEntity = request.getFormDataValues().stream().filter(field -> Objects.equals(field.getFieldName().toUpperCase(), "from")).findFirst();
+        transId = request.getFormDataValues().stream().filter(field -> Objects.equals(field.getFieldName().toUpperCase(), "transId")).findFirst();
 
-        if (Strings.isNullOrEmpty(request.getHeaderRequest().getRequestId()) || Strings.isNullOrEmpty(request.getAccount()) || toEntity.isEmpty() || fromEntity.isEmpty() || request.getAmount().doubleValue() <= 0) {
+        if (Strings.isNullOrEmpty(transId.get().getFieldValue()) || Strings.isNullOrEmpty(request.getHeaderRequest().getRequestId()) || Strings.isNullOrEmpty(request.getAccount()) || toEntity.isEmpty() || fromEntity.isEmpty() || request.getAmount().doubleValue() <= 0) {
             return Mono.just(ResponseEntity.status(401).build());
         }
 
@@ -67,7 +67,7 @@ public class TransferController {
         }
 
 
-        var res = this.mjlSendMoneyService.initiateTransaction(request);
+        var res = this.mjlSendMoneyService.sendTransaction(request, transId.get().getFieldValue());
         return res.map(response -> {
             if (response.getStatus().compareToIgnoreCase("000") != 0) {
                 log.error("Transfer payment failed");
@@ -84,7 +84,7 @@ public class TransferController {
         FCUBSHeaderResponse header = new FCUBSHeaderResponse();
         fcubsTransferResponse.setAmount(BigDecimal.valueOf(0.00));
         fcubsTransferResponse.setCcy(request.getCcy());
-        fcubsTransferResponse.setEndToEndId(null);
+        fcubsTransferResponse.setTransId(null);
 
         header.setResponseMessage("HMAC Error");
         header.setResponseCode(ResponseCodes.INVALID_TOKEN);

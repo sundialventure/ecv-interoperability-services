@@ -87,10 +87,10 @@ public class AuthenticateService {
         try {
             rsakeys = jwtUtility.getRSAKeys();
             billerInfo.setSERVICE_NAME(email);
-            billerInfo.setDESCRIPTION("ECOSLEDSA");
+            billerInfo.setDESCRIPTION("ECVPAYER");
             billerInfo.setTOKEN_EXPIRY(6);
             billerInfo.setUSER_NAME(username);
-            String token = jwtUtility.generateToken(billerInfo, "com.ecobank.integration.awa.sl.edsa");
+            String token = jwtUtility.generateToken(billerInfo, "com.ecobank.integration.fwa.cv.inter.payer");
             log.info(token);
             return new Pair<String,Date>(token, jwtUtility.getExpirationDateFromToken(token));
 

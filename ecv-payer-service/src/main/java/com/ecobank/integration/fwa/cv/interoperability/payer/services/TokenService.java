@@ -1,7 +1,6 @@
 package com.ecobank.integration.fwa.cv.interoperability.payer.services;
 
-import com.ecobank.integration.fwa.cv.interoperability.payer.model.request.mjl.MJLAccessTokenRequest;
-import com.ecobank.integration.fwa.cv.interoperability.payer.services.payer.MJLAuthenticationService;
+
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -24,7 +23,7 @@ public class TokenService {
     private String password;
 
     @Autowired
-    MJLAuthenticationService accessTokenService;
+    AuthenticateService accessTokenService;
 
     private final RedisTemplate<String, String> redisTemplate;
 
@@ -61,16 +60,14 @@ public class TokenService {
     }
 
     public Mono<String> fetchAndCacheApiToken() throws ExecutionException, InterruptedException {
-        return accessTokenService.accessToken(new MJLAccessTokenRequest(username, password)).map(tokenResponse -> {
-            if(tokenResponse.getValue0() != null){
-                String newToken = tokenResponse.getValue0().getToken(); // API call to get token
-                redisTemplate.opsForValue().set("apiToken", newToken, 3600, TimeUnit.SECONDS); // Cache for 1 hour
-                return newToken;
-            }
-            return "";
-        }).onErrorResume(Mono::error);
+        var token = accessTokenService.GenerateRS256Token(username+"@ecobank.com", username);
 
-
+        if(token.getValue0() != null){
+            String newToken = token.getValue0(); // API call to get token
+            redisTemplate.opsForValue().set("apiToken", newToken, 3600, TimeUnit.SECONDS); // Cache for 1 hour
+            return Mono.just(token.getValue0());
+        }
+        return Mono.just("");
     }
 
     public String getToken() throws ExecutionException, InterruptedException {

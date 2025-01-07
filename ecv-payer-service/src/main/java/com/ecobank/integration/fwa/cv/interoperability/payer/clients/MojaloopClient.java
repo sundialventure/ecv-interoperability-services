@@ -6,7 +6,7 @@ import com.ecobank.integration.fwa.cv.interoperability.payer.model.request.mjl.M
 import com.ecobank.integration.fwa.cv.interoperability.payer.model.request.mjl.MJLSendMoneyTransferIdAcceptRequest;
 import com.ecobank.integration.fwa.cv.interoperability.payer.model.request.mjl.MJLSendMoneyTransferIdRequest;
 import com.ecobank.integration.fwa.cv.interoperability.payer.model.response.MJLLoginResponse;
-import com.ecobank.integration.fwa.cv.interoperability.payer.model.response.fcubs.MJLErrorResponse;
+import com.ecobank.integration.fwa.cv.interoperability.payer.model.response.mjl.MJLErrorResponse;
 import com.ecobank.integration.fwa.cv.interoperability.payer.model.response.mjl.MJLSendMoneyResponse;
 import com.ecobank.integration.fwa.cv.interoperability.payer.model.response.mjl.MJLSendMoneyTransferIdAcceptResponse;
 import com.ecobank.integration.fwa.cv.interoperability.payer.model.response.mjl.MJLSendMoneyTransferIdResponse;
