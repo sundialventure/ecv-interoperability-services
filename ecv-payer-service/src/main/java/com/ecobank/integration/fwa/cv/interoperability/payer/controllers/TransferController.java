@@ -28,7 +28,7 @@ import java.util.Optional;
 
 @RestController
 @Slf4j
-@RequestMapping("/api/v1/payee/transfer")
+@RequestMapping("/api/v1/payer/transfer")
 @ConditionalOnExpression("${post.controller.enabled:false}")
 public class TransferController {
 

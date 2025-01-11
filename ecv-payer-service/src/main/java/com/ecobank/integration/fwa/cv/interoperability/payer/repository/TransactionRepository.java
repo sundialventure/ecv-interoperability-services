@@ -7,6 +7,6 @@ import reactor.core.publisher.Mono;
 
 public interface TransactionRepository extends ReactiveCrudRepository<IOSTransactions, Long> {
 
-    @Query("SELECT * FROM transactions WHERE trans_id=:trans_id AND mjl_current_state=:status")
+    @Query("SELECT * FROM transactions WHERE trans_id=:trans_id AND mjl_current_state=:status LIMIT 1")
     Mono<IOSTransactions> findTransactionByTransIdAndStatus(String transId, String status);
 }

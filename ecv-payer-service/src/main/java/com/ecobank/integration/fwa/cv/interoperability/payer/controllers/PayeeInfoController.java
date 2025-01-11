@@ -28,7 +28,7 @@ import java.util.Optional;
 
 @RestController
 @Slf4j
-@RequestMapping("/api/v1/payee/payeeinfo")
+@RequestMapping("/api/v1/payer/payeeinfo")
 @ConditionalOnExpression("${post.controller.enabled:false}")
 public class PayeeInfoController {
 

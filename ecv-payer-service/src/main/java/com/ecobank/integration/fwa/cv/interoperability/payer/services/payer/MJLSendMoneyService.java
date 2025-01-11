@@ -3,6 +3,7 @@ package com.ecobank.integration.fwa.cv.interoperability.payer.services.payer;
 import com.ecobank.integration.fwa.cv.interoperability.payer.clients.MojaloopClient;
 import com.ecobank.integration.fwa.cv.interoperability.payer.exception.BadRequestException;
 import com.ecobank.integration.fwa.cv.interoperability.payer.model.dto.FieldData;
+import com.ecobank.integration.fwa.cv.interoperability.payer.model.entities.IOSDfsp;
 import com.ecobank.integration.fwa.cv.interoperability.payer.model.entities.IOSTransMapping;
 import com.ecobank.integration.fwa.cv.interoperability.payer.model.entities.IOSTransactions;
 import com.ecobank.integration.fwa.cv.interoperability.payer.model.request.fcubs.FCCUBSTransferRequest;
@@ -16,6 +17,7 @@ import com.ecobank.integration.fwa.cv.interoperability.payer.model.response.fcub
 import com.ecobank.integration.fwa.cv.interoperability.payer.model.response.mjl.MJLSendMoneyResponse;
 import com.ecobank.integration.fwa.cv.interoperability.payer.model.response.mjl.MJLSendMoneyTransferIdAcceptResponse;
 import com.ecobank.integration.fwa.cv.interoperability.payer.model.response.mjl.MJLSendMoneyTransferIdResponse;
+import com.ecobank.integration.fwa.cv.interoperability.payer.repository.DsfpRepository;
 import com.ecobank.integration.fwa.cv.interoperability.payer.repository.TransactionMapRepository;
 import com.ecobank.integration.fwa.cv.interoperability.payer.repository.TransactionRepository;
 import com.ecobank.integration.fwa.cv.interoperability.payer.services.TokenService;
@@ -61,6 +63,9 @@ public class MJLSendMoneyService {
     TransactionRepository transactionRepository;
     @Autowired
     TransactionMapRepository transactionMapRepository;
+
+    @Autowired
+    DsfpRepository dsfpRepository;
 
     public Mono<FCUBSTransferResponse> confirmTransaction( FCCUBSTransferRequest request, String transId, boolean acceptStatus) throws Exception {
         log.info(request.toString());
@@ -274,6 +279,12 @@ public class MJLSendMoneyService {
 
         Entity from = new Gson().fromJson(strFromEntity, Entity.class);
         Entity to = new Gson().fromJson(strToEntity, Entity.class);
+
+        AtomicReference<IOSDfsp> iosDfsp = null;
+
+        dsfpRepository.findDsfpByName(to.getFspId()).subscribe(iosDfsp::set);
+
+        to.setIdValue(iosDfsp.get().getPrefix()+to.getIdValue());
 
         MJLSendMoneyRequest mjlSendMoneyRequest = new MJLSendMoneyRequest(homeTransactionId, from, to, request.getType(), request.getCcy(), String.valueOf(amount.doubleValue()), transType, request.getNarration()); //FCCUBSTransferRequest.transformTransaction(request.getAccountID(), refNo, affiliateCode, amount, affiliateCcy, transType);
         IOSTransactions trans = new IOSTransactions(null, transType, String.valueOf(amount.doubleValue()), from.getFspId(), to.getFspId(), request.getNarration(), LocalDateTime.now(), homeTransactionId, "", "", "", "", "");

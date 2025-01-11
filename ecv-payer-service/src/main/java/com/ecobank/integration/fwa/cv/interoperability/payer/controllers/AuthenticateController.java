@@ -1,15 +1,14 @@
-package com.ecobank.integration.fwa.cv.interoperability.payee.controllers;
+package com.ecobank.integration.fwa.cv.interoperability.payer.controllers;
 
 
-import com.ecobank.integration.fwa.cv.interoperability.payee.exception.RecordNotFoundException;
-import com.ecobank.integration.fwa.cv.interoperability.payee.helpers.ResponseCodes;
-import com.ecobank.integration.fwa.cv.interoperability.payee.model.request.LoginRequest;
-import com.ecobank.integration.fwa.cv.interoperability.payee.model.response.LoginResponse;
-import com.ecobank.integration.fwa.cv.interoperability.payee.services.AuthenticateService;
-import com.ecobank.integration.fwa.cv.interoperability.payee.services.TokenService;
+import com.ecobank.integration.fwa.cv.interoperability.payer.exception.RecordNotFoundException;
+import com.ecobank.integration.fwa.cv.interoperability.payer.helpers.ResponseCodes;
+import com.ecobank.integration.fwa.cv.interoperability.payer.model.request.LoginRequest;
+import com.ecobank.integration.fwa.cv.interoperability.payer.model.response.LoginResponse;
+import com.ecobank.integration.fwa.cv.interoperability.payer.services.AuthenticateService;
+import com.ecobank.integration.fwa.cv.interoperability.payer.services.TokenService;
 import com.google.common.base.Strings;
 import lombok.extern.slf4j.Slf4j;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnExpression;
 import org.springframework.http.ResponseEntity;
@@ -21,7 +20,7 @@ import reactor.core.publisher.Mono;
 
 @RestController
 @Slf4j
-@RequestMapping("/api/v1/payee/authenticate")
+@RequestMapping("/api/v1/payer/authenticate")
 @ConditionalOnExpression("${post.controller.enabled:false}")
 public class AuthenticateController {
 

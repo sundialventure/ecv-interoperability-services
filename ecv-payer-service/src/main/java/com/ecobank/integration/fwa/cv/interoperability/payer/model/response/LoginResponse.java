@@ -1,4 +1,4 @@
-package com.ecobank.integration.fwa.cv.interoperability.payee.model.response;
+package com.ecobank.integration.fwa.cv.interoperability.payer.model.response;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;

@@ -1,4 +1,4 @@
-package com.ecobank.integration.fwa.cv.interoperability.payee.model.request;
+package com.ecobank.integration.fwa.cv.interoperability.payer.model.request;
 
 import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;
