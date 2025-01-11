@@ -85,7 +85,6 @@ public class TransferController {
         fcubsTransferResponse.setAmount(BigDecimal.valueOf(0.00));
         fcubsTransferResponse.setCcy(request.getCcy());
         fcubsTransferResponse.setTransId(null);
-
         header.setResponseMessage("HMAC Error");
         header.setResponseCode(ResponseCodes.INVALID_TOKEN);
         header.setAffiliateCode(request.getHeaderRequest().getAffiliateCode());

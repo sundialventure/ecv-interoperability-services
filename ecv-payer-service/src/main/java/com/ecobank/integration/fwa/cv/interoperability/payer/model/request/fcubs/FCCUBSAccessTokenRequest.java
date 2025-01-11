@@ -1,5 +1,6 @@
 package com.ecobank.integration.fwa.cv.interoperability.payer.model.request.fcubs;
 
+
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -9,7 +10,9 @@ import lombok.NoArgsConstructor;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class FCUBSHeaderRequest {
-    private String requestId;
-    private String affiliateCode;
+public class FCCUBSAccessTokenRequest {
+
+    private String clientId;
+    private String clientSecret;
+
 }

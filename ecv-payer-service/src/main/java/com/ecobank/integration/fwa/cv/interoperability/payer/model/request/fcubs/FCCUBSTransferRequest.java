@@ -15,7 +15,7 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 public class FCCUBSTransferRequest {
-    private FCUBSHeaderRequest headerRequest;
+    private FCCUBSHeaderRequest headerRequest;
     private String account;
     private BigDecimal amount;
     private String ccy;
@@ -26,7 +26,7 @@ public class FCCUBSTransferRequest {
 
     public static FCCUBSTransferRequest transformTransaction(String accountNo, String requestId, String affCode, BigDecimal amount, String ccy, String typeTrans, String narration) {
         FCCUBSTransferRequest fccubsTransferRequest = new FCCUBSTransferRequest();
-        fccubsTransferRequest.setHeaderRequest(new FCUBSHeaderRequest(requestId, affCode));
+        fccubsTransferRequest.setHeaderRequest(new FCCUBSHeaderRequest(requestId, affCode));
         fccubsTransferRequest.setAccount(accountNo);
         fccubsTransferRequest.setCcy(ccy);
         fccubsTransferRequest.setAmount(amount);

@@ -15,14 +15,14 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 @Component
-public class FCUBSCustomerEnquiryRequest {
-    private FCUBSHeaderRequest headerRequest;
+public class FCCUBSCustomerEnquiryRequest {
+    private FCCUBSHeaderRequest headerRequest;
     private String account;
     private String phoneNum;
     private List<FieldData> formDataValues;
 
-    public FCUBSCustomerEnquiryRequest transformCustomerEnquiry(String accountNo, String requestId, String affCode) {
-        this.setHeaderRequest(new FCUBSHeaderRequest(requestId, affCode));
+    public FCCUBSCustomerEnquiryRequest transformCustomerEnquiry(String accountNo, String requestId, String affCode) {
+        this.setHeaderRequest(new FCCUBSHeaderRequest(requestId, affCode));
         this.setAccount(accountNo);
         return this;
     }
