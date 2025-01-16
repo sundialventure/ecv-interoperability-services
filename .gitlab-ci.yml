@@ -58,9 +58,9 @@ build-image:
     - su -l builder
     - export application_name=$(echo "$APPLICATION_NAME" | tr '[:upper:]' '[:lower:]')
     - echo "Building... $IMAGE_TAG_PAYEE$application_name image"
-    - su builder -c "docker build -t "$IMAGE_NAME_PAYEE" -f Dockerfile.payee ."
+    - su builder -c "docker build -t "$IMAGE_NAME_PAYEE":latest -f Dockerfile.payee ."
     - echo "Building... $IMAGE_TAG_PAYER$application_name image"
-    - su builder -c "docker build -t "$IMAGE_NAME_PAYER" -f Dockerfile.payer ."
+    - su builder -c "docker build -t "$IMAGE_NAME_PAYER":latest -f Dockerfile.payer ."
 
     - echo registry user "$CI_REGISTRY_USER"
     - echo registry password "$CI_REGISTRY_PASSWORD"
