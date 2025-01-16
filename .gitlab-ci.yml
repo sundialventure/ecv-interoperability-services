@@ -82,7 +82,7 @@ build-image:
     - aws ecr get-login-password --region "$AWS_REGION" | docker login --username AWS --password-stdin "$ECR_FWA_DEV_REGISTRY/$ECR_FWA_DEV_IMAGE_NAME"
     - docker push "$ECR_FWA_DEV_REGISTRY/$ECR_FWA_DEV_IMAGE_NAME:IMAGE_TAG_PAYEE"
     - docker push "$ECR_FWA_DEV_REGISTRY/$ECR_FWA_DEV_IMAGE_NAME:IMAGE_TAG_PAYER"
-    - echo "$ECR_FWA_DEV_REGISTRY/$ECR_FWA_DEV_IMAGE_NAME:IMAGE_TAG_PAYEE"
-    - echo "$ECR_FWA_DEV_REGISTRY/$ECR_FWA_DEV_IMAGE_NAME:IMAGE_TAG_PAYER"
+    - echo "$ECR_FWA_DEV_REGISTRY/$ECR_FWA_DEV_IMAGE_NAME:$IMAGE_TAG_PAYEE"
+    - echo "$ECR_FWA_DEV_REGISTRY/$ECR_FWA_DEV_IMAGE_NAME:$IMAGE_TAG_PAYER"
     - echo "Build completed."
 
