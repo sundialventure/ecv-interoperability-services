@@ -33,7 +33,7 @@ build-app:
     - cd ecv-payee-service
     - apt-get update
     - mvn clean package -DskipTests
-    - cd ecv-payer-service
+    - cd ../ecv-payer-service
     - apt-get update
     - mvn clean package -DskipTests
   artifacts:
