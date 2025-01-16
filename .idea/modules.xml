@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/../../mlinstpymt/ecv-payee-service.iml" filepath="$PROJECT_DIR$/../../mlinstpymt/ecv-payee-service.iml" />
+      <module fileurl="file://$PROJECT_DIR$/ecv-payer-service/ecv-payer-service.iml" filepath="$PROJECT_DIR$/ecv-payer-service/ecv-payer-service.iml" />
+    </modules>
+  </component>
+</project>

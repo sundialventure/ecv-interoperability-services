@@ -7,7 +7,8 @@ variables:
   MAVEN_OPTS: "-Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository"
   MAVEN_CLI_OPTS: "-DskipTests --batch-mode --errors --fail-at-end --show-version"
   CASHE_KEY: "$CI_COMMIT_REF_SLUG"
-  IMAGE_TAG: ecv-payee-service-$CI_PIPELINE_ID
+  IMAGE_TAG_PAYEE: ecv-payee-service-$CI_PIPELINE_ID
+  IMAGE_TAG_PAYER: ecv-payer-service-$CI_PIPELINE_ID
   RUN_CI_MODULE: "TRUE"
   RUN_DEPLOY_MODULE: "FALSE"
   MANIFEST_DIR: "$CI_PROJECT_DIR/manifest/"
@@ -28,6 +29,7 @@ cache:
 build-app:
   stage: package
   script:
+    - ls -lrt
     - cd ecv-payee-service
     - apt-get update
     - mvn clean package -DskipTests
@@ -55,9 +57,10 @@ build-image:
     - adduser builder root
     - su -l builder
     - export application_name=$(echo "$APPLICATION_NAME" | tr '[:upper:]' '[:lower:]')
-    - echo "Building... $IMAGE_TAG$application_name image"
-    - su builder -c "docker build -t "$IMAGE_NAME" -f Dcokerfile.payee ."
-    - su builder -c "docker build -t "$IMAGE_NAME" -f Dockerfile.payer ."
+    - echo "Building... $IMAGE_TAG_PAYEE$application_name image"
+    - su builder -c "docker build -t "$IMAGE_NAME_PAYEE" -f Dockerfile.payee ."
+    - echo "Building... $IMAGE_TAG_PAYER$application_name image"
+    - su builder -c "docker build -t "$IMAGE_NAME_PAYER" -f Dockerfile.payer ."
 
     - echo registry user "$CI_REGISTRY_USER"
     - echo registry password "$CI_REGISTRY_PASSWORD"
@@ -72,10 +75,12 @@ build-image:
     - echo "AWS_SECRET_ACCESS_KEY:" "$AWS_FWA_DEV_SECRET_ACCESS_KEY"
     - echo "ECR_REGISTRY:" "$ECR_FWA_DEV_REGISTRY"
     - echo "ECR_IMAGE_NAME:" "$ECR_FWA_DEV_IMAGE_NAME"
-    - su builder -c "docker build -t $ECR_FWA_DEV_REGISTRY/$ECR_FWA_DEV_IMAGE_NAME:$IMAGE_TAG -f Dcokerfile.payee ."
-    - su builder -c "docker build -t $ECR_FWA_DEV_REGISTRY/$ECR_FWA_DEV_IMAGE_NAME:$IMAGE_TAG -f Dockerfile.payer ."
+    - su builder -c "docker build -t $ECR_FWA_DEV_REGISTRY/$ECR_FWA_DEV_IMAGE_NAME:IMAGE_TAG_PAYEE -f Dcokerfile.payee ."
+    - su builder -c "docker build -t $ECR_FWA_DEV_REGISTRY/$ECR_FWA_DEV_IMAGE_NAME:IMAGE_TAG_PAYER -f Dockerfile.payer ."
     - aws ecr get-login-password --region "$AWS_REGION" | docker login --username AWS --password-stdin "$ECR_FWA_DEV_REGISTRY/$ECR_FWA_DEV_IMAGE_NAME"
-    - docker push "$ECR_FWA_DEV_REGISTRY/$ECR_FWA_DEV_IMAGE_NAME:$IMAGE_TAG"
-    - echo "$ECR_FWA_DEV_REGISTRY/$ECR_FWA_DEV_IMAGE_NAME:$IMAGE_TAG"
+    - docker push "$ECR_FWA_DEV_REGISTRY/$ECR_FWA_DEV_IMAGE_NAME:$IMAGE_TAG_PAYEE"
+    - docker push "$ECR_FWA_DEV_REGISTRY/$ECR_FWA_DEV_IMAGE_NAME:$IMAGE_TAG_PAYER"
+    - echo "$ECR_FWA_DEV_REGISTRY/$ECR_FWA_DEV_IMAGE_NAME:$IMAGE_TAG_PAYEE"
+    - echo "$ECR_FWA_DEV_REGISTRY/$ECR_FWA_DEV_IMAGE_NAME:$IMAGE_TAG_PAYER"
     - echo "Build completed."
 
