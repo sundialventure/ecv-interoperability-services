@@ -40,7 +40,8 @@ build-app:
     untracked: false
     expire_in: 10 days
     paths:
-      - "target/*.jar"
+      - "ecv-payee-service/target/*.jar"
+      - "ecv-payer-service/target/*.jar"
 
 build-image:
   stage: build_image
@@ -53,7 +54,7 @@ build-image:
     - aws --version
     - docker --version
   script:
-    - echo pwd
+    - pwd
     - adduser --disabled-password --gecos "" builder
     - adduser builder root
     - su -l builder
