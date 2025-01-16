@@ -14,7 +14,8 @@ COPY ecv-payee-service/src ./src/
 # Build the application
 RUN mvn package -DskipTests
 
-# Second stage: Run the application
+
+# Third stage: Run the application
 FROM openjdk:19-jdk-slim-buster
 
 # Install required tools and services

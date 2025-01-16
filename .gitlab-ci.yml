@@ -31,6 +31,9 @@ build-app:
     - cd ecv-payee-service
     - apt-get update
     - mvn clean package -DskipTests
+    - cd ecv-payer-service
+    - apt-get update
+    - mvn clean package -DskipTests
   artifacts:
     untracked: false
     expire_in: 10 days
@@ -53,14 +56,15 @@ build-image:
     - su -l builder
     - export application_name=$(echo "$APPLICATION_NAME" | tr '[:upper:]' '[:lower:]')
     - echo "Building... $IMAGE_TAG$application_name image"
-    - su builder -c "docker build -t "$IMAGE_NAME" ."
+    - su builder -c "docker build -t "$IMAGE_NAME" -f Dcokerfile.payee ."
+    - su builder -c "docker build -t "$IMAGE_NAME" -f Dockerfile.payer ."
 
     - echo registry user "$CI_REGISTRY_USER"
     - echo registry password "$CI_REGISTRY_PASSWORD"
     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
     - docker
-    - docker push "$IMAGE_NAME"
-    - echo "Push to gitlab registry"
+    #- docker push "$IMAGE_NAME"
+    #- echo "Push to gitlab registry"
 
     - export AWS_ACCESS_KEY_ID="$AWS_FWA_DEV_ACCESS_KEY_ID"
     - export AWS_SECRET_ACCESS_KEY="$AWS_FWA_DEV_SECRET_ACCESS_KEY"
@@ -68,7 +72,8 @@ build-image:
     - echo "AWS_SECRET_ACCESS_KEY:" "$AWS_FWA_DEV_SECRET_ACCESS_KEY"
     - echo "ECR_REGISTRY:" "$ECR_FWA_DEV_REGISTRY"
     - echo "ECR_IMAGE_NAME:" "$ECR_FWA_DEV_IMAGE_NAME"
-    - su builder -c "docker build -t $ECR_FWA_DEV_REGISTRY/$ECR_FWA_DEV_IMAGE_NAME:$IMAGE_TAG ."
+    - su builder -c "docker build -t $ECR_FWA_DEV_REGISTRY/$ECR_FWA_DEV_IMAGE_NAME:$IMAGE_TAG -f Dcokerfile.payee ."
+    - su builder -c "docker build -t $ECR_FWA_DEV_REGISTRY/$ECR_FWA_DEV_IMAGE_NAME:$IMAGE_TAG -f Dockerfile.payer ."
     - aws ecr get-login-password --region "$AWS_REGION" | docker login --username AWS --password-stdin "$ECR_FWA_DEV_REGISTRY/$ECR_FWA_DEV_IMAGE_NAME"
     - docker push "$ECR_FWA_DEV_REGISTRY/$ECR_FWA_DEV_IMAGE_NAME:$IMAGE_TAG"
     - echo "$ECR_FWA_DEV_REGISTRY/$ECR_FWA_DEV_IMAGE_NAME:$IMAGE_TAG"

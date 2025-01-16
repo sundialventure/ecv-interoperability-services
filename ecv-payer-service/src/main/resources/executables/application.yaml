@@ -1,0 +1,108 @@
+server:
+#  address: 0.0.0.0
+  port: 8200
+app:
+  jwt:
+    publicKeyFile: jwt_public.pem
+    privateKeyFile: jwt_private.pem
+    algorithm: RS256
+    issuer: http://localhost:8200
+    expiresIn: 60m
+    clientId: ecvclient
+    clientSecret: 3wA89MAC+0cMVuGq296CxkVX32nDjVPBWVydG0ZKoMc=
+
+spring:
+  main:
+    web-application-type: reactive
+  application:
+    name: eco-api-gateway
+  spring:
+    security:
+      oauth2:
+        resourceserver:
+          jwt:
+            jwk-set-uri=http://localhost:8200/:
+              well-known/jwks:
+                json:
+  cloud:
+    gateway:
+      routes:
+        # Internal
+        - id: ecvengine
+          uri: http://localhost:8201
+          predicates:
+            - Path=/eco/mockup/v1/**
+
+        # Public, for requests from PI
+        - id: ecv-mojaloop
+          uri: http://localhost:8201
+          predicates:
+            - Path=/public/mockup/v1/**
+      globalcors:
+        corsConfigurations:
+          '[/**]':
+            allowedOrigins:
+              - "http://localhost:3000"
+              - "http://*.ecobank.com"
+              - "http://127.0.0.1:8021"
+            allowedMethods:
+              - GET
+              - POST
+            allowedHeaders: "*"
+
+      default-filters:
+        - AddResponseHeader=Pragma, no-cache
+        - AddResponseHeader=Cache-Control, no-store, no-cache, must-revalidate, max-age=0
+        - AddResponseHeader=Access-Control-Allow-Methods, POST
+        - AddResponseHeader=Content-Security-Policy, frame-ancestors 'self';
+        - AddResponseHeader=Strict-Transport-Security, max-age=31622400; includeSubDomains
+        - AddResponseHeader=X-Content-Type-Options, nosniff
+
+resilience4j:
+  circuitbreaker:
+    configs:
+      default:
+        slidingWindowSize: 5
+        failureRateThreshold: 50
+
+management:
+  endpoint:
+    web:
+      exposure:
+        include: "*"
+    metrics:
+      web:
+        server:
+          auto-time-requests: true
+  metrics:
+    distribution:
+      percentiles-histogram:
+        http:
+          server:
+            requests: true
+  observations:
+    key-values:
+      application: ecv-interoperability
+
+  tracing:
+    sampling:
+      # To disable in prod
+      probability: 1.0
+    enabled: false
+  prometheus:
+    metrics:
+      export:
+        enabled: true
+
+logging:
+  loki:
+    server: ecv-inter-payee-loki.ecv-dev.svc.cluster.local
+  level:
+    root: info
+    sql: info
+    web: info
+    org:
+      springframework:
+        security: info
+        cloud:
+          gateway: debug
