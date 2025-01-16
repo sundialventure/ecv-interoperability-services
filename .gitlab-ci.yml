@@ -53,6 +53,7 @@ build-image:
     - aws --version
     - docker --version
   script:
+    - echo pwd
     - adduser --disabled-password --gecos "" builder
     - adduser builder root
     - su -l builder
