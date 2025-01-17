@@ -147,8 +147,9 @@
 		<dependency>
 			<groupId>com.github.loki4j</groupId>
 			<artifactId>loki-logback-appender</artifactId>
-			<version>1.6.0-rc2</version>
+			<version>1.6.0</version>
 		</dependency>
+
 
 
 
