@@ -67,4 +67,4 @@ EXPOSE 8084 8380 3306 8084 8200
 ENTRYPOINT ["sh", "-c", "java -Dspring.profiles.active=k8 -Duser.timezone=GMT -Dhttps.protocols=TLSv1.1,TLSv1.2,TLSv1.3 \
   -Djdk.internal.httpclient.disableHostnameVerification=true \
   -jar ecv-payer-service.jar -spring.config.name=ecv-payer-service \
-  -spring.config.location=file:/application.properties"]
+  -spring.config.location=file:/app/application.properties"]
