@@ -33,7 +33,7 @@ public class DBConfiguration {
         dataSource.setUser(getUsername());
         dataSource.setPassword(getPassword());
         //dataSource.setImplicitCachingEnabled(true);
-        dataSource.getConnection();
+        //dataSource.getConnection();
         return dataSource;
     }
 }
