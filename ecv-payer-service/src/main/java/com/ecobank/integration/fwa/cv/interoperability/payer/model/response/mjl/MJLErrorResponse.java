@@ -15,7 +15,7 @@ import lombok.NoArgsConstructor;
 public class MJLErrorResponse extends CommonResponse {
     private String statusCode;
     private String message;
-    private String localMessage;
+    private String localeMessage;
     private String detailedDescription;
 
     @JsonIgnore

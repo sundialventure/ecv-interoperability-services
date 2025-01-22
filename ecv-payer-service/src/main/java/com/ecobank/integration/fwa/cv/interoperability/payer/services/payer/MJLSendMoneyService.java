@@ -31,9 +31,11 @@ import reactor.core.publisher.Mono;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.Objects;
 import java.util.Optional;
-import java.util.concurrent.atomic.AtomicReference;
+import java.util.UUID;
+
 
 @Service
 @Slf4j
@@ -70,78 +72,41 @@ public class MJLSendMoneyService {
     public Mono<FCUBSTransferResponse> confirmTransaction( FCCUBSTransferRequest request, String transId, boolean acceptStatus) throws Exception {
         log.info(request.toString());
 
-        Optional<FieldData> homeTranId;
-        Optional<FieldData> toEntity;
-        Optional<FieldData> fromEntity;
-        Optional<FieldData> transactionType;
-
-        if (request.getAccount().isEmpty()) {
-            throw new BadRequestException("Receiver account is required");
-        }
-        if (request.getCcy().isEmpty()) {
-            throw new BadRequestException("currency is required");
-        }
-
-        if (request.getAmount() == null || request.getAmount().intValue() <= 0) {
-            throw new BadRequestException("Transfer amount is required");
-        }
-
-        homeTranId = request.getFormDataValues().stream().filter(field -> Objects.equals(field.getFieldName().toUpperCase(), "homeTransactionId")).findFirst();
-        transactionType = request.getFormDataValues().stream().filter(field -> Objects.equals(field.getFieldName().toUpperCase(), "transactionType")).findFirst();
-
-        toEntity = request.getFormDataValues().stream().filter(field -> Objects.equals(field.getFieldName().toUpperCase(), "to")).findFirst();
-        fromEntity = request.getFormDataValues().stream().filter(field -> Objects.equals(field.getFieldName().toUpperCase(), "from")).findFirst();
-
-
-        BigDecimal amount = request.getAmount();
-
-        String refNo = Utilities.genRefNumber();
-
-
-        assert homeTranId.orElse(null) != null;
-        String homeTransactionId = homeTranId.orElse(null).getFieldValue();
-        assert toEntity.orElse(null) != null;
-        String strToEntity = toEntity.orElse(null).getFieldValue();
-        assert fromEntity.orElse(null) != null;
-        String strFromEntity = fromEntity.orElse(null).getFieldValue();
-
-        assert transactionType.orElse(null) != null;
-        String transType = transactionType.orElse(null).getFieldValue();
-
-        Entity from = new Gson().fromJson(strFromEntity, Entity.class);
-        Entity to = new Gson().fromJson(strToEntity, Entity.class);
-        AtomicReference<IOSTransactions> trans = null;
-
         MJLSendMoneyTransferIdAcceptRequest mjlSendMoneyTransferIdAcceptRequest = new MJLSendMoneyTransferIdAcceptRequest(acceptStatus); //FCCUBSTransferRequest.transformTransaction(request.getAccountID(), refNo, affiliateCode, amount, affiliateCcy, transType);
-        transactionRepository.findTransactionByTransIdAndStatus(transId, "WAITING_FOR_QUOTE_ACCEPTANCE").subscribe(trans::set);
+        //transactionRepository.findTransactionByTransIdAndStatus(transId, "WAITING_FOR_QUOTE_ACCEPTANCE").subscribe(trans::set);
+        IOSTransactions trans = transactionRepository.findTransactionByTransIdAndStatus(transId, "WAITING_FOR_QUOTE_ACCEPTANCE").block();
         //new IOSTransactions(null, transType, String.valueOf(amount.doubleValue()), from.getFspId(), to.getFspId(), narration, LocalDateTime.now(), homeTransactionId, "", "", "", "", "");
-        IOSTransMapping transMapping = new IOSTransMapping(null, homeTransactionId, "incoming", null, refNo, 1, LocalDateTime.now());
+        IOSTransMapping transMapping = transactionMapRepository.findTransactionMapping(transId).block();
 
 
         return client.confirmTransaction(mjlSendMoneyTransferIdAcceptRequest, transId).map( response -> {
             if (response.getValue0() != null){
-                trans.get().setCorrTransId(response.getValue0().getTransferId());
-                trans.get().setMjlCurrentState(response.getValue0().getCurrentState());
-                trans.get().setHomeTransactionId(response.getValue0().getHomeTransactionId());
-                trans.get().setMjlCurrentState(response.getValue0().getCurrentState());
-                transMapping.setFlexId(response.getValue0().getTransferId());
+                assert trans != null;
+                trans.setTransId(response.getValue0().getTransferId());
+                trans.setMjlCurrentState(response.getValue0().getCurrentState());
+                trans.setHomeTransactionId(response.getValue0().getHomeTransactionId());
+                trans.setMjlCurrentState(response.getValue0().getCurrentState());
+                assert transMapping != null;
+                //transMapping.setFlexId(response.getValue0().getTransferId());
 
                 //trans.setErrorMsg(response.getValue0().getHeaderResponse().getResponseMessage());
                 //trans.setRespCode(response.getValue0().getHeaderResponse().getResponseCode());
-                transactionRepository.save(trans.get()).subscribe();
+                transactionRepository.save(trans).subscribe();
                 transactionMapRepository.save(transMapping).subscribe();
                 return buildSuccessResponse(response.getValue0(), request);
             }
             if(response.getValue1() != null){
-                trans.get().setErrorMsg(response.getValue1().getDetailedDescription());
-                transactionRepository.save(trans.get()).subscribe();
+                assert trans != null;
+                trans.setErrorMsg(response.getValue1().getDetailedDescription());
+                transactionRepository.save(trans).subscribe();
+                assert transMapping != null;
                 transactionMapRepository.save(transMapping).subscribe();
                 return buildErrorResponse(response.getValue1(), request);
             }
             return buildErrorResponse(null, request);
         }).flatMap(resp->{
             //trans.setCorrTransId(resp.getTransactionId());
-            transactionRepository.save(trans.get());
+            transactionRepository.save(trans);
             return Mono.just(resp);
         }).onErrorResume(err ->{
             log.error(err.getMessage());
@@ -157,7 +122,7 @@ public class MJLSendMoneyService {
         Optional<FieldData> homeTranId;
         Optional<FieldData> toEntity;
         Optional<FieldData> fromEntity;
-        Optional<FieldData> transactionType;
+
 
         if (request.getAccount().isEmpty()) {
             throw new BadRequestException("Receiver account is required");
@@ -170,62 +135,47 @@ public class MJLSendMoneyService {
             throw new BadRequestException("Transfer amount is required");
         }
 
-        homeTranId = request.getFormDataValues().stream().filter(field -> Objects.equals(field.getFieldName().toUpperCase(), "homeTransactionId")).findFirst();
-        transactionType = request.getFormDataValues().stream().filter(field -> Objects.equals(field.getFieldName().toUpperCase(), "transactionType")).findFirst();
+        //homeTranId = request.getFormDataValues().stream().filter(field -> Objects.equals(field.getFieldName().toUpperCase(), "HOMETRANSACTIONID")).findFirst();
 
-        toEntity = request.getFormDataValues().stream().filter(field -> Objects.equals(field.getFieldName().toUpperCase(), "to")).findFirst();
-        fromEntity = request.getFormDataValues().stream().filter(field -> Objects.equals(field.getFieldName().toUpperCase(), "from")).findFirst();
+        toEntity = request.getFormDataValues().stream().filter(field -> Objects.equals(field.getFieldName().toUpperCase(), "TO")).findFirst();
+        fromEntity = request.getFormDataValues().stream().filter(field -> Objects.equals(field.getFieldName().toUpperCase(), "FROM")).findFirst();
 
 
         BigDecimal amount = request.getAmount();
 
         String refNo = Utilities.genRefNumber();
-
-
-        assert homeTranId.orElse(null) != null;
-        String homeTransactionId = homeTranId.orElse(null).getFieldValue();
-        assert toEntity.orElse(null) != null;
-        String strToEntity = toEntity.orElse(null).getFieldValue();
-        assert fromEntity.orElse(null) != null;
-        String strFromEntity = fromEntity.orElse(null).getFieldValue();
-
-        assert transactionType.orElse(null) != null;
-        String transType = transactionType.orElse(null).getFieldValue();
-
-        Entity from = new Gson().fromJson(strFromEntity, Entity.class);
-        Entity to = new Gson().fromJson(strToEntity, Entity.class);
-        AtomicReference<IOSTransactions> trans = null;
-
         MJLSendMoneyTransferIdRequest mjlSendMoneyTransferIdRequest = new MJLSendMoneyTransferIdRequest(true, amount, null); //FCCUBSTransferRequest.transformTransaction(request.getAccountID(), refNo, affiliateCode, amount, affiliateCcy, transType);
-        transactionRepository.findTransactionByTransIdAndStatus(transId, "WAITING_FOR_PARTY_ACCEPTANCE").subscribe(trans::set);
+        IOSTransactions trans = transactionRepository.findTransactionByTransIdAndStatus(transId, "WAITING_FOR_PARTY_ACCEPTANCE").block();
                 //new IOSTransactions(null, transType, String.valueOf(amount.doubleValue()), from.getFspId(), to.getFspId(), narration, LocalDateTime.now(), homeTransactionId, "", "", "", "", "");
-        IOSTransMapping transMapping = new IOSTransMapping(null, homeTransactionId, "incoming", null, refNo, 1, LocalDateTime.now());
+        assert trans != null;
+        IOSTransMapping transMapping = new IOSTransMapping(null, trans.getHomeTransactionId(), "incoming", null, refNo, 1, LocalDateTime.now());
 
 
         return client.sendTransaction(mjlSendMoneyTransferIdRequest, transId).map( response -> {
             if (response.getValue0() != null){
-                trans.get().setCorrTransId(response.getValue0().getTransferId());
-                trans.get().setMjlCurrentState(response.getValue0().getCurrentState());
-                trans.get().setHomeTransactionId(response.getValue0().getHomeTransactionId());
-                trans.get().setMjlCurrentState(response.getValue0().getCurrentState());
+                trans.setTransId(response.getValue0().getTransferId());
+                trans.setMjlCurrentState(response.getValue0().getCurrentState());
+                trans.setHomeTransactionId(response.getValue0().getHomeTransactionId());
+                trans.setMjlCurrentState(response.getValue0().getCurrentState());
                 transMapping.setFlexId(response.getValue0().getTransferId());
 
                 //trans.setErrorMsg(response.getValue0().getHeaderResponse().getResponseMessage());
                 //trans.setRespCode(response.getValue0().getHeaderResponse().getResponseCode());
-                transactionRepository.save(trans.get()).subscribe();
+                transactionRepository.save(trans).subscribe();
                 transactionMapRepository.save(transMapping).subscribe();
                 return buildSuccessResponse(response.getValue0(), request);
             }
             if(response.getValue1() != null){
-                trans.get().setErrorMsg(response.getValue1().getDetailedDescription());
-                transactionRepository.save(trans.get()).subscribe();
+                trans.setErrorMsg(response.getValue1().getDetailedDescription());
+
+                transactionRepository.save(trans).subscribe();
                 transactionMapRepository.save(transMapping).subscribe();
                 return buildErrorResponse(response.getValue1(), request);
             }
             return buildErrorResponse(null, request);
         }).flatMap(resp->{
             //trans.setCorrTransId(resp.getTransactionId());
-            transactionRepository.save(trans.get());
+            transactionRepository.save(trans);
             return Mono.just(resp);
         }).onErrorResume(err ->{
             log.error(err.getMessage());
@@ -238,10 +188,12 @@ public class MJLSendMoneyService {
     public Mono<FCUBSTransferResponse> initiateTransaction( FCCUBSTransferRequest request) throws Exception {
         log.info(request.toString());
 
-        Optional<FieldData> homeTranId = Optional.empty();
+        //Optional<FieldData> homeTranId = Optional.empty();
         Optional<FieldData> toEntity = Optional.empty();
         Optional<FieldData> fromEntity = Optional.empty();
+        Optional<FieldData> destBank = Optional.empty();
         Optional<FieldData> transactionType = Optional.empty();
+
 
         if (request.getAccount().isEmpty()) {
             throw new BadRequestException("Receiver account is required");
@@ -254,12 +206,13 @@ public class MJLSendMoneyService {
             throw new BadRequestException("Transfer amount is required");
         }
 
-        homeTranId = request.getFormDataValues().stream().filter(field -> Objects.equals(field.getFieldName().toUpperCase(), "homeTransactionId")).findFirst();
-        transactionType = request.getFormDataValues().stream().filter(field -> Objects.equals(field.getFieldName().toUpperCase(), "transactionType")).findFirst();
 
-        toEntity = request.getFormDataValues().stream().filter(field -> Objects.equals(field.getFieldName().toUpperCase(), "to")).findFirst();
-        fromEntity = request.getFormDataValues().stream().filter(field -> Objects.equals(field.getFieldName().toUpperCase(), "from")).findFirst();
+        //homeTranId = request.getFormDataValues().stream().filter(field -> Objects.equals(field.getFieldName().toUpperCase(), "homeTransactionId")).findFirst();
+        //transactionType = request.getType();
 
+        toEntity = request.getFormDataValues().stream().filter(field -> Objects.equals(field.getFieldName().toUpperCase(), "TO")).findFirst();
+        fromEntity = request.getFormDataValues().stream().filter(field -> Objects.equals(field.getFieldName().toUpperCase(), "FROM")).findFirst();
+        destBank = request.getFormDataValues().stream().filter(field -> Objects.equals(field.getFieldName().toUpperCase(), "DEST_BANK")).findFirst();
 
 
         BigDecimal amount = request.getAmount();
@@ -267,36 +220,42 @@ public class MJLSendMoneyService {
         String refNo = Utilities.genRefNumber();
 
 
-        assert homeTranId.orElse(null) != null;
-        String homeTransactionId = homeTranId.orElse(null).getFieldValue();
+        //assert homeTranId.orElse(null) != null;
+        String homeTransactionId = UUID.randomUUID().toString(); //homeTranId.orElse(null).getFieldValue();
         assert toEntity.orElse(null) != null;
         String strToEntity = toEntity.orElse(null).getFieldValue();
         assert fromEntity.orElse(null) != null;
         String strFromEntity = fromEntity.orElse(null).getFieldValue();
+        assert destBank.orElse(null) != null;
+        String strDestBank = destBank.orElse(null).getFieldValue();
 
-        assert transactionType.orElse(null) != null;
-        String transType = transactionType.orElse(null).getFieldValue();
+        //assert transactionType.orElse(null) != null;
+        String transType = request.getType();
 
-        Entity from = new Gson().fromJson(strFromEntity, Entity.class);
-        Entity to = new Gson().fromJson(strToEntity, Entity.class);
+        Entity from = new Entity("MSISDN", strFromEntity, "CONSUMER", "ecb");  //new Gson().fromJson(strFromEntity, Entity.class);
+        Entity to = new Entity("MSISDN", strToEntity, "CONSUMER", strDestBank);
 
-        AtomicReference<IOSDfsp> iosDfsp = null;
 
-        dsfpRepository.findDsfpByName(to.getFspId()).subscribe(iosDfsp::set);
 
-        to.setIdValue(iosDfsp.get().getPrefix()+to.getIdValue());
+        IOSDfsp iosDfsp = dsfpRepository.findDsfpByFspId(to.getFspId()).block();
 
-        MJLSendMoneyRequest mjlSendMoneyRequest = new MJLSendMoneyRequest(homeTransactionId, from, to, request.getType(), request.getCcy(), String.valueOf(amount.doubleValue()), transType, request.getNarration()); //FCCUBSTransferRequest.transformTransaction(request.getAccountID(), refNo, affiliateCode, amount, affiliateCcy, transType);
+        assert iosDfsp != null;
+        to.setIdValue(iosDfsp.getPrefix()+to.getIdValue());
+        to.setFspId(null);
+
+        MJLSendMoneyRequest mjlSendMoneyRequest = new MJLSendMoneyRequest(homeTransactionId, from, to, "SEND", request.getCcy(), String.valueOf(amount.intValue()), transType, request.getNarration()); //FCCUBSTransferRequest.transformTransaction(request.getAccountID(), refNo, affiliateCode, amount, affiliateCcy, transType);
         IOSTransactions trans = new IOSTransactions(null, transType, String.valueOf(amount.doubleValue()), from.getFspId(), to.getFspId(), request.getNarration(), LocalDateTime.now(), homeTransactionId, "", "", "", "", "");
-        IOSTransMapping transMapping = new IOSTransMapping(null, homeTransactionId, "incoming", null, refNo, 1, LocalDateTime.now());
+        IOSTransMapping transMapping = new IOSTransMapping(null, homeTransactionId, "outgoing", null, refNo, 1, LocalDateTime.now());
 
 
         return client.initiateTrans(mjlSendMoneyRequest).map( response -> {
             if (response.getValue0() != null){
-                trans.setCorrTransId(response.getValue0().getTransferId());
+                trans.setTransId(response.getValue0().getTransferId());
                 trans.setMjlCurrentState(response.getValue0().getCurrentState());
                 trans.setHomeTransactionId(response.getValue0().getHomeTransactionId());
-                transMapping.setFlexId(response.getValue0().getTransferId());
+                trans.setSendingFspId(strDestBank);
+                transMapping.setTransId(response.getValue0().getTransferId());
+
 
                 transactionRepository.save(trans).subscribe();
                 transactionMapRepository.save(transMapping).subscribe();
@@ -321,8 +280,11 @@ public class MJLSendMoneyService {
 
     private FCUBSTransferResponse buildSuccessResponse(MJLSendMoneyTransferIdAcceptResponse response, FCCUBSTransferRequest request) {
         if(response != null ){
+            var fields = new ArrayList<FieldData>();
+            fields.add(new FieldData("transId", response.getTransferId(), "string"));
+            fields.add(new FieldData("homeTransactionId", response.getHomeTransactionId(), "string"));
             return new FCUBSTransferResponse(new FCUBSHeaderResponse(request.getHeaderRequest().getRequestId(),
-                    affiliate, String.valueOf(response.getResponseCode()), response.getResponseMessage() ), request.getAmount(), request.getCcy(), transType, String.valueOf(response.getResponseCode()), response.getTransferId() );
+                    request.getHeaderRequest().getAffiliateCode(), String.valueOf(response.getResponseCode()), "SUCCESS"), request.getAmount(), request.getCcy(), transType, String.valueOf(response.getResponseCode()), response.getTransferId() , response.getTo().getFirstName(), response.getTo().getDisplayName(), response.getTo().getLastName(), fields);
         }
         return new FCUBSTransferResponse();
 
@@ -330,16 +292,24 @@ public class MJLSendMoneyService {
 
     private FCUBSTransferResponse buildSuccessResponse(MJLSendMoneyResponse response, FCCUBSTransferRequest request) {
         if(response != null ){
+            var accountId = response.getTo().getExtensionList().stream().filter(field -> Objects.equals(field.get("key"), "accountId")).findFirst();
+            var fields = new ArrayList<FieldData>();
+            fields.add(new FieldData("accountId", accountId.get().get("value"), "string"));
+            fields.add(new FieldData("homeTransactionId", response.getHomeTransactionId(), "string"));
             return new FCUBSTransferResponse(new FCUBSHeaderResponse(request.getHeaderRequest().getRequestId(),
-                    affiliate, String.valueOf(response.getResponseCode()), response.getResponseMessage() ), request.getAmount(), request.getCcy(), transType, String.valueOf(response.getResponseCode()), response.getTransferId() );
+                    request.getHeaderRequest().getAffiliateCode(), String.valueOf(response.getResponseCode()), "SUCCESS"), request.getAmount(), request.getCcy(), transType, String.valueOf(response.getResponseCode()), response.getTransferId(), response.getTo().getFirstName(), response.getTo().getDisplayName(), response.getTo().getLastName(), fields );
         }
         return new FCUBSTransferResponse();
     }
 
     private FCUBSTransferResponse buildSuccessResponse(MJLSendMoneyTransferIdResponse response, FCCUBSTransferRequest request) {
         if(response != null ){
+            var accountId = response.getTo().getExtensionList().stream().filter(field -> Objects.equals(field.get("key"), "accountId")).findFirst();
+            var fields = new ArrayList<FieldData>();
+            fields.add(new FieldData("accountId", accountId.get().get("value"), "string"));
+            fields.add(new FieldData("homeTransactionId", response.getHomeTransactionId(), "string"));
             return new FCUBSTransferResponse(new FCUBSHeaderResponse(request.getHeaderRequest().getRequestId(),
-                    affiliate, String.valueOf(response.getResponseCode()), response.getResponseMessage() ), request.getAmount(), request.getCcy(), transType, String.valueOf(response.getResponseCode()), response.getTransferId() );
+                    request.getHeaderRequest().getAffiliateCode(), String.valueOf(response.getResponseCode()), "SUCCESS" ), request.getAmount(), request.getCcy(), transType, String.valueOf(response.getResponseCode()), response.getTransferId() , response.getTo().getFirstName(), response.getTo().getDisplayName(), response.getTo().getLastName(), fields);
         }
         return new FCUBSTransferResponse();
     }
@@ -347,7 +317,7 @@ public class MJLSendMoneyService {
     private FCUBSTransferResponse buildErrorResponse(MJLErrorResponse response, FCCUBSTransferRequest request) {
         if(response != null){
             return new FCUBSTransferResponse(new FCUBSHeaderResponse(request.getHeaderRequest().getRequestId(),
-                    affiliate, String.valueOf(response.getResponseCode()), response.getErrorDescription() ), request.getAmount(), request.getCcy(), transType, String.valueOf(response.getResponseCode()), "" );
+                    request.getHeaderRequest().getAffiliateCode(), String.valueOf(response.getStatusCode()), response.getDetailedDescription()), request.getAmount(), request.getCcy(), transType, String.valueOf(response.getStatusCode()), "", "", "", "", null );
         }
         return new FCUBSTransferResponse();
     }
@@ -355,7 +325,7 @@ public class MJLSendMoneyService {
     private FCUBSTransferResponse buildErrorExceptionResponse(MJLErrorResponse response, FCCUBSTransferRequest request) {
         if(response != null){
             return new FCUBSTransferResponse(new FCUBSHeaderResponse(request.getHeaderRequest().getRequestId(),
-                    affiliate, String.valueOf(response.getResponseCode()), response.getErrorDescription() ), request.getAmount(), request.getCcy(), transType, String.valueOf(response.getResponseCode()), "" );
+                    request.getHeaderRequest().getAffiliateCode(), String.valueOf(response.getResponseCode()), response.getDetailedDescription() ), request.getAmount(), request.getCcy(), transType, String.valueOf(response.getResponseCode()), "", "", "", "", null );
         }
         return new FCUBSTransferResponse();
     }

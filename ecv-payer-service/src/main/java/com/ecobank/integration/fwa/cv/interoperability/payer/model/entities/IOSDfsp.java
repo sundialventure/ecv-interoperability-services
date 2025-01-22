@@ -39,7 +39,7 @@ public class IOSDfsp {
     //@Column(name = "STATUS")
     @NotBlank
     @Column("prefix")
-    private java.time.LocalDateTime prefix;
+    private String prefix;
 
 
 }

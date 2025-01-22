@@ -1,4 +1,4 @@
-package com.ecobank.integration.fwa.cv.interoperability.payee.configuration;
+package com.ecobank.integration.fwa.cv.interoperability.payer.configuration;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.context.properties.ConfigurationProperties;

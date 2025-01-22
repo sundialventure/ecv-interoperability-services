@@ -22,7 +22,7 @@ public class MJLSendMoneyTransferIdAcceptResponse {
     private BigDecimal amount;
     private String currency;
     private String currentState;
-    private Date initiatedTimeStamp;
+    private Date initiatedTimestamp;
     private String direction;
     private Map<String, String> extensionList;
 

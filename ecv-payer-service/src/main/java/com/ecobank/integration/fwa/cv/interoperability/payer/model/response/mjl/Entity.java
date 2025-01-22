@@ -4,6 +4,8 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 
 @Data
@@ -14,5 +16,7 @@ public class Entity {
     private String type;
     private String fspId;
     private String displayName;
-    private Map<String, String> extensionList;
+    private String firstName;
+    private String lastName;
+    private List<LinkedHashMap<String, String>> extensionList;
 }

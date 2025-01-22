@@ -11,4 +11,7 @@ public interface DsfpRepository extends ReactiveCrudRepository<IOSDfsp, Long> {
 
     @Query("SELECT * FROM dfsps WHERE dfsp_name=:name LIMIT 1")
     Mono<IOSDfsp> findDsfpByName(String name);
+
+    @Query("SELECT * FROM dfsps WHERE dfsp_id=:name LIMIT 1")
+    Mono<IOSDfsp> findDsfpByFspId(String id);
 }

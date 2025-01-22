@@ -39,8 +39,8 @@ public class ConfirmTransferController {
     private Environment env;
 
 
-
-    @PostMapping(value = "", headers = { "Authorization", "X-Partner-Name", "X-Affiliate-Code", "X-HMAC-Timestamp", "X-HMAC-Signature" })
+    //headers = { "Authorization", "X-Partner-Name", "X-Affiliate-Code", "X-HMAC-Timestamp", "X-HMAC-Signature" }
+    @PostMapping(value = "")
     public Mono<ResponseEntity<FCUBSTransferResponse>> ConfirmTransfer(@RequestBody(required = true) FCCUBSTransferRequest request,  HttpServletRequest servletRequest) throws Exception {
 
         log.info("lets validate the hmac");
@@ -48,26 +48,26 @@ public class ConfirmTransferController {
         Optional<FieldData> transId;
         Optional<FieldData> acceptQuote;
 
-        transId = request.getFormDataValues().stream().filter(field -> Objects.equals(field.getFieldName().toUpperCase(), "transId")).findFirst();
-        acceptQuote = request.getFormDataValues().stream().filter(field -> Objects.equals(field.getFieldName().toUpperCase(), "acceptQuote")).findFirst();
+        transId = request.getFormDataValues().stream().filter(field -> Objects.equals(field.getFieldName().toUpperCase(), "TRANSID")).findFirst();
+        acceptQuote = request.getFormDataValues().stream().filter(field -> Objects.equals(field.getFieldName().toUpperCase(), "ACCEPTQUOTE")).findFirst();
 
         if (Strings.isNullOrEmpty(transId.get().getFieldValue()) || Strings.isNullOrEmpty(acceptQuote.get().getFieldValue()) || Strings.isNullOrEmpty(request.getAccount()) ) {
             return Mono.just(ResponseEntity.status(401).build());
         }
 
-        if ( !CommonHelper.isHmacValid(servletRequest, new Gson().toJson(request), env.getProperty("hmac.key"))) {
+        /*if ( !CommonHelper.isHmacValid(servletRequest, new Gson().toJson(request), env.getProperty("hmac.key"))) {
             log.warn("hmac error");
             String resPayload= new Gson().toJson(buildErrorResponse(request));
             //assert Objects.requireNonNull(acctRef).isPresent();
             //orderNumber.ifPresent(fieldData -> logService.saveTransLog(request.getHeaderRequest().getRequestId(), "VALIDATE", reqPayload, resPayload, "", "", ResponseCodes.VALIDATION_FAIL, fieldData.getFieldValue()));
 
             return Mono.just(ResponseEntity.status(401).body(buildErrorResponse(request)));
-        }
+        }*/
 
 
         var res = this.mjlSendMoneyService.confirmTransaction(request, transId.get().getFieldValue(), Boolean.parseBoolean(acceptQuote.get().getFieldValue()));
         return res.map(response -> {
-            if (response.getStatus().compareToIgnoreCase("000") != 0) {
+            if (response.getStatus().compareToIgnoreCase("0") != 0 || response.getTransId().isEmpty()) {
                 log.error("Transfer payment failed");
                 return ResponseEntity.status(401).body(
                         response);

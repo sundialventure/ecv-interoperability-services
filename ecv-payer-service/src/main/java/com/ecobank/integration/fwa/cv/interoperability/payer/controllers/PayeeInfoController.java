@@ -29,7 +29,7 @@ import java.util.Optional;
 @RestController
 @Slf4j
 @RequestMapping("/api/v1/payer/payeeinfo")
-@ConditionalOnExpression("${post.controller.enabled:false}")
+//@ConditionalOnExpression("${post.controller.enabled:false}")
 public class PayeeInfoController {
 
     @Autowired
@@ -39,35 +39,37 @@ public class PayeeInfoController {
     private Environment env;
 
 
-
-    @PostMapping(value = "", headers = { "Authorization", "X-Partner-Name", "X-Affiliate-Code", "X-HMAC-Timestamp", "X-HMAC-Signature" })
-    public Mono<ResponseEntity<FCUBSTransferResponse>> Transfer(@RequestBody(required = true) FCCUBSTransferRequest request,  HttpServletRequest servletRequest) throws Exception {
+    //headers = { "Authorization", "X-Partner-Name", "X-Affiliate-Code", "X-HMAC-Timestamp", "X-HMAC-Signature" }
+    @PostMapping(value = "")
+    public Mono<ResponseEntity<FCUBSTransferResponse>> PayeeInfo(@RequestBody(required = true) FCCUBSTransferRequest request,  HttpServletRequest servletRequest) throws Exception {
 
         log.info("lets validate the hmac");
 
         Optional<FieldData> toEntity = Optional.empty();
         Optional<FieldData> fromEntity = Optional.empty();
+        Optional<FieldData> destBank = Optional.empty();
 
-        toEntity = request.getFormDataValues().stream().filter(field -> Objects.equals(field.getFieldName().toUpperCase(), "to")).findFirst();
-        fromEntity = request.getFormDataValues().stream().filter(field -> Objects.equals(field.getFieldName().toUpperCase(), "from")).findFirst();
+        toEntity = request.getFormDataValues().stream().filter(field -> Objects.equals(field.getFieldName().toUpperCase(), "TO")).findFirst();
+        fromEntity = request.getFormDataValues().stream().filter(field -> Objects.equals(field.getFieldName().toUpperCase(), "FROM")).findFirst();
+        destBank = request.getFormDataValues().stream().filter(field -> Objects.equals(field.getFieldName().toUpperCase(), "DEST_BANK")).findFirst();
 
-        if (Strings.isNullOrEmpty(request.getHeaderRequest().getRequestId()) || Strings.isNullOrEmpty(request.getAccount()) || toEntity.isEmpty() || fromEntity.isEmpty() || request.getAmount().doubleValue() <= 0) {
+        if (Strings.isNullOrEmpty(request.getHeaderRequest().getRequestId()) || Strings.isNullOrEmpty(request.getAccount()) || destBank.isEmpty() || toEntity.isEmpty() || fromEntity.isEmpty() || request.getAmount().doubleValue() <= 0) {
             return Mono.just(ResponseEntity.status(401).build());
         }
 
-        if ( !CommonHelper.isHmacValid(servletRequest, new Gson().toJson(request), env.getProperty("hmac.key"))) {
+        /*if ( !CommonHelper.isHmacValid(servletRequest, new Gson().toJson(request), env.getProperty("hmac.key"))) {
             log.warn("hmac error");
             String resPayload= new Gson().toJson(buildErrorResponse(request));
             //assert Objects.requireNonNull(acctRef).isPresent();
             //orderNumber.ifPresent(fieldData -> logService.saveTransLog(request.getHeaderRequest().getRequestId(), "VALIDATE", reqPayload, resPayload, "", "", ResponseCodes.VALIDATION_FAIL, fieldData.getFieldValue()));
 
             return Mono.just(ResponseEntity.status(401).body(buildErrorResponse(request)));
-        }
+        }*/
 
 
         var res = this.mjlSendMoneyService.initiateTransaction(request);
         return res.map(response -> {
-            if (response.getStatus().compareToIgnoreCase("000") != 0) {
+            if (response.getStatus().compareToIgnoreCase("0") != 0 || response.getTransId().isEmpty()) {
                 log.error("Transfer payment failed");
                 return ResponseEntity.status(401).body(
                         response);

@@ -8,5 +8,5 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor(force = true)
 public class MJLSendMoneyTransferIdAcceptRequest {
-    private Boolean accetQuote;
+    private Boolean acceptQuote;
 }

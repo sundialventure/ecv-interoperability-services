@@ -53,10 +53,11 @@ public class MojaloopClient {
         String model = new Gson().toJson(payload);
         Utilities.logHTTPRequest(model);
         MJLLoginResponse mjlLoginResponse = new MJLLoginResponse();
+        MJLErrorResponse errResponse = new MJLErrorResponse();
 
         String token = tokenService.getToken();
 
-        return reactiveHttpService.postJson("POST", MJL_BASE_URL + "/authenticate", payload, mjlLoginResponse, token, Map.of()).map(response -> {
+        return reactiveHttpService.postJson("POST", MJL_BASE_URL + "/authenticate", payload, mjlLoginResponse, errResponse, token, Map.of()).map(response -> {
             var tokenResponse = (MJLLoginResponse)response;
             return new Pair<MJLLoginResponse, MJLErrorResponse>(tokenResponse, null);
 
@@ -70,12 +71,17 @@ public class MojaloopClient {
         String model = new Gson().toJson(payload);
         Utilities.logHTTPRequest(model);
         MJLSendMoneyResponse mjlSendMoneyResponse = new MJLSendMoneyResponse();
+        MJLErrorResponse errResponse = new MJLErrorResponse();
 
         String token = tokenService.getToken();
 
-        return reactiveHttpService.postJson("POST", MJL_BASE_URL + "/sendmoney", payload, mjlSendMoneyResponse, token, Map.of()).map(response -> {
-            var tokenResponse = (MJLSendMoneyResponse)response;
-            return new Pair<MJLSendMoneyResponse, MJLErrorResponse>(tokenResponse, null);
+        return reactiveHttpService.postJson("POST", MJL_BASE_URL + "/sendmoney", payload, mjlSendMoneyResponse, errResponse, "", Map.of()).map(response -> {
+            if(response instanceof MJLSendMoneyResponse tokenResponse){
+                return new Pair<MJLSendMoneyResponse, MJLErrorResponse>(tokenResponse, null);
+            }else if(response instanceof MJLErrorResponse tokenResponse){
+                return new Pair<MJLSendMoneyResponse, MJLErrorResponse>(null, tokenResponse);
+            }
+            return new Pair<MJLSendMoneyResponse, MJLErrorResponse>(null, null);
 
         }).onErrorResume(err->{
             log.error(err.getMessage());
@@ -83,16 +89,21 @@ public class MojaloopClient {
         }).retry(retryCount).timeout(Duration.ofSeconds(requestTimeOut));
     }
 
-    public Mono<Pair<MJLSendMoneyTransferIdResponse, MJLErrorResponse>> sendTransaction(MJLSendMoneyTransferIdRequest payload, String transferId) throws ExecutionException, InterruptedException {
+    public Mono<Pair<MJLSendMoneyTransferIdAcceptResponse, MJLErrorResponse>> sendTransaction(MJLSendMoneyTransferIdRequest payload, String transferId) throws ExecutionException, InterruptedException {
         String model = new Gson().toJson(payload);
         Utilities.logHTTPRequest(model);
         MJLSendMoneyTransferIdAcceptResponse mjlSendMoneyTransferIdAcceptResponse = new MJLSendMoneyTransferIdAcceptResponse();
+        MJLErrorResponse errResponse = new MJLErrorResponse();
 
-        String token = tokenService.getToken();
+        //String token = tokenService.getToken();
 
-        return reactiveHttpService.postJson("POST", MJL_BASE_URL + "/sendmoney/" + transferId , payload, mjlSendMoneyTransferIdAcceptResponse, token, Map.of()).map(response -> {
-            var tokenResponse = (MJLSendMoneyTransferIdResponse)response;
-            return new Pair<MJLSendMoneyTransferIdResponse, MJLErrorResponse>(tokenResponse, null);
+        return reactiveHttpService.postJson("PUT", MJL_BASE_URL + "/sendmoney/" + transferId , payload, mjlSendMoneyTransferIdAcceptResponse, errResponse, "", Map.of()).map(response -> {
+            if(response instanceof MJLSendMoneyTransferIdAcceptResponse tokenResponse){
+                return new Pair<MJLSendMoneyTransferIdAcceptResponse, MJLErrorResponse>(tokenResponse, null);
+            }else if(response instanceof MJLErrorResponse tokenResponse){
+                return new Pair<MJLSendMoneyTransferIdAcceptResponse, MJLErrorResponse>(null, tokenResponse);
+            }
+            return new Pair<MJLSendMoneyTransferIdAcceptResponse, MJLErrorResponse>(null, null);
 
         }).onErrorResume(err->{
             log.error(err.getMessage());
@@ -105,12 +116,17 @@ public class MojaloopClient {
         String model = new Gson().toJson(payload);
         Utilities.logHTTPRequest(model);
         MJLSendMoneyTransferIdAcceptResponse mjlSendMoneyTransferIdAcceptResponse = new MJLSendMoneyTransferIdAcceptResponse();
+        MJLErrorResponse errResponse = new MJLErrorResponse();
 
-        String token = tokenService.getToken();
+        //String token = tokenService.getToken();
 
-        return reactiveHttpService.postJson("POST", MJL_BASE_URL + "/sendmoney/" + transferId , payload, mjlSendMoneyTransferIdAcceptResponse, token, Map.of()).map(response -> {
-            var tokenResponse = (MJLSendMoneyTransferIdAcceptResponse)response;
-            return new Pair<MJLSendMoneyTransferIdAcceptResponse, MJLErrorResponse>(tokenResponse, null);
+        return reactiveHttpService.postJson("PUT", MJL_BASE_URL + "/sendmoney/" + transferId , payload, mjlSendMoneyTransferIdAcceptResponse, errResponse, "", Map.of()).map(response -> {
+            if(response instanceof MJLSendMoneyTransferIdAcceptResponse tokenResponse){
+                return new Pair<MJLSendMoneyTransferIdAcceptResponse, MJLErrorResponse>(tokenResponse, null);
+            }else if(response instanceof MJLErrorResponse tokenResponse){
+                return new Pair<MJLSendMoneyTransferIdAcceptResponse, MJLErrorResponse>(null, tokenResponse);
+            }
+            return new Pair<MJLSendMoneyTransferIdAcceptResponse, MJLErrorResponse>(null, null);
 
         }).onErrorResume(err->{
             log.error(err.getMessage());
