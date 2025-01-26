@@ -11,4 +11,5 @@ public class HeaderResponse {
     private String requestId;
     private String responseCode;
     private String responseMessage;
+    private String affiliateCode;
 }

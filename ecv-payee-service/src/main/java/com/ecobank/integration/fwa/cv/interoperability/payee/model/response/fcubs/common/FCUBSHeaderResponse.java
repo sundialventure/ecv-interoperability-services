@@ -13,4 +13,5 @@ public class FCUBSHeaderResponse {
     private String affiliateCode;
     private String responseCode;
     private String responseMessage;
+    private String status;
 }

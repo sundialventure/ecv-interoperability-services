@@ -13,6 +13,7 @@ import lombok.extern.slf4j.Slf4j;
 
 import org.apache.camel.ProducerTemplate;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -35,6 +36,9 @@ public class PayeeInfoController {
 
     @Autowired
     private TokenService tokenService;
+
+    @Value("${affiliate.code}")
+    private String affiliateCode;
 
     @GetMapping(value = "/api/v1/payee/retrieve_info/{partyIdType}/{partyIdentifier}", headers = {"Authorization"})
     public Mono<ResponseEntity<PayeeInfoResponse>> RetrievePayeeInfo(@PathVariable("partyIdType") String partyIdType, @PathVariable("partyIdentifier") String partyIdentifier, @RequestHeader(value = "Authorization") String jwtToken) throws Exception {
@@ -63,7 +67,7 @@ public class PayeeInfoController {
             log.error(err.getMessage());
             // Handle other exceptions
             return Mono.just(ResponseEntity.status(500).body(
-                    new PayeeInfoResponse(new HeaderResponse("", ResponseCodes.SYSTEM_INTERNAL_ERROR, "Internal Error. Contact Admin"), "", partyIdentifier, false, 500)));
+                    new PayeeInfoResponse(new HeaderResponse("", ResponseCodes.SYSTEM_INTERNAL_ERROR, "Internal Error. Contact Admin", affiliateCode), "", partyIdentifier, false, 500)));
 
 
         });

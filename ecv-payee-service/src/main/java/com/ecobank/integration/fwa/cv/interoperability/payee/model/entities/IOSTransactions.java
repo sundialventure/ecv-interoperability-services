@@ -60,4 +60,17 @@ public class IOSTransactions {
 
     @Column("resp_code")
     private String respCode;
+
+
+    @Column("mjl_current_state")
+    private String mjlCurrentState;
+
+    @Column("home_transaction_id")
+    private String homeTransactionId;
+
+    @Column("account")
+    private String account;
+
+    @Column("flex_status")
+    private String flex_status;
 }

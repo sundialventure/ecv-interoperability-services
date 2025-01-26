@@ -23,11 +23,11 @@ public class ReactiveHttpService {
 
     private final ObjectMapper objectMapper = new ObjectMapper();
 
-    public Mono<Object> postJson(String url, Object requestObject, Object responseObject, String token, Map<String, Object> headers) {
+    public Mono<Object> postJson(String method, String url, Object requestObject, Object responseObject, Object errObject, String token, Map<String, Object> headers) {
         try {
             String jsonBody = objectMapper.writeValueAsString(requestObject);
 
-            SimpleHttpRequest request = SimpleHttpRequest.create("POST", url);
+            SimpleHttpRequest request = SimpleHttpRequest.create(method, url);
 
             if(!token.isEmpty() ){
                 request.addHeader("Authorization", "Bearer " + token.trim().replaceAll("(\\r|\\n)", ""));
@@ -37,10 +37,11 @@ public class ReactiveHttpService {
             headers.keySet().forEach(key -> {
                 request.addHeader(key, headers.get(key));
             });
+            log.info("Request: {}", jsonBody);
             request.setBody(jsonBody, ContentType.APPLICATION_JSON);
 
             return executeReactiveRequest(request)
-                    .flatMap(response -> mapResponseBody(response, url, responseObject.getClass()));
+                    .flatMap(response -> mapResponseBody(response, url, responseObject.getClass(), errObject.getClass()));
         } catch (Exception e) {
             return Mono.error(e);
         }
@@ -66,9 +67,15 @@ public class ReactiveHttpService {
         }));
     }
 
-    private <T> Mono<T> mapResponseBody(SimpleHttpResponse response, String url, Class<T> clazz) {
+    private <T, S> Mono<T> mapResponseBody(SimpleHttpResponse response, String url, Class<T> clazz, Class<S> errClazz) {
         logHTTPResponse(response, url);
-        return Mono.fromCallable(() -> objectMapper.readValue(response.getBodyText(), clazz)).onErrorResume(Mono::error);
+        if(response.getCode() == 200){
+            return Mono.fromCallable(() -> objectMapper.readValue(response.getBodyText(), clazz)).onErrorResume(Mono::error);
+        }
+        if(response.getCode() == 500){
+            return (Mono<T>) Mono.fromCallable(() -> objectMapper.readValue(response.getBodyText(), errClazz)).onErrorResume(Mono::error);
+        }
+        return (Mono<T>) Mono.fromCallable(() -> objectMapper.readValue(response.getBodyText(), errClazz)).onErrorResume(Mono::error);
     }
 
     private void logHTTPResponse(SimpleHttpResponse response, String URL) {

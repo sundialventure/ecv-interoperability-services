@@ -24,7 +24,9 @@ import org.springframework.stereotype.Service;
 import reactor.core.publisher.Mono;
 
 import java.math.BigDecimal;
+import java.net.URISyntaxException;
 import java.time.LocalDateTime;
+import java.util.concurrent.ExecutionException;
 
 @Service
 @Slf4j
@@ -85,7 +87,7 @@ public class TransferService {
             return Mono.just(buildErrorTransExistResponse(request));
         }
 
-        IOSTransactions trans = new IOSTransactions(null, transType, request.getTransferAmount().getAmount(), request.getPayeeFsp(), request.getPayerFsp(), request.getNote(), LocalDateTime.now(), request.getTransferId(), "", "", "");
+        IOSTransactions trans = new IOSTransactions(null, transType, request.getTransferAmount().getAmount(), request.getPayeeFsp(), request.getPayerFsp(), request.getNote(), LocalDateTime.now(), request.getTransferId(), "", "", "", "", "", request.getAccountID(), "");
         IOSTransMapping transMapping = new IOSTransMapping(null, request.getTransferId(), "incoming", null, refNo, 1, LocalDateTime.now());
 
 
@@ -96,6 +98,7 @@ public class TransferService {
                 transMapping.setFlexId(response.getValue0().getEndToEndId());
                 trans.setErrorMsg(response.getValue0().getHeaderResponse().getResponseMessage());
                 trans.setRespCode(response.getValue0().getHeaderResponse().getResponseCode());
+                trans.setFlex_status("SUCCESS");
                 transactionRepository.save(trans).subscribe();
                 transactionMapRepository.save(transMapping).subscribe();
                 return buildSuccessResponse(response.getValue0());
@@ -104,6 +107,7 @@ public class TransferService {
                 trans.setErrorMsg(response.getValue1().getHeaderResponse().getResponseMessage());
                 transactionRepository.save(trans).subscribe();
                 transactionMapRepository.save(transMapping).subscribe();
+
                 return buildErrorResponse(response.getValue1());
             }
             return buildErrorResponse(null);
@@ -122,30 +126,30 @@ public class TransferService {
 
     private TransferResponse buildSuccessResponse(FCUBSTransferResponse response) {
         if(response != null && response.getHeaderResponse().getResponseCode().compareToIgnoreCase("000") == 0){
-            return new TransferResponse(new HeaderResponse(response.getHeaderResponse().getRequestId(), response.getHeaderResponse().getResponseCode(), response.getHeaderResponse().getResponseMessage()), response.getEndToEndId(),  true, 200);
+            return new TransferResponse(new HeaderResponse(response.getHeaderResponse().getRequestId(), response.getHeaderResponse().getResponseCode(), response.getHeaderResponse().getResponseMessage(), affiliateCode), response.getEndToEndId(),  true, 200);
         }else if(response != null && response.getHeaderResponse().getResponseCode().compareToIgnoreCase("000") != 0){
-            return new TransferResponse(new HeaderResponse(response.getHeaderResponse().getRequestId(), response.getHeaderResponse().getResponseCode(), "FAILURE"), response.getEndToEndId(),  false, 500);
+            return new TransferResponse(new HeaderResponse(response.getHeaderResponse().getRequestId(), response.getHeaderResponse().getResponseCode(), "FAILURE", affiliateCode), response.getEndToEndId(),  false, 500);
         }
         return new TransferResponse();
     }
 
     private TransferResponse buildErrorResponse(FCUBSErrorResponse response) {
         if(response != null){
-            return new TransferResponse(new HeaderResponse(response.getHeaderResponse().getRequestId(), ResponseCodes.CLIENT_NOT_FOUND, "FAILURE"), "", false, response.getHttpStatus());
+            return new TransferResponse(new HeaderResponse(response.getHeaderResponse().getRequestId(), ResponseCodes.CLIENT_NOT_FOUND, "FAILURE", affiliateCode), "", false, response.getHttpStatus());
         }
         return new TransferResponse();
     }
 
     private TransferResponse buildErrorExceptionResponse(FCUBSErrorResponse response) {
         if(response != null){
-            return new TransferResponse(new HeaderResponse(response.getHeaderResponse().getRequestId(), ResponseCodes.SYSTEM_INTERNAL_ERROR, "FAILURE"), "", false, response.getHttpStatus());
+            return new TransferResponse(new HeaderResponse(response.getHeaderResponse().getRequestId(), ResponseCodes.SYSTEM_INTERNAL_ERROR, "FAILURE", affiliateCode), "", false, response.getHttpStatus());
         }
         return new TransferResponse();
     }
 
     private TransferResponse buildErrorTransExistResponse(TransferRequest request) {
         if(request != null){
-            return new TransferResponse(new HeaderResponse(request.getTransferId(), ResponseCodes.TRANSACTION_EXISTS, "TRANSID EXISTS"), "", false, 500);
+            return new TransferResponse(new HeaderResponse(request.getTransferId(), ResponseCodes.TRANSACTION_EXISTS, "TRANSID EXISTS", affiliateCode), "", false, 500);
         }
         return new TransferResponse();
     }

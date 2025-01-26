@@ -43,6 +43,9 @@ public class FCUBSClientReactive {
     @Value("${fcubs.webservice.authenticate.endpoint}")
     private String FCUBS_WEBSERVICE_AUTHENTICATE_ENDPOINT;
 
+    @Value("${fcubs.webservice.transaction.endpoint.reverse}")
+    private String FCUBS_WEBSERVICE_TRANSACTION_ENDPOINT_REVERSE;
+
 
 
     @Value("${http.fcubs.timeout}")
@@ -63,8 +66,9 @@ public class FCUBSClientReactive {
         String model = new GsonBuilder().disableHtmlEscaping().create().toJson(payload);
         logHTTPRequest(model);
         FCUBSAccessTokenResponse fcubsAccessTokenResponse = new FCUBSAccessTokenResponse();
+        FCUBSErrorResponse fcubsErrorResponse = new FCUBSErrorResponse();
 
-        return reactiveHttpService.postJson(FCUBS_WEBSERVICE_AUTHENTICATE_ENDPOINT, payload, fcubsAccessTokenResponse, "", Map.of()).map(response -> {
+        return reactiveHttpService.postJson("POST", FCUBS_WEBSERVICE_AUTHENTICATE_ENDPOINT, payload, fcubsAccessTokenResponse, fcubsErrorResponse,"", Map.of()).map(response -> {
             var tokenResponse = (FCUBSAccessTokenResponse)response;
             return new Pair<FCUBSAccessTokenResponse, FCUBSErrorResponse>(tokenResponse, null);
 
@@ -79,7 +83,8 @@ public class FCUBSClientReactive {
         String model = new Gson().toJson(payload);
         logHTTPRequest(model);
         FCUBSCustomerEnquiryResponse fcubsCustomerEnquiryResponse = new FCUBSCustomerEnquiryResponse();
-        return reactiveHttpService.postJson(FCUBS_WEBSERVICE_CUSTOMER_ENDPOINT, payload, fcubsCustomerEnquiryResponse, authToken, Map.of()).map(response -> {
+        FCUBSErrorResponse fcubsErrorResponse = new FCUBSErrorResponse();
+        return reactiveHttpService.postJson("POST", FCUBS_WEBSERVICE_CUSTOMER_ENDPOINT, payload, fcubsCustomerEnquiryResponse, fcubsErrorResponse, authToken, Map.of()).map(response -> {
             var enquiryResponse = (FCUBSCustomerEnquiryResponse)response;
 
             return new Pair<FCUBSCustomerEnquiryResponse, FCUBSErrorResponse>(enquiryResponse, null);
@@ -98,7 +103,8 @@ public class FCUBSClientReactive {
         String model = new Gson().toJson(payload);
         logHTTPRequest(model);
         var fccubsTransferResponse = new FCUBSTransferResponse();
-        return reactiveHttpService.postJson(FCUBS_WEBSERVICE_TRANSACTION_ENDPOINT, payload, fccubsTransferResponse, authToken, Map.of()).map(response -> {
+        FCUBSErrorResponse fcubsErrorResponse = new FCUBSErrorResponse();
+        return reactiveHttpService.postJson("POST", FCUBS_WEBSERVICE_TRANSACTION_ENDPOINT, payload, fccubsTransferResponse, fcubsErrorResponse, authToken, Map.of()).map(response -> {
             var transferResponse = (FCUBSTransferResponse)response;
             return new Pair<FCUBSTransferResponse, FCUBSErrorResponse>(transferResponse, null);
             /*}else{
@@ -113,6 +119,24 @@ public class FCUBSClientReactive {
     }
 
 
+    public Mono<Pair<FCUBSTransferResponse, FCUBSErrorResponse>> reverse(FCCUBSTransferRequest payload, String authToken) throws ExecutionException, InterruptedException, URISyntaxException {
+        String model = new Gson().toJson(payload);
+        logHTTPRequest(model);
+        var fccubsTransferResponse = new FCUBSTransferResponse();
+        FCUBSErrorResponse fcubsErrorResponse = new FCUBSErrorResponse();
+        return reactiveHttpService.postJson("POST", FCUBS_WEBSERVICE_TRANSACTION_ENDPOINT_REVERSE, payload, fccubsTransferResponse, fcubsErrorResponse, authToken, Map.of()).map(response -> {
+            var transferResponse = (FCUBSTransferResponse)response;
+            return new Pair<FCUBSTransferResponse, FCUBSErrorResponse>(transferResponse, null);
+            /*}else{
+                return new Pair<FCUBSTransferResponse, FCUBSErrorResponse>(null, new Gson().fromJson(httpResponse.getBodyText(), FCUBSErrorResponse.class));
+            }*/
+        }).onErrorResume(err->{
+            log.error(err.getMessage());
+            return Mono.error(err);
+        }).retryWhen(
+                Retry.fixedDelay(retryCount, Duration.ofSeconds(retryDelay))
+        ).timeout(Duration.ofSeconds(requestTimeOut));
+    }
 
 
 

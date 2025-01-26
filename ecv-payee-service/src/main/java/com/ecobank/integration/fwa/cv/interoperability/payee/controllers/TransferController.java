@@ -12,6 +12,7 @@ import com.google.common.base.Strings;
 import lombok.extern.slf4j.Slf4j;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnExpression;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -31,6 +32,9 @@ public class TransferController {
 
     @Autowired
     private TokenService tokenService;
+
+    @Value("${affiliate.code}")
+    private String affiliateCode;
 
     @PostMapping(value = "")
     public Mono<ResponseEntity<TransferResponse>> Transfer(@RequestBody(required = true) TransferRequest request) throws Exception {
@@ -53,11 +57,11 @@ public class TransferController {
             if (err instanceof RecordNotFoundException) {
                 // Handle NotFoundException-specific actions
                 return Mono.just(ResponseEntity.status(404).body(
-                        new TransferResponse(new HeaderResponse("", ResponseCodes.CLIENT_NOT_FOUND, err.getMessage()),  "", false, 404)));
+                        new TransferResponse(new HeaderResponse("", ResponseCodes.CLIENT_NOT_FOUND, err.getMessage(), affiliateCode),  "", false, 404)));
             } else {
                 // Handle other exceptions
                 return Mono.just(ResponseEntity.status(500).body(
-                        new TransferResponse(new HeaderResponse("", ResponseCodes.SYSTEM_INTERNAL_ERROR, err.getMessage()), "", false, 500)));
+                        new TransferResponse(new HeaderResponse("", ResponseCodes.SYSTEM_INTERNAL_ERROR, err.getMessage(), affiliateCode), "", false, 500)));
             }
 
         });

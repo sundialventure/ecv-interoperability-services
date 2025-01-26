@@ -72,9 +72,9 @@ public class PayeeInfoService {
     private PayeeInfoResponse buildSuccessResponse(FCUBSCustomerEnquiryResponse response, PayeeInfoRequest request) {
         if(response != null){
             if(Objects.equals(response.getHeaderResponse().getResponseCode(), "000") && Objects.equals(response.getStatus(), "ACTIVE")){
-                return new PayeeInfoResponse(new HeaderResponse(response.getHeaderResponse().getRequestId(), ResponseCodes.SUCCESS, "SUCCESS"), response.getCustomerName(), response.getAccountId(), true, 200);
+                return new PayeeInfoResponse(new HeaderResponse(response.getHeaderResponse().getRequestId(), ResponseCodes.SUCCESS, "SUCCESS", affiliateCode), response.getCustomerName(), response.getAccountId(), true, 200);
             }else{
-                return new PayeeInfoResponse(new HeaderResponse(response.getHeaderResponse().getRequestId(), response.getHeaderResponse().getResponseCode(), response.getHeaderResponse().getResponseMessage()), response.getCustomerName(), request.getPartyIdentifier(), false, Integer.parseInt(response.getHeaderResponse().getResponseCode()));
+                return new PayeeInfoResponse(new HeaderResponse(response.getHeaderResponse().getRequestId(), response.getHeaderResponse().getResponseCode(), response.getHeaderResponse().getResponseMessage(), affiliateCode), response.getCustomerName(), request.getPartyIdentifier(), false, Integer.parseInt(response.getHeaderResponse().getResponseCode()));
             }
         }
         return new PayeeInfoResponse();
@@ -82,14 +82,14 @@ public class PayeeInfoService {
 
     private PayeeInfoResponse buildErrorResponse(FCUBSErrorResponse response, PayeeInfoRequest request) {
         if(response != null){
-            return new PayeeInfoResponse(new HeaderResponse(response.getHeaderResponse().getRequestId(), ResponseCodes.CLIENT_NOT_FOUND, "FAILURE"), "", null, true, response.getHttpStatus());
+            return new PayeeInfoResponse(new HeaderResponse(response.getHeaderResponse().getRequestId(), ResponseCodes.CLIENT_NOT_FOUND, "FAILURE", affiliateCode), "", null, true, response.getHttpStatus());
         }
         return new PayeeInfoResponse();
     }
 
     private PayeeInfoResponse buildErrorExceptionResponse(FCUBSErrorResponse response) {
         if(response != null){
-            return new PayeeInfoResponse(new HeaderResponse(response.getHeaderResponse().getRequestId(), ResponseCodes.SYSTEM_INTERNAL_ERROR, "FAILURE"), "", "", true, response.getHttpStatus());
+            return new PayeeInfoResponse(new HeaderResponse(response.getHeaderResponse().getRequestId(), ResponseCodes.SYSTEM_INTERNAL_ERROR, "FAILURE", affiliateCode), "", "", true, response.getHttpStatus());
         }
         return new PayeeInfoResponse();
     }

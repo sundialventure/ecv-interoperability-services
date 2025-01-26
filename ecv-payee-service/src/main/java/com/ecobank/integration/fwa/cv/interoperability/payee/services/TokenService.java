@@ -69,7 +69,6 @@ public class TokenService {
             return "";
         }).onErrorResume(Mono::error);
 
-
     }
 
     public String getToken() throws ExecutionException, InterruptedException {
