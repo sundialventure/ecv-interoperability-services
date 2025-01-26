@@ -101,6 +101,7 @@ public class MJLSendMoneyService {
                     trans.setHomeTransactionId(resp.getValue0().getHomeTransactionId());
                     trans.setMjlCurrentState(resp.getValue0().getCurrentState());
                     trans.setFlex_status("SUCCESSFUL");
+                    trans.setCorrTransId(fccResult.getValue0().getEndToEndId());
                     assert transMapping != null;
                     //transMapping.setFlexId(response.getValue0().getTransferId());
 
@@ -314,7 +315,7 @@ public class MJLSendMoneyService {
         to.setFspId(null);
 
         MJLSendMoneyRequest mjlSendMoneyRequest = new MJLSendMoneyRequest(homeTransactionId, from, to, "SEND", request.getCcy(), String.valueOf(amount.intValue()), transType, request.getNarration()); //FCCUBSTransferRequest.transformTransaction(request.getAccountID(), refNo, affiliateCode, amount, affiliateCcy, transType);
-        IOSTransactions trans = new IOSTransactions(null, transType, String.valueOf(amount.doubleValue()), from.getFspId(), to.getFspId(), request.getNarration(), LocalDateTime.now(), homeTransactionId, "", "", "", "", "", request.getAccount(), "");
+        IOSTransactions trans = new IOSTransactions(null, transType, String.valueOf(amount.doubleValue()), to.getFspId(), from.getFspId(), request.getNarration(), LocalDateTime.now(), homeTransactionId, "", "", "", "", "", request.getAccount(), "");
         IOSTransMapping transMapping = new IOSTransMapping(null, homeTransactionId, "outgoing", null, refNo, 1, LocalDateTime.now());
 
 
