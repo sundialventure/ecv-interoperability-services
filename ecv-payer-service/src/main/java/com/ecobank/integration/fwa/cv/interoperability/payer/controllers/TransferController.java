@@ -1,10 +1,13 @@
 package com.ecobank.integration.fwa.cv.interoperability.payer.controllers;
 
 
+import com.ecobank.integration.fwa.cv.interoperability.payer.services.TokenService;
 import com.ecobank.integration.fwa.cv.interoperability.payer.helpers.CommonHelper;
 import com.ecobank.integration.fwa.cv.interoperability.payer.helpers.ResponseCodes;
 import com.ecobank.integration.fwa.cv.interoperability.payer.model.dto.FieldData;
 import com.ecobank.integration.fwa.cv.interoperability.payer.model.request.fcubs.FCCUBSTransferRequest;
+import com.ecobank.integration.fwa.cv.interoperability.payer.model.response.ConfirmTransferResponse;
+import com.ecobank.integration.fwa.cv.interoperability.payer.model.response.TransferResponse;
 import com.ecobank.integration.fwa.cv.interoperability.payer.model.response.fcubs.FCUBSTransferResponse;
 import com.ecobank.integration.fwa.cv.interoperability.payer.model.response.fcubs.common.FCUBSHeaderResponse;
 import com.ecobank.integration.fwa.cv.interoperability.payer.services.payer.MJLSendMoneyService;
@@ -39,9 +42,11 @@ public class TransferController {
     private Environment env;
 
 
+
+
     //, headers = { "Authorization", "X-Partner-Name", "X-Affiliate-Code", "X-HMAC-Timestamp", "X-HMAC-Signature" }
     @PostMapping(value = "")
-    public Mono<ResponseEntity<FCUBSTransferResponse>> Transfer(@RequestBody(required = true) FCCUBSTransferRequest request,  HttpServletRequest servletRequest) throws Exception {
+    public Mono<ResponseEntity<ConfirmTransferResponse>> Transfer(@RequestBody(required = true) FCCUBSTransferRequest request, HttpServletRequest servletRequest) throws Exception {
 
         log.info("lets validate the hmac");
 
@@ -67,6 +72,8 @@ public class TransferController {
         }*/
 
 
+
+
         var res = this.mjlSendMoneyService.sendTransaction(request, transId.get().getFieldValue());
         return res.map(response -> {
             if (response.getStatus().compareToIgnoreCase("0") != 0 || response.getTransId().isEmpty()) {
@@ -79,8 +86,8 @@ public class TransferController {
     }
 
 
-    private FCUBSTransferResponse buildErrorResponse(FCCUBSTransferRequest request) {
-        FCUBSTransferResponse fcubsTransferResponse =  new FCUBSTransferResponse();
+    private TransferResponse buildErrorResponse(FCCUBSTransferRequest request) {
+        TransferResponse fcubsTransferResponse =  new TransferResponse();
         FCUBSHeaderResponse header = new FCUBSHeaderResponse();
         fcubsTransferResponse.setAmount(BigDecimal.valueOf(0.00));
         fcubsTransferResponse.setCcy(request.getCcy());

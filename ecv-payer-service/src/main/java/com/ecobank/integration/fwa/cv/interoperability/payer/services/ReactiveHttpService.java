@@ -39,6 +39,7 @@ public class ReactiveHttpService {
             headers.keySet().forEach(key -> {
                 request.addHeader(key, headers.get(key));
             });
+            log.info("Request: {}", jsonBody);
             request.setBody(jsonBody, ContentType.APPLICATION_JSON);
 
             return executeReactiveRequest(request)
@@ -53,6 +54,7 @@ public class ReactiveHttpService {
             @Override
             public void completed(SimpleHttpResponse result) {
                 var bodyres = result.getBodyText();
+                log.info("Response: {}", bodyres);
                 sink.success(result);
             }
 

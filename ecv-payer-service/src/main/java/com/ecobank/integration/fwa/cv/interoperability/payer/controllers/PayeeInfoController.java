@@ -5,6 +5,7 @@ import com.ecobank.integration.fwa.cv.interoperability.payer.helpers.CommonHelpe
 import com.ecobank.integration.fwa.cv.interoperability.payer.helpers.ResponseCodes;
 import com.ecobank.integration.fwa.cv.interoperability.payer.model.dto.FieldData;
 import com.ecobank.integration.fwa.cv.interoperability.payer.model.request.fcubs.FCCUBSTransferRequest;
+import com.ecobank.integration.fwa.cv.interoperability.payer.model.response.PayeeInfoResponse;
 import com.ecobank.integration.fwa.cv.interoperability.payer.model.response.fcubs.FCUBSTransferResponse;
 import com.ecobank.integration.fwa.cv.interoperability.payer.model.response.fcubs.common.FCUBSHeaderResponse;
 import com.ecobank.integration.fwa.cv.interoperability.payer.services.payer.MJLSendMoneyService;
@@ -41,7 +42,7 @@ public class PayeeInfoController {
 
     //headers = { "Authorization", "X-Partner-Name", "X-Affiliate-Code", "X-HMAC-Timestamp", "X-HMAC-Signature" }
     @PostMapping(value = "")
-    public Mono<ResponseEntity<FCUBSTransferResponse>> PayeeInfo(@RequestBody(required = true) FCCUBSTransferRequest request,  HttpServletRequest servletRequest) throws Exception {
+    public Mono<ResponseEntity<PayeeInfoResponse>> PayeeInfo(@RequestBody(required = true) FCCUBSTransferRequest request, HttpServletRequest servletRequest) throws Exception {
 
         log.info("lets validate the hmac");
 

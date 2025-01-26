@@ -1,6 +1,8 @@
 package com.ecobank.integration.fwa.cv.interoperability.payer.services;
 
 
+import com.ecobank.integration.fwa.cv.interoperability.payer.model.request.fcubs.FCCUBSAccessTokenRequest;
+import com.ecobank.integration.fwa.cv.interoperability.payer.model.request.fcubs.FCCUBSAccessTokenRequest;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -24,6 +26,9 @@ public class TokenService {
 
     @Autowired
     AuthenticateService accessTokenService;
+
+    @Autowired
+    FCUBSAuthenticationService fcubsAuthenticationService;
 
     private final RedisTemplate<String, String> redisTemplate;
 
@@ -70,12 +75,34 @@ public class TokenService {
         return Mono.just("");
     }
 
+    public Mono<String> fetchFCCAndCacheApiToken() throws ExecutionException, InterruptedException {
+        return fcubsAuthenticationService.accessToken(new FCCUBSAccessTokenRequest(username, password)).map(tokenResponse -> {
+            if(tokenResponse.getValue0() != null){
+                String newToken = tokenResponse.getValue0().getToken(); // API call to get token
+                redisTemplate.opsForValue().set("apiToken", newToken, 3600, TimeUnit.SECONDS); // Cache for 1 hour
+                return newToken;
+            }
+            return "";
+        }).onErrorResume(Mono::error);
+
+    }
+
     public String getToken() throws ExecutionException, InterruptedException {
         String token = getApiToken();
 
         if (!isTokenValid(token)) {
             log.info ("Token is invalid or expired");
             return fetchAndCacheApiToken().block();
+        }
+        return token;
+    }
+
+    public String getFCCToken() throws ExecutionException, InterruptedException {
+        String token = getApiToken();
+
+        if (!isTokenValid(token)) {
+            log.info ("Token is invalid or expired");
+            return fetchFCCAndCacheApiToken().block();
         }
         return token;
     }

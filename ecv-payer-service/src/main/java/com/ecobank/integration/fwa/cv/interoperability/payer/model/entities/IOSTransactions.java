@@ -66,4 +66,10 @@ public class IOSTransactions {
 
     @Column("home_transaction_id")
     private String homeTransactionId;
+
+    @Column("account")
+    private String account;
+
+    @Column("flex_status")
+    private String flex_status;
 }

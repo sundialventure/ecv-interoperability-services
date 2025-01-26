@@ -1,10 +1,12 @@
 package com.ecobank.integration.fwa.cv.interoperability.payer.controllers;
 
 
+import com.ecobank.integration.fwa.cv.interoperability.payer.services.TokenService;
 import com.ecobank.integration.fwa.cv.interoperability.payer.helpers.CommonHelper;
 import com.ecobank.integration.fwa.cv.interoperability.payer.helpers.ResponseCodes;
 import com.ecobank.integration.fwa.cv.interoperability.payer.model.dto.FieldData;
 import com.ecobank.integration.fwa.cv.interoperability.payer.model.request.fcubs.FCCUBSTransferRequest;
+import com.ecobank.integration.fwa.cv.interoperability.payer.model.response.ConfirmTransferResponse;
 import com.ecobank.integration.fwa.cv.interoperability.payer.model.response.fcubs.FCUBSTransferResponse;
 import com.ecobank.integration.fwa.cv.interoperability.payer.model.response.fcubs.common.FCUBSHeaderResponse;
 import com.ecobank.integration.fwa.cv.interoperability.payer.services.payer.MJLSendMoneyService;
@@ -39,9 +41,10 @@ public class ConfirmTransferController {
     private Environment env;
 
 
+
     //headers = { "Authorization", "X-Partner-Name", "X-Affiliate-Code", "X-HMAC-Timestamp", "X-HMAC-Signature" }
     @PostMapping(value = "")
-    public Mono<ResponseEntity<FCUBSTransferResponse>> ConfirmTransfer(@RequestBody(required = true) FCCUBSTransferRequest request,  HttpServletRequest servletRequest) throws Exception {
+    public Mono<ResponseEntity<ConfirmTransferResponse>> ConfirmTransfer(@RequestBody(required = true) FCCUBSTransferRequest request, HttpServletRequest servletRequest) throws Exception {
 
         log.info("lets validate the hmac");
 
@@ -65,20 +68,26 @@ public class ConfirmTransferController {
         }*/
 
 
+
         var res = this.mjlSendMoneyService.confirmTransaction(request, transId.get().getFieldValue(), Boolean.parseBoolean(acceptQuote.get().getFieldValue()));
         return res.map(response -> {
-            if (response.getStatus().compareToIgnoreCase("0") != 0 || response.getTransId().isEmpty()) {
-                log.error("Transfer payment failed");
-                return ResponseEntity.status(401).body(
-                        response);
+            if(response != null) {
+                if (((ConfirmTransferResponse) response).getStatus().compareToIgnoreCase("0") != 0 || ((ConfirmTransferResponse) response).getTransId().isEmpty()) {
+                    log.error("Transfer payment failed");
+                    return ResponseEntity.status(401).body(
+                            (ConfirmTransferResponse) response);
+                }
+                return ResponseEntity.ok().body((ConfirmTransferResponse) response);
             }
-            return ResponseEntity.ok().body(response);
+            //log.info((String) response);
+            return ResponseEntity.status(500).body(
+                    buildErrorResponse(request));
         });
     }
 
 
-    private FCUBSTransferResponse buildErrorResponse(FCCUBSTransferRequest request) {
-        FCUBSTransferResponse fcubsTransferResponse =  new FCUBSTransferResponse();
+    private ConfirmTransferResponse buildErrorResponse(FCCUBSTransferRequest request) {
+        ConfirmTransferResponse fcubsTransferResponse =  new ConfirmTransferResponse();
         FCUBSHeaderResponse header = new FCUBSHeaderResponse();
         fcubsTransferResponse.setAmount(BigDecimal.valueOf(0.00));
         fcubsTransferResponse.setCcy(request.getCcy());

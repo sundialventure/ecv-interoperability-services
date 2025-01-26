@@ -1,6 +1,5 @@
 package com.ecobank.integration.fwa.cv.interoperability.payer.model.response.fcubs;
 
-import com.ecobank.integration.fwa.cv.interoperability.payer.model.dto.FieldData;
 import com.ecobank.integration.fwa.cv.interoperability.payer.model.response.fcubs.common.FCUBSHeaderResponse;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -8,7 +7,6 @@ import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
-import java.util.List;
 
 @EqualsAndHashCode
 @Data
@@ -17,12 +15,13 @@ import java.util.List;
 public class FCUBSTransferResponse {
     private FCUBSHeaderResponse headerResponse;
     private BigDecimal amount;
+    private BigDecimal fee;
+
     private String ccy;
     private String type;
     private String status;
+    private String account;
+    private String endToEndId;
+    private String batchNo;
     private String transId;
-    private String firstName;
-    private String lastName;
-    private String displayName;
-    private List<FieldData> formDataValues;
 }
