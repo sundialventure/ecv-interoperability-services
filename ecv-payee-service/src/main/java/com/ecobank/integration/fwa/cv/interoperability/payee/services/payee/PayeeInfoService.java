@@ -95,7 +95,7 @@ public class PayeeInfoService {
     }
 
 
-    @Scheduled(fixedRate = 60000)
+    //@Scheduled(fixedRate = 60000)
     public void keepFCUBAlive() throws Exception {
         var tokenObject = this.getPayeeInfo(new PayeeInfoRequest("MSDIDN", "2385237425", tokenService.getToken())).map(tokenResponse -> {
             if(tokenResponse.getHeaderResponse().getResponseCode().compareToIgnoreCase("000") == 0){

@@ -87,7 +87,7 @@ public class TransferService {
             return Mono.just(buildErrorTransExistResponse(request));
         }
 
-        IOSTransactions trans = new IOSTransactions(null, transType, request.getTransferAmount().getAmount(), request.getPayeeFsp(), request.getPayerFsp(), request.getNote(), LocalDateTime.now(), request.getTransferId(), "", "", "", "", "", request.getAccountID(), "");
+        IOSTransactions trans = new IOSTransactions(null, transType, request.getTransferAmount().getAmount(), request.getPayerFsp(), request.getPayeeFsp(), request.getNote(), LocalDateTime.now(), request.getTransferId(), "", "", "", "", "", request.getAccountID(), "");
         IOSTransMapping transMapping = new IOSTransMapping(null, request.getTransferId(), "incoming", null, refNo, 1, LocalDateTime.now());
 
 
