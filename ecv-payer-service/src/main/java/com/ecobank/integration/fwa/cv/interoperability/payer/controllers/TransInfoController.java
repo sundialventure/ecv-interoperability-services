@@ -4,11 +4,10 @@ package com.ecobank.integration.fwa.cv.interoperability.payer.controllers;
 import com.ecobank.integration.fwa.cv.interoperability.payer.model.entities.IOSTransactions;
 import com.ecobank.integration.fwa.cv.interoperability.payer.services.DBService;
 import com.ecobank.integration.fwa.cv.interoperability.payer.services.TokenService;
-import com.ecobank.integration.fwa.cv.interoperability.payer.services.payee.PayeeInfoService;
-import com.ecobank.integration.fwa.cv.interoperability.payer.services.payee.TransactionInfoService;
+
+import com.ecobank.integration.fwa.cv.interoperability.payer.services.payer.TransactionInfoService;
 import com.google.common.base.Strings;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.camel.ProducerTemplate;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
@@ -26,11 +25,9 @@ public class TransInfoController {
     @Autowired
     DBService dbService;
 
-    @Autowired
-    private ProducerTemplate producerTemplate;
 
-    @Autowired
-    private PayeeInfoService payeeInfoService;
+
+
 
     @Autowired
     private TransactionInfoService transactionInfoService;
