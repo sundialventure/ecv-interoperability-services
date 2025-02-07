@@ -15,6 +15,6 @@ public interface TransactionRepository extends ReactiveCrudRepository<IOSTransac
     Mono<IOSTransactions> findTransactionByTransId(String transId);
 
 
-    @Query("SELECT * FROM transactions WHERE DATE(trans_date)=:trans_date WHERE receiving_fspid = 'ecb' || receiving_fspid = 'ECOBANK'  ")
+    @Query("SELECT * FROM transactions WHERE DATE(trans_date)=:trans_date WHERE sending_fspid = 'ecb' || sending_fspid = 'ECOBANK' ")
     Flux<IOSTransactions> findTransactionsByTransDate(java.time.LocalDate trans_date);
 }
