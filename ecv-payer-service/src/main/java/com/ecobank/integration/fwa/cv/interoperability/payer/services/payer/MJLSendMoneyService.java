@@ -101,6 +101,7 @@ public class MJLSendMoneyService {
                     trans.setHomeTransactionId(resp.getValue0().getHomeTransactionId());
                     trans.setMjlCurrentState(resp.getValue0().getCurrentState());
                     trans.setFlex_status("SUCCESSFUL");
+                    trans.setSendingFspId("ecb");
                     trans.setCorrTransId(fccResult.getValue0().getEndToEndId());
                     assert transMapping != null;
                     //transMapping.setFlexId(response.getValue0().getTransferId());
@@ -147,41 +148,7 @@ public class MJLSendMoneyService {
         return Mono.just(buildErrorConfirmTransferResponse(new MJLErrorResponse(), request));
 
 
-        //return Mono.just(null);
-
-        /*return client.confirmTransaction(mjlSendMoneyTransferIdAcceptRequest, transId).map( response -> {
-            if (response.getValue0() != null){
-                assert trans != null;
-                trans.setTransId(response.getValue0().getTransferId());
-                trans.setMjlCurrentState(response.getValue0().getCurrentState());
-                trans.setHomeTransactionId(response.getValue0().getHomeTransactionId());
-                trans.setMjlCurrentState(response.getValue0().getCurrentState());
-                assert transMapping != null;
-                //transMapping.setFlexId(response.getValue0().getTransferId());
-
-                //trans.setErrorMsg(response.getValue0().getHeaderResponse().getResponseMessage());
-                //trans.setRespCode(response.getValue0().getHeaderResponse().getResponseCode());
-                transactionRepository.save(trans).subscribe();
-                transactionMapRepository.save(transMapping).subscribe();
-                return buildSuccessResponse(response.getValue0(), request);
-            }
-            if(response.getValue1() != null){
-                assert trans != null;
-                trans.setErrorMsg(response.getValue1().getDetailedDescription());
-                transactionRepository.save(trans).subscribe();
-                assert transMapping != null;
-                transactionMapRepository.save(transMapping).subscribe();
-                return buildErrorResponse(response.getValue1(), request);
-            }
-            return buildErrorResponse(null, request);
-        }).flatMap(resp->{
-            //trans.setCorrTransId(resp.getTransactionId());
-            transactionRepository.save(trans);
-            return Mono.just(resp);
-        }).onErrorResume(err ->{
-            log.error(err.getMessage());
-            return Mono.error(err);
-        });*/
+      
     }
 
     private void reverseTransaction(FCCUBSTransferRequest fccubsTransferRequest, String transId) throws ExecutionException, InterruptedException, URISyntaxException {
@@ -412,7 +379,7 @@ public class MJLSendMoneyService {
     private ConfirmTransferResponse buildErrorConfirmTransferResponse(FCUBSErrorResponse response, FCCUBSTransferRequest request) {
         if (response != null && request.getHeaderRequest() != null) {
             return new ConfirmTransferResponse(new FCUBSHeaderResponse(request.getHeaderRequest().getRequestId(),
-                    request.getHeaderRequest().getAffiliateCode(), String.valueOf(response.getResponseCode()), response.getErrorDescription()), request.getAmount(), request.getCcy(), transType, String.valueOf(response.getResponseCode()), "", "", "", "", null);
+                    request.getHeaderRequest().getAffiliateCode(), String.valueOf(response.getResponseCode()), response.getHeaderResponse().getResponseMessage()), request.getAmount(), request.getCcy(), transType, String.valueOf(response.getResponseCode()), "", "", "", "", null);
         }
         return new ConfirmTransferResponse();
     }
@@ -420,7 +387,7 @@ public class MJLSendMoneyService {
     private TransferResponse buildErrorResponse(FCUBSErrorResponse response, FCCUBSTransferRequest request) {
         if (response != null) {
             return new TransferResponse(new FCUBSHeaderResponse(request.getHeaderRequest().getRequestId(),
-                    request.getHeaderRequest().getAffiliateCode(), String.valueOf(response.getHeaderResponse().getResponseCode()), response.getErrorDescription()), request.getAmount(), request.getCcy(), transType, String.valueOf(response.getResponseCode()), "", "", "", "", null);
+                    request.getHeaderRequest().getAffiliateCode(), String.valueOf(response.getHeaderResponse().getResponseCode()), response.getHeaderResponse().getResponseMessage()), request.getAmount(), request.getCcy(), transType, String.valueOf(response.getResponseCode()), "", "", "", "", null);
         }
         return new TransferResponse();
     }

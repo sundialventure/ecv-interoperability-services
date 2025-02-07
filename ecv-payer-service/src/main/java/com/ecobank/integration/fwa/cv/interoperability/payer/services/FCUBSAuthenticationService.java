@@ -51,7 +51,7 @@ public class FCUBSAuthenticationService {
         }).onErrorResume(Mono::error);
     }
 
-    @Scheduled(fixedRate = 60000)
+    ///@Scheduled(fixedRate = 60000)
     public void keepFCUBAlive() throws ExecutionException, InterruptedException {
         var tokenObject = this.accessToken(new FCCUBSAccessTokenRequest(username, password)).map(tokenResponse -> {
             if(tokenResponse.getValue0() != null){
