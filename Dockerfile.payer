@@ -46,10 +46,13 @@ COPY ecv-payer-service/secure/jwt_public.key jwt_public.key
 
 COPY ecv-payer-service/src/main/resources/executables/*.pem /*.pem
 #COPY ecv-payer-service/src/main/resources/executables/application.properties executables/application.properties
-COPY ecv-payer-service/src/main/resources/executables/application-dev.properties executables/application-dev.properties
-COPY ecv-payer-service/src/main/resources/executables/application.yaml executables/application.yaml
-COPY ecv-payer-service/src/main/resources/executables/ecv-api-gateway.jar executables/ecv-api-gateway.jar
-COPY ecv-payer-service/src/main/resources/executables/ecv-engine-exec.jar executables/ecv-engine-exec.jar
+COPY ecv-payer-service/src/main/resources/executables/application.properties ecv-engine/application.properties
+COPY ecv-payer-service/src/main/resources/executables/application-dev.properties ecv-engine/application-dev.properties
+COPY ecv-payer-service/src/main/resources/executables/application.yaml ecv-api-gateway/application.yaml
+COPY ecv-payer-service/src/main/resources/executables/ecv-api-gateway.jar ecv-api-gateway/ecv-api-gateway.jar
+COPY ecv-payer-service/src/main/resources/executables/ecv-engine-exec.jar ecv-engine/ecv-engine-exec.jar
+
+
 
 
 
